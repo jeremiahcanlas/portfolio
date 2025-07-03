@@ -7,9 +7,9 @@
   "about": {
     "title": "A bit about me",
     "body": [
-      "Hi, I'm Jeremiah—a front-end web developer passionate about transforming ideas into seamless, visually engaging digital experiences.",
-      "I thrive on the intersection of creativity and precision, taking pride in crafting intuitive designs and writing clean, efficient code. With a strong foundation in both front-end and back-end technologies, I enjoy solving complex challenges and delivering thoughtful, effective solutions.",
-      "For me, each project is an opportunity to combine technical expertise with a creative vision, building user experiences that are as functional as they are visually captivating."
+      "Hi, I'm Jeremiah — a front-end developer who turns ideas into fast, accessible, and visually polished web experiences.",
+      "I blend creativity with precision, building intuitive UIs and writing clean, maintainable code using modern tools like React, Next.js, and Tailwind CSS. With hands-on experience across both front-end and back-end workflows, I enjoy solving real-world problems and delivering scalable, user-focused solutions.",
+      "Each project is a chance to bring together design, performance, and interactivity — crafting experiences that are not just functional, but feel great to use."
     ]
   },
   "resume": {
@@ -44,61 +44,84 @@
     ],
     "technical": [
       {
-        "type": "Front End",
+        "type": "Languages",
         "skills": [
-          "HTML",
-          "CSS/SASS",
-          "Typescript",
-          "Javascript",
+          "HTML5",
+          "CSS3",
+          "SASS/SCSS",
+          "JavaScript (ES6+)",
+          "TypeScript"
+        ]
+      },
+      {
+        "type": "Frameworks",
+        "skills": [
+          "React",
+          "Next.js",
+          "Gatsby",
           "Chakra UI",
-          "Styled Components",
-          "ReactJS",
-          "NextJS",
-          "GatsbyJS",
-          "Redux"
+          "Styled Components"
         ]
       },
       {
-        "type": "Back End",
+        "type": "Styling",
         "skills": [
-          "nodejs",
-          "MongoDB",
-          "GraphQL",
-          "Strapi",
-          "Contentful",
-          "Socket.io"
+          "Tailwind CSS",
+          "CSS Modules",
+          "Responsive Design",
+          "Accessibility (WCAG)",
+          "Framer Motion"
         ]
       },
       {
-        "type": "Database Management",
-        "skills": ["MongoDB"]
+        "type": "State & Data Management",
+        "skills": [
+          "React Query",
+          "Redux",
+          "Context API",
+          "GraphQL",
+          "REST APIs"
+        ]
       },
       {
-        "type": "Cloud and Media Services",
-        "skills": ["Cloudinary"]
+        "type": "Back-End",
+        "skills": ["Node.js", "Strapi", "Contentful", "MongoDB", "Cloudinary"]
       },
       {
-        "type": "Version Control",
-        "skills": ["git"]
+        "type": "Web Platform Features",
+        "skills": ["Web Components", "Shadow DOM", "Lodash", "Socket.io"]
       },
       {
-        "type": "API & Tools",
-        "skills": ["RESTful API", "Postman", "JSON"]
+        "type": "Dev Tools",
+        "skills": [
+          "Git",
+          "npm",
+          "yarn",
+          "Postman",
+          "Webpack",
+          "Vite",
+          "VS Code"
+        ]
       },
-      { "type": "Package Management", "skills": ["npm", "nvm", "yarn"] },
-      { "type": "Libraries & Utilities", "skills": ["Lodash", "jQuery"] }
+      { "type": "Testing", "skills": ["Playwright"] },
+      {
+        "type": "Collaboration",
+        "skills": ["Figma", "JIRA", "Agile/Scrum workflow"]
+      }
     ],
     "employment": [
       {
         "position": "Frontend Developer",
-        "company": "Quarter4 Inc.",
+        "company": "Fairplay Sports Media (formerly Quarter4 Inc.)",
         "location": "Toronto, ON",
         "startDate": "June 2022",
-        "endDate": "Present",
+        "endDate": "June 2025",
         "objectives": [
-          "Designed and implemented the user interface for a B2B client dashboard, focusing on delivering progressive and effective solutions for cutting-edge technology and data delivery.",
-          "Actively participated in ideation sessions to contribute to innovative user interface solutions.",
-          "Developed secured, high-availability, scalable web applications."
+          "Built and maintained a responsive B2B dashboard using Next.js, focused on performance and accessibility.",
+          "Collaborated with UX/UI designers via Figma and back-end developers to deliver scalable, production-grade features.",
+          "Developed embeddable components using Web Components and Shadow DOM, reducing integration time by 30%.",
+          "Optimized API interactions using React Query, reducing load times by 40%.",
+          "Wrote end-to-end tests using Playwright to validate form flows and accessibility."
         ]
       },
       {
@@ -108,9 +131,10 @@
         "startDate": "November 2020",
         "endDate": "Present",
         "objectives": [
-          "Developed responsive web designs for clients, ensuring compatibility across multiple browsers, devices, and platforms.",
-          "Efficiently delivered client requests within established timelines.",
-          "Created static sites using HTML, SCSS, JavaScript, and jQuery for a private healthcare company and a local esthetician."
+          "Designed and delivered responsive web applications and landing pages for clients across healthcare, beauty, and local retail using HTML5, SCSS, JavaScript, and jQuery.",
+          "Collaborated with clients to gather requirements, present mockups, and iterate designs aligned with mobile-first UX principles.",
+          "Implemented mobile-first designs and ensured WCAG-compliant accessibility.",
+          "Maintained client relationships, delivered under tight deadlines, and handled QA/testing independently."
         ]
       },
       {
@@ -120,9 +144,10 @@
         "startDate": "October 2019",
         "endDate": "May 2022",
         "objectives": [
-          "Coached and motivated team members to provide exceptional customer experiences.",
-          "Developed and executed business plans to achieve regional, store, and employment targets.",
-          "Responsible for recruiting, training, and developing team members."
+          "Led a high-performing sales team and managed daily retail operations in a fast-paced environment.",
+          "Developed Excel-based dashboards for team performance tracking and goal setting.",
+          "Trained and coached staff in both technical product knowledge and digital service tools, supporting over 100+ successful service activations monthly",
+          "Facilitated hiring, onboarding, and ongoing performance reviews in alignment with corporate KPIs."
         ]
       }
     ],
@@ -132,8 +157,9 @@
         "link": "newty.netlify.app",
         "url": "https://newty.vercel.app",
         "details": [
-          "Focus timer based on the Pomodoro Technique, built using NextJS with Chakra UI, and Redux for state management.",
-          "Encourages effective time management and productivity."
+          "A focus timer that is based off a time management called the Pomodoro Technique.",
+          "Built using Next.js with Chakara UI, and Redux",
+          "Includes session tracking, break intervals, and UI state management."
         ]
       },
       {
@@ -141,9 +167,9 @@
         "link": "throughthewoods.netlify.app",
         "url": "https://throughthewoods.netlify.app",
         "details": [
-          "Personal blog app tracking and highlighting discovered hikes across Canada.",
-          "Built using NextJS, Chakra UI, Strapi CMS backend with MongoDB, and Cloudinary.",
-          "Authorized users can create, read, update, and delete trail entries."
+          "Personal blog for tracking hiking trails across Canada.",
+          "Built with Next.js, Strapi CMS, MongoDB, and Cloudinary.",
+          "Supports authenticated CRUD operations and image upload."
         ]
       },
       {
@@ -151,8 +177,9 @@
         "link": "experience-rally.netlify.app",
         "url": "https://experience-rally.netlify.app",
         "details": [
-          "Front-end focused ecommerce-based website built with create-react-app, styled with SCSS, and animations from Framer Motion.",
-          "Offers three subscription services for live rally races, featuring a hero page, subscription page, checkout page, and confirmation page."
+          "Front-end prototype for a subscription-based rally event platform.",
+          "Built with React, SCSS, and Framer Motion.",
+          "Includes a landing page, subscription flow, and checkout process."
         ]
       },
       {
@@ -160,9 +187,9 @@
         "link": "jc-homepage.netlify.app",
         "url": "https://jc-homepage.netlify.app",
         "details": [
-          "Personal homepage built using GatsbyJS static site generator for ReactJS, styled with SCSS.",
-          "Features dynamic elements like personalized greeting, weather information, and random quotes.",
-          "Retrieves data using Openweather API and Random quote generator API."
+          "Personal homepage built with Gatsby and SCSS.",
+          "Displays a greeting, live weather data, and quotes using external APIs.",
+          "Demonstrates API integration and component modularity."
         ]
       }
     ]
@@ -170,7 +197,7 @@
   "projects": [
     {
       "name": "Newty",
-      "details": "Introducing Newty, an efficient focus timer based on the Pomodoro Technique, a time management method that helps you work with time, not against it. Boost your productivity by breaking work into focused intervals, each followed by a restorative break. This approach supports a balanced workflow, helping you stay focused and work more efficiently throughout the day.",
+      "details": "Newty is a productivity timer app built with Next.js, Chakra UI, and Redux, inspired by the Pomodoro Technique. It features a responsive UI that helps users track work intervals and breaks with a clean, focused interface designed for distraction-free time management.",
       "stack": ["NextJS", "Redux", "ChakraUI", "Framer Motion", "Typescript"],
       "url": "https://newty.vercel.app",
       "repo": "https://github.com/jeremiahcanlas/newty",
@@ -195,7 +222,7 @@
     },
     {
       "name": "Through the Woods",
-      "details": "Explore my personal blog app, designed to track and showcase trails with detailed information. This full-stack application offers a complete CRUD experience, allowing authorized users to effortlessly create, update, and delete trail entries. Built with NextJS and Chakra UI on the front end, and powered by a Strapi CMS backend with MongoDB and Cloudinary, this project highlights the seamless integration of innovative technologies and practical functionality.",
+      "details": "Through the Woods is a personal hiking blog application developed using Next.js, Strapi CMS, MongoDB, and Cloudinary. It allows authenticated users to create, update, and manage trail posts with dynamic image uploads, showcasing full CRUD functionality and a mobile-first layout for outdoor journaling.",
       "stack": [
         "NextJS",
         "NextAuth",
@@ -212,7 +239,7 @@
     },
     {
       "name": "Experience Rally",
-      "details": "Experience the thrill of rally racing with Experience Rally, a subscription-based platform offering three distinct plans for live rally events. This is a demonstration of how a subscription-based platform can effectively combine immersive content, detailed subscription packages, and a smooth checkout process. Explore the engaging hero page, discover the available plans, and enjoy a user-friendly experience. This dynamic web platform showcases the seamless integration of information, subscription options, and checkout functionality.",
+      "details": "Experience Rally is a front-end e-commerce prototype built with React, SCSS, and Framer Motion. The app highlights three rally event subscription packages with a seamless user flow that includes a landing page, tiered pricing, checkout logic, and confirmation messaging—all while demonstrating reusable components and animation best practices.",
       "stack": [
         "HTML5",
         "Javascript",
@@ -228,7 +255,7 @@
     },
     {
       "name": "Homepage",
-      "details": "Discover a personalized experience with the Homepage project, a custom homepage that features a dynamic background, a random quote generator, current weather updates, personalized greetings, and real-time time and date displays. Powered by the OpenWeather API and a Random Quote Generator API, this project seamlessly blends aesthetics with live, interactive content, offering an engaging and dynamic user experience.",
+      "details": "Homepage is a personal landing page created with GatsbyJS and SCSS. It features a dynamic greeting, real-time weather updates from the OpenWeather API, and a random quote generator. The project demonstrates external API integration, component-based architecture, and thoughtful design for a personalized user experience.",
       "stack": [
         "HTML5",
         "Javascript",
