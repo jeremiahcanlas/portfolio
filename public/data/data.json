@@ -2,19 +2,19 @@
   "hero": {
     "intro": "Hello, my name is",
     "name": "Jeremiah",
-    "info": "I am a front end developer"
+    "info": "I am a software developer"
   },
   "about": {
     "title": "A bit about me",
     "body": [
-      "Hi, I'm Jeremiah — a front-end developer who turns ideas into fast, accessible, and visually polished web experiences.",
+      "Hi, I'm Jeremiah — a software developer who turns ideas into fast, accessible, and visually polished web experiences.",
       "I blend creativity with precision, building intuitive UIs and writing clean, maintainable code using modern tools like React, Next.js, and Tailwind CSS. With hands-on experience across both front-end and back-end workflows, I enjoy solving real-world problems and delivering scalable, user-focused solutions.",
       "Each project is a chance to bring together design, performance, and interactivity — crafting experiences that are not just functional, but feel great to use."
     ]
   },
   "resume": {
     "name": "Jeremiah Canlas",
-    "title": "Web Developer",
+    "title": "Software Developer",
     "resumePath": "/assets/jeremiah-canlas-resume.pdf",
     "social": [
       {
@@ -44,7 +44,7 @@
     ],
     "technical": [
       {
-        "type": "Languages",
+        "type": "Language & Scripting",
         "skills": [
           "HTML5",
           "CSS3",
@@ -60,53 +60,52 @@
           "Next.js",
           "Gatsby",
           "Chakra UI",
-          "Styled Components"
+          "Styled Components",
+          "Framer Motion"
         ]
       },
       {
-        "type": "Styling",
+        "type": "Styling & UI",
         "skills": [
           "Tailwind CSS",
           "CSS Modules",
           "Responsive Design",
-          "Accessibility (WCAG)",
-          "Framer Motion"
+          "Accessibility (WCAG)"
         ]
       },
       {
         "type": "State & Data Management",
         "skills": [
           "React Query",
-          "Redux",
+          "Redux/Toolkit",
           "Context API",
           "GraphQL",
-          "REST APIs"
+          "REST APIs",
+          "MongoDB"
         ]
       },
       {
         "type": "Back-End",
-        "skills": ["Node.js", "Strapi", "Contentful", "MongoDB", "Cloudinary"]
-      },
-      {
-        "type": "Web Platform Features",
-        "skills": ["Web Components", "Shadow DOM", "Lodash", "Socket.io"]
-      },
-      {
-        "type": "Dev Tools",
         "skills": [
-          "Git",
-          "npm",
-          "yarn",
-          "Postman",
-          "Webpack",
-          "Vite",
-          "VS Code"
+          "Websockets",
+          "Express.js",
+          "Node.js",
+          "Strapi",
+          "Contentful",
+          "NextAuth"
         ]
       },
-      { "type": "Testing", "skills": ["Playwright"] },
       {
-        "type": "Collaboration",
-        "skills": ["Figma", "JIRA", "Agile/Scrum workflow"]
+        "type": "Testing & QA",
+        "skills": ["Jest", "Vitest", "React Testing Library", "Playwright"]
+      },
+      {
+        "type": "Collaboration & Tools",
+        "skills": ["git", "JIRA", "Figma", "Agile/Scrum"]
+      },
+      {
+        "type": "Build & Deployment",
+        "skills": ["Vercel", "Netlify", "Vite", "Webpack"]
       }
     ],
     "employment": [
@@ -117,11 +116,13 @@
         "startDate": "June 2022",
         "endDate": "June 2025",
         "objectives": [
-          "Built and maintained a responsive B2B dashboard using Next.js, focused on performance and accessibility.",
-          "Collaborated with UX/UI designers via Figma and back-end developers to deliver scalable, production-grade features.",
-          "Developed embeddable components using Web Components and Shadow DOM, reducing integration time by 30%.",
-          "Optimized API interactions using React Query, reducing load times by 40%.",
-          "Wrote end-to-end tests using Playwright to validate form flows and accessibility."
+          "Built and maintained a React/Next.js B2B dashboard with AI-driven sports insights and no-code features, showcasing interactive player and game stats, projections, and real-time performance to client partners.",
+          "Implemented and maintained a white-label Brackets solution for NBA, NFL, NHL, and NCAAB, offering real-time interactive brackets, personalized predictions, and enhanced fan engagement.",
+          "Developed FairPlay's \"Value Bet\" component, showcasing top spreads, totals, and player props from bookmakers while highlighting the best bets using market odds and line values.",
+          "Collaborated with UX designer to translate Figma prototypes into pixel-perfect, accessible UIs optimized for performance.",
+          "Worked closely with backend developers to implement APIs, enabling reliable and efficient data integration for key product features.",
+          "Leveraged Server-Side Rendering (SSR) to improve SEO and scalability under high-traffic conditions.",
+          "Delivered clean, maintainable TypeScript/JavaScript code supported by end-to-end Playwright tests for production reliability."
         ]
       },
       {
@@ -131,23 +132,10 @@
         "startDate": "November 2020",
         "endDate": "Present",
         "objectives": [
-          "Designed and delivered responsive web applications and landing pages for clients across healthcare, beauty, and local retail using HTML5, SCSS, JavaScript, and jQuery.",
-          "Collaborated with clients to gather requirements, present mockups, and iterate designs aligned with mobile-first UX principles.",
-          "Implemented mobile-first designs and ensured WCAG-compliant accessibility.",
-          "Maintained client relationships, delivered under tight deadlines, and handled QA/testing independently."
-        ]
-      },
-      {
-        "position": "Assistant Manager",
-        "company": "Rogers Communications",
-        "location": "Toronto, ON",
-        "startDate": "October 2019",
-        "endDate": "May 2022",
-        "objectives": [
-          "Led a high-performing sales team and managed daily retail operations in a fast-paced environment.",
-          "Developed Excel-based dashboards for team performance tracking and goal setting.",
-          "Trained and coached staff in both technical product knowledge and digital service tools, supporting over 100+ successful service activations monthly",
-          "Facilitated hiring, onboarding, and ongoing performance reviews in alignment with corporate KPIs."
+          "Designed and delivered responsive applications and landing pages using React, Next.js, and Tailwind CSS.",
+          "Integrated REST APIs and headless CMSs (Strapi, Contentful) to deliver scalable content-driven platforms.",
+          "Ensured WCAG-compliant accessibility, SEO, and cross-browser performance.",
+          "Partnered with clients from healthcare, retail, and beauty to gather requirements, build prototypes, and deliver polished solutions."
         ]
       }
     ],
@@ -201,24 +189,7 @@
       "stack": ["NextJS", "Redux", "ChakraUI", "Framer Motion", "Typescript"],
       "url": "https://newty.vercel.app",
       "repo": "https://github.com/jeremiahcanlas/newty",
-      "image": "/assets/nty2.png",
-      "altImage": "/assets/nty1.png"
-    },
-    {
-      "name": "Portfolio",
-      "details": "A comprehensive showcase highlighting my expertise in ReactJS, NextJS, and Chakra UI, featuring a range of projects—from dynamic e-commerce platforms to custom homepages. This portfolio emphasizes my focus on blending design and functionality, demonstrating my problem-solving skills and commitment to user-centered development.",
-      "stack": [
-        "NextJS",
-        "ChakraUI",
-        "Axios",
-        "Framer Motion",
-        "Formik",
-        "Typescript"
-      ],
-      "url": "https://jeremiahcanlas.com",
-      "repo": "https://github.com/jeremiahcanlas/newport",
-      "image": "/assets/prt.png",
-      "altImage": "/assets/prt2.png"
+      "image": "/assets/nty1.png"
     },
     {
       "name": "Through the Woods",
