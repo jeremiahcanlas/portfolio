@@ -2,19 +2,21 @@
   "hero": {
     "intro": "Hello, my name is",
     "name": "Jeremiah",
-    "info": "I am a software developer"
+    "info": "I am a web developer, and I love building stuff"
   },
   "about": {
-    "title": "A bit about me",
+    "title": "",
     "body": [
-      "Hi, I'm Jeremiah — a software developer who turns ideas into fast, accessible, and visually polished web experiences.",
-      "I blend creativity with precision, building intuitive UIs and writing clean, maintainable code using modern tools like React, Next.js, and Tailwind CSS. With hands-on experience across both front-end and back-end workflows, I enjoy solving real-world problems and delivering scalable, user-focused solutions.",
-      "Each project is a chance to bring together design, performance, and interactivity — crafting experiences that are not just functional, but feel great to use."
+      "With over 3+ years of professional experience turning ideas into fast, simple and visually pleasing web applications and tools.",
+      "I combine creativity with performance, building easy-to-use UI and writing clean, maintainable code for better developer and user experience.",
+      "With hands-on experience across front-end and backend workflows, I enjoy solving challenging tasks or bugs while delivering scalability and simple user-focused solutions.",
+      "Each project is a chance to bring together design, performance, and interactivity.",
+      "Crafting experiences that are not just functional, but feel great to use."
     ]
   },
   "resume": {
     "name": "Jeremiah Canlas",
-    "title": "Software Developer",
+    "title": "Web Developer",
     "resumePath": "/assets/jeremiah-canlas-resume.pdf",
     "social": [
       {
@@ -141,6 +143,16 @@
     ],
     "projects": [
       {
+        "name": "New Tab Homie",
+        "link": "chromewebstore.google.com/new-tab-homie",
+        "url": "https://chromewebstore.google.com/detail/new-tab-homie/fompnhapcdbjbekdabkplcddnmmapbko?authuser=0&hl=en",
+        "details": [
+          "A Chrome extension that turns the new tab page into a clean, minimalist dashboard with a personalized greeting, live weather, quick search, daily quotes, and customizable settings.",
+          "Built using React, Vite, Tailwind, and TypeScript.",
+          "Focuses on simplicity, performance, and user-centered design."
+        ]
+      },
+      {
         "name": "Newty",
         "link": "newty.netlify.app",
         "url": "https://newty.vercel.app",
@@ -169,26 +181,24 @@
           "Built with React, SCSS, and Framer Motion.",
           "Includes a landing page, subscription flow, and checkout process."
         ]
-      },
-      {
-        "name": "Homepage",
-        "link": "jc-homepage.netlify.app",
-        "url": "https://jc-homepage.netlify.app",
-        "details": [
-          "Personal homepage built with Gatsby and SCSS.",
-          "Displays a greeting, live weather data, and quotes using external APIs.",
-          "Demonstrates API integration and component modularity."
-        ]
       }
     ]
   },
   "projects": [
     {
+      "name": "New Tab Homie",
+      "details": "New Tab Homie is a Chrome extension that turns the new tab page into a clean, minimalist dashboard with a personalized greeting, live weather, quick search, daily quotes, and customizable settings. It focuses on simplicity, performance, and user-centered design while providing a scalable foundation for future features.",
+      "stack": ["React", "Vite", "Tailwind", "TypeScript"],
+      "url": "https://chromewebstore.google.com/detail/new-tab-homie/fompnhapcdbjbekdabkplcddnmmapbko?authuser=0&hl=en",
+      "repo": "https://github.com/jeremiahcanlas/new-tab-homie",
+      "image": "/assets/nth.png"
+    },
+    {
       "name": "Newty",
       "details": "Newty is a productivity timer app built with Next.js, Chakra UI, and Redux, inspired by the Pomodoro Technique. It features a responsive UI that helps users track work intervals and breaks with a clean, focused interface designed for distraction-free time management.",
       "stack": ["NextJS", "Redux", "ChakraUI", "Framer Motion", "Typescript"],
       "url": "https://newty.vercel.app",
-      "repo": "https://github.com/jeremiahcanlas/newty",
+      "repo": "https://github.com/jeremiahcanlas/new-tab-homie",
       "image": "/assets/nty1.png"
     },
     {
@@ -210,7 +220,7 @@
     },
     {
       "name": "Experience Rally",
-      "details": "Experience Rally is a front-end e-commerce prototype built with React, SCSS, and Framer Motion. The app highlights three rally event subscription packages with a seamless user flow that includes a landing page, tiered pricing, checkout logic, and confirmation messaging—all while demonstrating reusable components and animation best practices.",
+      "details": "Experience Rally is a front-end e-commerce prototype built using React, SCSS, and Framer Motion. It showcases three rally event subscription tiers through a smooth, intuitive flow from landing page to pricing, checkout, and confirmation, while emphasizing clean component architecture and polished animations.",
       "stack": [
         "HTML5",
         "Javascript",
@@ -223,23 +233,6 @@
       "url": "https://experience-rally.netlify.app",
       "repo": "https://github.com/jeremiahcanlas/experience",
       "image": "/assets/rally.png"
-    },
-    {
-      "name": "Homepage",
-      "details": "Homepage is a personal landing page created with GatsbyJS and SCSS. It features a dynamic greeting, real-time weather updates from the OpenWeather API, and a random quote generator. The project demonstrates external API integration, component-based architecture, and thoughtful design for a personalized user experience.",
-      "stack": [
-        "HTML5",
-        "Javascript",
-        "React",
-        "Gatsby",
-        "GraphQL",
-        "Sass",
-        "Axios",
-        "Framer Motion"
-      ],
-      "url": "https://jc-homepage.netlify.app",
-      "repo": "https://github.com/jeremiahcanlas/homepage",
-      "image": "/assets/hp.png"
     }
   ]
 }

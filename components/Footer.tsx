@@ -8,8 +8,8 @@ import {
   useColorMode,
 } from '@chakra-ui/react';
 import { Link as LinkScroll } from 'react-scroll';
-import { FaGithub, FaLinkedin, FaChevronUp } from 'react-icons/fa';
-import portfolioData from '../public/data/data.json';
+import { FaChevronUp } from 'react-icons/fa';
+import portfolioData from '../data/data.json';
 import mapIcon from '../utils/mapIcon';
 
 const Footer = () => {
@@ -23,7 +23,7 @@ const Footer = () => {
         <LinkScroll to="scroll-top" smooth duration={800}>
           <Icon
             as={FaChevronUp}
-            color={colorMode === 'light' ? 'black' : 'white'}
+            color={'black'}
             fontSize="1em"
             cursor="pointer"
           />
@@ -45,7 +45,7 @@ const Footer = () => {
             >
               <Icon
                 as={mapIcon(item.name)}
-                color={colorMode === 'light' ? 'black' : 'white'}
+                color={'black'}
                 fontSize="2em"
                 mb="1em"
                 opacity="0.8"

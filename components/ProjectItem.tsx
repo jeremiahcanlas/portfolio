@@ -10,12 +10,33 @@ import {
   useColorMode,
 } from '@chakra-ui/react';
 import Image from 'next/image';
-import Tilt from 'react-tilt';
+import { motion, useMotionValue, useTransform } from 'framer-motion';
+import { useRef } from 'react';
 import gradient from '../styles/gradients.module.scss';
 import styles from '../styles/projects.module.scss';
 
 const ProjectItem = ({ project }: any) => {
   const { colorMode } = useColorMode();
+  const ref = useRef<HTMLDivElement>(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const rotateX = useTransform(y, [-0.5, 0.5], [5, -5]);
+  const rotateY = useTransform(x, [-0.5, 0.5], [-5, 5]);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    x.set((e.clientX - centerX) / rect.width);
+    y.set((e.clientY - centerY) / rect.height);
+  };
+
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
 
   return (
     <Stack my={'2em'} direction={['column', 'column', 'row']} spacing="6">
@@ -70,36 +91,49 @@ const ProjectItem = ({ project }: any) => {
       </Container>
 
       <Container margin="0" p={0}>
-        <Tilt
-          options={{
-            reverse: false,
-            max: 5,
+        <motion.div
+          ref={ref}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+          style={{
             perspective: 1000,
-            scale: 1,
-            speed: 500,
-            transition: true,
-            axis: null,
-            reset: true,
-            easing: 'cubic-bezier(.03,.98,.52,.99)',
+            transformStyle: 'preserve-3d',
           }}
         >
-          <a href={project.url} target="_blank" rel="noreferrer">
-            <Box display="block" border="2px solid white" overflow={'hidden'}>
-              <Image
-                src={
-                  project.altImage && colorMode === 'light'
-                    ? project.altImage
-                    : project.image
-                }
-                width="40"
-                height="40"
-                alt={`${project.name} image`}
-                layout="responsive"
-                priority
-              />
-            </Box>
-          </a>
-        </Tilt>
+          <motion.div
+            style={{
+              rotateX,
+              rotateY,
+              transformStyle: 'preserve-3d',
+            }}
+            transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+          >
+            <a href={project.url} target="_blank" rel="noreferrer">
+              <Box
+                position="relative"
+                display="block"
+                border="2px solid white"
+                overflow={'hidden'}
+                width="100%"
+                height="auto"
+                aspectRatio="16/9"
+              >
+                <Image
+                  src={
+                    project.altImage && colorMode === 'light'
+                      ? project.altImage
+                      : project.image
+                  }
+                  alt={`${project.name} image`}
+                  fill
+                  style={{ objectFit: 'cover' }}
+                  priority
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                />
+              </Box>
+            </a>
+          </motion.div>
+        </motion.div>
       </Container>
     </Stack>
   );

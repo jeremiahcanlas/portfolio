@@ -3,17 +3,22 @@ import {
   FormErrorMessage,
   FormControl,
   Textarea,
-} from "@chakra-ui/react";
-import { Field } from "formik";
+} from '@chakra-ui/react';
+import { Field } from 'formik';
 
 interface Props {
-  placeholder: string | undefined;
-  name: string | undefined;
-  type: any | "";
-  textbox: boolean | null;
+  placeholder?: string;
+  name?: string;
+  type?: string;
+  textbox?: boolean;
 }
 
-const FormField: React.FC<Props> = ({ placeholder, name, type, textbox }) => {
+const FormField: React.FC<Props> = ({
+  placeholder = '',
+  name,
+  type = 'text',
+  textbox = false,
+}) => {
   return (
     <Field name={name}>
       {({ field, meta }: any) => {
@@ -25,7 +30,7 @@ const FormField: React.FC<Props> = ({ placeholder, name, type, textbox }) => {
                 variant="flushed"
                 id={name}
                 placeholder={placeholder}
-                height={["200px", "150px"]}
+                height={['200px', '150px']}
               />
             ) : (
               <Input
@@ -42,12 +47,6 @@ const FormField: React.FC<Props> = ({ placeholder, name, type, textbox }) => {
       }}
     </Field>
   );
-};
-
-FormField.defaultProps = {
-  placeholder: "",
-  type: "text",
-  textbox: false,
 };
 
 export default FormField;

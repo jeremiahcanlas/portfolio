@@ -1,7 +1,7 @@
 import { Box, Text } from '@chakra-ui/react';
-import portfolioData from '../public/data/data.json';
+import portfolioData from '../data/data.json';
 import ProjectItem from './ProjectItem';
-import Fade from 'react-reveal';
+import { motion } from 'framer-motion';
 
 const Projects = () => {
   const { projects } = portfolioData;
@@ -23,9 +23,15 @@ const Projects = () => {
       <Box width={'100%'}>
         {projects.map((project) => {
           return (
-            <Fade key={project.name} delay={500}>
+            <motion.div
+              key={project.name}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true, margin: '-100px' }}
+              transition={{ delay: 0.2, duration: 0.5 }}
+            >
               <ProjectItem project={project} />
-            </Fade>
+            </motion.div>
           );
         })}
       </Box>

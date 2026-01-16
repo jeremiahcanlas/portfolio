@@ -1,8 +1,8 @@
-import portfolioData from '../public/data/data.json';
+import portfolioData from '../data/data.json';
 import { Box, Stack, Text, useColorMode, Button } from '@chakra-ui/react';
 import Link from 'next/link';
 import { Link as LinkScroll } from 'react-scroll';
-import Fade from 'react-reveal';
+import { motion } from 'framer-motion';
 import gradient from '../styles/gradients.module.scss';
 
 const AboutMe = () => {
@@ -19,7 +19,12 @@ const AboutMe = () => {
         letterSpacing={['1px', '1.6px']}
         lineHeight={8}
       >
-        <Fade delay={200} duration={1000}>
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, margin: '-100px' }}
+          transition={{ delay: 0.1, duration: 0.5 }}
+        >
           <Text
             fontSize={'1.6em'}
             fontWeight={700}
@@ -32,11 +37,17 @@ const AboutMe = () => {
           >
             {about.title}
           </Text>
-        </Fade>
+        </motion.div>
         {about.body.map((text, index) => (
-          <Fade delay={200} duration={1000} key={`about_me_text_${index}`}>
+          <motion.div
+            key={`about_me_text_${index}`}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: '-100px' }}
+            transition={{ delay: 0.1, duration: 0.5 }}
+          >
             <Text>{text}</Text>
-          </Fade>
+          </motion.div>
         ))}
       </Stack>
       <Box mt="3em">
@@ -67,7 +78,7 @@ const AboutMe = () => {
                 : gradient.darkBGradient
             }
           >
-            View Projects
+            My Projects
           </Button>
         </LinkScroll>
       </Box>

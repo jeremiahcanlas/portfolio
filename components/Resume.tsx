@@ -13,11 +13,11 @@ import {
   ListItem,
   Button,
 } from '@chakra-ui/react';
-import portfolioData from '../public/data/data.json';
+import portfolioData from '../data/data.json';
 import { FaDownload } from 'react-icons/fa';
 import mapIcon from '../utils/mapIcon';
+import { AiFillHome } from 'react-icons/ai';
 
-// Digital Resume
 const Resume = () => {
   const { resume } = portfolioData;
 
@@ -26,8 +26,17 @@ const Resume = () => {
 
   return (
     <Box height={'100%'}>
-      {/*Intro*/}
-
+      <Link
+        href={'/'}
+        position={'sticky'}
+        paddingTop={'1.5em'}
+        top={0}
+        left={0}
+      >
+        <Button variant={'ghost'} size={'md'} _focus={{ outline: 'none' }}>
+          <Icon fontSize={['1.2em', '2em']} as={AiFillHome} />
+        </Button>
+      </Link>
       <Container>
         <Text as="h1" fontSize={'2.2em'} fontWeight={700} letterSpacing="1px">
           {name}
