@@ -59,7 +59,7 @@ const Footer = () => {
       </HStack>
 
       <Text fontWeight="300" fontSize="0.8em" letterSpacing="0.8px">
-        {new Date().getFullYear()} {resume.name}
+        © {new Date().getFullYear()} {resume.name}
       </Text>
     </Container>
   );
