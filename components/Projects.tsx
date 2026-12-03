@@ -1,20 +1,12 @@
-import { Box, Text } from '@chakra-ui/react';
+import { Box, Container, Text } from '@chakra-ui/react';
 import projects from '../data/projects.json';
 import ProjectItem from './ProjectItem';
 import { m } from 'framer-motion';
 
 const Projects = () => {
   return (
-    <Box
-      id="project-section"
-      maxW={['90%', '70%']}
-      my="20em"
-      mx="auto"
-      height={'100%'}
-    >
-      <Text
-        style={{ letterSpacing: '1px', fontWeight: 700, fontSize: '2.2em' }}
-      >
+    <Container id="project-section" maxW="content" py={['3em', '5em']}>
+      <Text as="h2" fontSize="2.2rem" fontWeight={700} letterSpacing="1px">
         Projects
       </Text>
 
@@ -33,7 +25,7 @@ const Projects = () => {
           );
         })}
       </Box>
-    </Box>
+    </Container>
   );
 };
 

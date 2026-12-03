@@ -1,5 +1,5 @@
 import about from '../data/about.json';
-import { Box, Stack, Text, Button } from '@chakra-ui/react';
+import { Container, Stack, Text, Button } from '@chakra-ui/react';
 import Link from 'next/link';
 import { m } from 'framer-motion';
 import { scrollToId } from '../utils/scrollTo';
@@ -7,13 +7,13 @@ import gradient from '../styles/gradients.module.scss';
 
 const AboutMe = () => {
   return (
-    <Box id="about" my="3em" width={['100%', '100%', '60%']} mx="auto">
+    <Container id="about" maxW="content" py={['3em', '4em']}>
       <Stack
         direction={'column'}
-        mx="1em"
+        maxW="70ch"
         spacing={'1em'}
-        letterSpacing={['1px', '1.6px']}
-        lineHeight={8}
+        fontSize={['md', 'lg']}
+        lineHeight="tall"
       >
         <m.div
           initial={{ opacity: 0 }}
@@ -21,12 +21,7 @@ const AboutMe = () => {
           viewport={{ once: true, margin: '-100px' }}
           transition={{ delay: 0.1, duration: 0.5 }}
         >
-          <Text
-            fontSize={'1.6em'}
-            fontWeight={700}
-            bgGradient="linear(to-l, black,black)"
-            bgClip="text"
-          >
+          <Text as="h2" fontSize="2.2rem" fontWeight={700} letterSpacing="1px">
             {about.title}
           </Text>
         </m.div>
@@ -42,35 +37,31 @@ const AboutMe = () => {
           </m.div>
         ))}
       </Stack>
-      <Box mt="3em">
-        <Button
-          as={Link}
-          href="/resume"
-          mx="1em"
-          borderRadius="2px"
-          _focus={{ outline: 'none' }}
-          display="flex"
-          w="fit-content"
-          letterSpacing="1px"
-          variant="outline"
-        >
-          Resume
-        </Button>
+      <Stack direction="row" spacing="4" mt="3em" wrap="wrap">
         <Button
           onClick={() => scrollToId('project-section', -50)}
-          mt="1em"
-          mx="1em"
           borderRadius="2px"
           _focus={{ outline: 'none' }}
-          display="block"
           letterSpacing="1px"
           size="lg"
           className={gradient.lightBGradient}
         >
           My Projects
         </Button>
-      </Box>
-    </Box>
+        <Button
+          as={Link}
+          href="/resume"
+          borderRadius="2px"
+          _focus={{ outline: 'none' }}
+          letterSpacing="1px"
+          size="lg"
+          variant="outline"
+          borderColor="blackAlpha.700"
+        >
+          Resume
+        </Button>
+      </Stack>
+    </Container>
   );
 };
 

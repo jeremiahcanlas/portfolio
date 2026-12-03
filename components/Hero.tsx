@@ -5,14 +5,15 @@ import { scrollToId } from '../utils/scrollTo';
 const Hero = () => {
   return (
     <Container
-      height="100vh"
-      width="100%"
-      textAlign="left"
-      centerContent
+      maxW="content"
+      minH="100vh"
+      sx={{ '@supports (min-height: 100svh)': { minHeight: '100svh' } }}
+      display="flex"
+      flexDirection="column"
       justifyContent="center"
       cursor={'default'}
     >
-      <Box w={['100%', '90%', '100%']} h="50vh" className="fade-in">
+      <Box className="fade-in">
         <Box letterSpacing="1px">
           <Text fontWeight={800} fontSize={['1em', '1.5em']}>
             {hero.intro}

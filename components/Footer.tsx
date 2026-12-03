@@ -20,6 +20,13 @@ const Footer = () => {
           onClick={scrollToTop}
           aria-label="Back to top"
           cursor="pointer"
+          transition="transform 0.2s ease-out"
+          _hover={{ transform: 'translateY(-2px)' }}
+          sx={{
+            '@media (prefers-reduced-motion: reduce)': {
+              _hover: { transform: 'none' },
+            },
+          }}
         >
           <Icon as={FaChevronUp} color={'black'} fontSize="1em" />
         </Box>
@@ -52,7 +59,7 @@ const Footer = () => {
       </HStack>
 
       <Text fontWeight="300" fontSize="0.8em" letterSpacing="0.8px">
-        {new Date().getFullYear()} {resume.name}
+        © {new Date().getFullYear()} {resume.name}
       </Text>
     </Container>
   );

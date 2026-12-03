@@ -12,7 +12,6 @@ import Image from 'next/image';
 import { m, useMotionValue, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import gradient from '../styles/gradients.module.scss';
-import styles from '../styles/projects.module.scss';
 import type projects from '../data/projects.json';
 
 type Project = (typeof projects)[number];
@@ -40,10 +39,14 @@ const ProjectItem = ({ project }: { project: Project }) => {
   };
 
   return (
-    <Stack my={'2em'} direction={['column', 'column', 'row']} spacing="6">
+    <Stack
+      my={'2em'}
+      direction={['column-reverse', 'column-reverse', 'row']}
+      spacing="6"
+    >
       <Container minW={['50%']} borderRadius="2px" padding="0">
         <Box>
-          <Text fontWeight={'700'} letterSpacing="1px" fontSize="1.5em">
+          <Text as="h3" fontWeight={'700'} letterSpacing="1px" fontSize="1.5em">
             {project.name}
           </Text>
           <Text lineHeight={'7'} letterSpacing="0.2px" mt="1em">
@@ -56,7 +59,17 @@ const ProjectItem = ({ project }: { project: Project }) => {
             {project.stack.map((item) => {
               return (
                 <WrapItem key={item}>
-                  <Badge variant="outline" fontSize="0.7em">
+                  <Badge
+                    variant="subtle"
+                    bg="gray.200"
+                    color="gray.700"
+                    textTransform="none"
+                    fontSize="0.8em"
+                    fontWeight={500}
+                    borderRadius="full"
+                    px="2.5"
+                    py="0.5"
+                  >
                     {item}
                   </Badge>
                 </WrapItem>
@@ -81,7 +94,6 @@ const ProjectItem = ({ project }: { project: Project }) => {
             rel="noreferrer"
             borderRadius="2px"
             variant="ghost"
-            className={styles.buttonstyle}
           >
             Source Code
           </Button>
@@ -110,11 +122,19 @@ const ProjectItem = ({ project }: { project: Project }) => {
               <Box
                 position="relative"
                 display="block"
-                border="2px solid white"
                 overflow={'hidden'}
+                borderRadius="lg"
+                boxShadow="lg"
                 width="100%"
                 height="auto"
                 aspectRatio="16/9"
+                sx={{
+                  '& img': { transition: 'transform 0.4s ease-out' },
+                  '&:hover img': { transform: 'scale(1.03)' },
+                  '@media (prefers-reduced-motion: reduce)': {
+                    '&:hover img': { transform: 'none' },
+                  },
+                }}
               >
                 <Image
                   src={project.image}
