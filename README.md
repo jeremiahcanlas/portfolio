@@ -1,8 +1,77 @@
-# Welcome to my portfolio
+# Jeremiah Canlas — Portfolio
 
-My name is jeremiah and welcome to my portfolio's short but sweet documentation.
+My personal portfolio and resume site, live at [jeremiahcanlas.com](https://jeremiahcanlas.com).
 
-### The Stack I use:
+It's a small, statically generated Next.js site with two pages: a home page (intro, about, projects) and a `/resume` page with a downloadable PDF.
 
-- NextJS
-- Chakra UI
+## Tech stack
+
+- [Next.js 16](https://nextjs.org) (Pages Router, static generation)
+- [React 19](https://react.dev) + TypeScript
+- [Chakra UI](https://v2.chakra-ui.com) for layout and components
+- [Motion](https://motion.dev) (framer-motion) for scroll-in and tilt animations
+- SCSS modules for a few custom styles
+- [react-icons](https://react-icons.github.io/react-icons/)
+
+## Getting started
+
+Requires **Node 24** (see `.nvmrc`).
+
+```bash
+nvm use
+npm install
+npm run dev
+```
+
+Then open [http://localhost:3000](http://localhost:3000).
+
+## Scripts
+
+| Command              | What it does                                             |
+| -------------------- | -------------------------------------------------------- |
+| `npm run dev`        | Start the dev server                                     |
+| `npm run build`      | Production build                                         |
+| `npm start`          | Serve the production build on port 3000                  |
+| `npm run lint`       | Lint with ESLint (`eslint.config.mjs`)                   |
+| `npm run format`     | Format everything with Prettier                          |
+| `npm run lighthouse` | Desktop Lighthouse audit of `localhost:3000` (see below) |
+
+## Editing content
+
+All copy lives in `data/` as JSON, one file per section, so most updates don't touch any components:
+
+| File                 | Used by            | Contents                                                       |
+| -------------------- | ------------------ | -------------------------------------------------------------- |
+| `data/hero.json`     | `Hero`             | Intro line, name, tagline                                      |
+| `data/about.json`    | `AboutMe`          | About section paragraphs                                       |
+| `data/projects.json` | `Projects`         | Project cards: description, stack, live/repo links, screenshot |
+| `data/resume.json`   | `Resume`, `Footer` | Name, title, social links, skills, employment, resume projects |
+
+Images and the resume PDF live in `public/assets/`. To update the resume, edit `data/resume.json` and replace `public/assets/jeremiah-canlas-resume.pdf`.
+
+## Project structure
+
+```
+components/   Page sections (Hero, AboutMe, Projects, ProjectItem, Footer, Resume) plus Layout and Meta
+data/         Site content as JSON (see above)
+pages/        index (home), resume, _app (Chakra + Motion providers), _document (html lang)
+public/       Favicon, project screenshots, resume PDF
+styles/       Global styles, CSS fade-in animation, SCSS modules
+utils/        scrollTo (native smooth scroll), mapIcon (social icon lookup)
+```
+
+## Performance
+
+To check performance locally, build and serve the site, then run Lighthouse:
+
+```bash
+npm run build && npm start
+# in another terminal
+npm run lighthouse
+```
+
+Reports are written to `.lighthouse/` (gitignored) as HTML and JSON. Set `LH_NAME` to name a run, e.g. `LH_NAME=before npm run lighthouse`.
+
+## Notes
+
+- The pages set `noindex, nofollow` on purpose (`components/Meta.tsx`), so the site stays out of search results.
