@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "lighthouse": "mkdir -p .lighthouse && lighthouse http://localhost:3000 --preset=desktop --output=json --output=html --output-path=./.lighthouse/${LH_NAME:-report} --chrome-flags=--headless=new --quiet"
   },
   "dependencies": {
     "@chakra-ui/react": "^2.5.5",
@@ -29,6 +30,7 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.0",
+    "lighthouse": "^13.7.0",
     "prettier": "^3.3.3",
     "sass": "^1.53.0",
     "typescript": "^5.0.3"
