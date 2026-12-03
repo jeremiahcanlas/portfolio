@@ -28,7 +28,7 @@ const Footer = () => {
             },
           }}
         >
-          <Icon as={FaChevronUp} color={'black'} fontSize="1em" />
+          <Icon as={FaChevronUp} color="fg" fontSize="1em" />
         </Box>
 
         <Text fontSize={'0.8em'}>Back to Top</Text>
@@ -47,7 +47,7 @@ const Footer = () => {
             >
               <Icon
                 as={mapIcon(item.name)}
-                color={'black'}
+                color="fg"
                 fontSize="2em"
                 mb="1em"
                 opacity="0.8"

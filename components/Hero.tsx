@@ -21,7 +21,7 @@ const Hero = () => {
           <Text
             lineHeight={1}
             fontWeight={700}
-            bgGradient="linear(to-l, #8711c1,#2472fc)"
+            bgImage="linear-gradient(to left, var(--chakra-colors-brandPurple), var(--chakra-colors-brandBlue))"
             bgClip="text"
             letterSpacing="1.5px"
             fontSize={['2.7em', '3em']}
@@ -47,11 +47,11 @@ const Hero = () => {
           mt="0.5em"
           borderWidth={'1px'}
           borderRadius="2px"
-          borderColor="blackAlpha.700"
+          borderColor="borderStrong"
           variant="outline"
           _active={{ backgroundColor: 'transparent' }}
         >
-          <Text fontWeight={700} color="blackAlpha.800" letterSpacing="0.5px">
+          <Text fontWeight={700} color="fgStrong" letterSpacing="0.5px">
             Know more
           </Text>
         </Button>

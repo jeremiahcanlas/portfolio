@@ -54,7 +54,7 @@ const AboutMe = () => {
           letterSpacing="1px"
           size="lg"
           variant="outline"
-          borderColor="blackAlpha.700"
+          borderColor="borderStrong"
         >
           Resume
         </Button>
