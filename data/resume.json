@@ -2,11 +2,13 @@
   "name": "Jeremiah Canlas",
   "title": "Software Developer",
   "resumePath": "/assets/jeremiah-canlas-resume.pdf",
+  "workAuthorization": "Canadian Citizen",
+  "referencesNote": "*References available upon request.",
   "social": [
     {
       "name": "email",
       "username": "jeremiahcanlas@gmail.com",
-      "url": "jeremiahcanlas@gmail.com",
+      "url": "mailto:jeremiahcanlas@gmail.com",
       "showInFooter": false
     },
     {

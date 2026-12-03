@@ -13,14 +13,44 @@ import {
   ListItem,
   Button,
 } from '@chakra-ui/react';
+import type { ReactNode } from 'react';
 import resume from '../data/resume.json';
 import { FaDownload } from 'react-icons/fa';
-import { getSocial } from '../utils/social';
 import { AiFillHome } from 'react-icons/ai';
+import { getSocial } from '../utils/social';
+
+const Section = ({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) => (
+  <>
+    <Container>
+      <Divider my="1.5em" />
+    </Container>
+    <Container>
+      <Text as="h2" fontWeight={700} fontSize="1.5em" letterSpacing="1.2px">
+        {title}
+      </Text>
+      {children}
+    </Container>
+  </>
+);
 
 const Resume = () => {
-  const { name, title, social, technical, employment, projects, resumePath } =
-    resume;
+  const {
+    name,
+    title,
+    social,
+    technical,
+    employment,
+    projects,
+    resumePath,
+    workAuthorization,
+    referencesNote,
+  } = resume;
 
   return (
     <Box as="main" height={'100%'}>
@@ -65,10 +95,8 @@ const Resume = () => {
                   letterSpacing="0.8px"
                 >
                   <Link
-                    href={
-                      item.name !== 'email' ? item.url : `mailto:${item.url}`
-                    }
-                    target="_blank"
+                    href={item.url}
+                    isExternal={!item.url.startsWith('mailto:')}
                   >
                     {item.username}
                   </Link>
@@ -78,15 +106,8 @@ const Resume = () => {
           })}
         </Stack>
       </Container>
-      <Container>
-        <Divider my="1.5em" />
-      </Container>
-      {/* Technical Skills*/}
-      <Container>
-        <Text as="h2" fontWeight={700} fontSize="1.5em" letterSpacing="1.2px">
-          Technical Skills
-        </Text>
 
+      <Section title="Technical Skills">
         <Stack spacing="3" mt="1em">
           {technical.map((item) => (
             <Box key={item.type}>
@@ -103,18 +124,12 @@ const Resume = () => {
             </Box>
           ))}
         </Stack>
-      </Container>
-      <Container>
-        <Divider my="1.5em" />
-      </Container>
-      {/* Employment/Experience */}
-      <Container>
-        <Text as="h2" fontWeight={700} fontSize="1.5em" letterSpacing="1.2px">
-          Employment
-        </Text>
+      </Section>
+
+      <Section title="Employment">
         <Stack spacing={4} mt="1em">
           {employment.map((job) => (
-            <Box key={job.company}>
+            <Box key={`${job.company}-${job.startDate}`}>
               <Text as="h3" fontSize={'0.8em'}>
                 <b>{job.position}</b>, <i>{job.company}</i>, {job.location}
               </Text>
@@ -133,25 +148,23 @@ const Resume = () => {
             </Box>
           ))}
         </Stack>
-      </Container>
-      <Container>
-        <Divider my="1.5em" />
-      </Container>
-      <Container>
-        <Text as="h2" fontWeight={700} fontSize="1.5em" letterSpacing="1.2px">
-          Projects
-        </Text>
+      </Section>
 
+      <Section title="Projects">
         <Stack mt="1em">
           {projects.map((proj) => (
             <Box key={proj.name}>
               <Text fontSize={'1em'} fontWeight={700}>
                 {proj.name}
               </Text>
-              <Link href={proj.url}>
-                <Text fontSize={'0.8em'} fontStyle="italic">
-                  {proj.link}
-                </Text>
+              <Link
+                href={proj.url}
+                isExternal
+                display="block"
+                fontSize="0.8em"
+                fontStyle="italic"
+              >
+                {proj.link}
               </Link>
 
               <UnorderedList>
@@ -165,14 +178,14 @@ const Resume = () => {
           ))}
           <Box fontSize={'0.8em'}>
             <Text mt="2em">
-              <b>Work Authorization:</b> Canadian Citizen
+              <b>Work Authorization:</b> {workAuthorization}
             </Text>
             <Text fontWeight={600} mt="1em">
-              *References available upon request.
+              {referencesNote}
             </Text>
           </Box>
         </Stack>
-      </Container>
+      </Section>
 
       <Container my="2em">
         <Button
