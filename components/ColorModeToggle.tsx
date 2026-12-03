@@ -32,7 +32,7 @@ const ColorModeToggle = () => {
       position="fixed"
       top="1em"
       right="1em"
-      zIndex={110}
+      zIndex="banner"
       icon={
         <>
           <Icon as={FiMoon} boxSize="1.2em" _dark={{ display: 'none' }} />

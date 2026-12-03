@@ -28,7 +28,6 @@ const AboutMe = () => {
       <Stack direction="row" spacing="4" mt="3em" wrap="wrap">
         <Button
           onClick={() => scrollToSection(SECTION_IDS.projects)}
-          borderRadius="2px"
           letterSpacing="1px"
           size="lg"
           className={gradient.gradientBorder}
@@ -38,7 +37,6 @@ const AboutMe = () => {
         <Button
           as={Link}
           href="/resume"
-          borderRadius="2px"
           letterSpacing="1px"
           size="lg"
           variant="outline"

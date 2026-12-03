@@ -47,7 +47,6 @@ const Hero = () => {
           size="md"
           mt="0.5em"
           borderWidth={'1px'}
-          borderRadius="2px"
           borderColor="borderStrong"
           variant="outline"
           _active={{ backgroundColor: 'transparent' }}

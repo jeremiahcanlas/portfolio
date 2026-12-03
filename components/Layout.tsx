@@ -10,7 +10,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
         pos={'sticky'}
         top={0}
         p="0.8em"
-        zIndex={100}
+        zIndex="sticky"
         bgGradient={
           'linear-gradient(to top, transparent, var(--chakra-colors-canvas) 40%)'
         }
@@ -20,7 +20,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
         pos={'sticky'}
         bottom={0}
         p="0.8em"
-        zIndex={100}
+        zIndex="sticky"
         bgGradient={
           'linear-gradient(to bottom, transparent, var(--chakra-colors-canvas) 40%)'
         }

@@ -51,6 +51,7 @@ const theme = extendTheme({
   components: {
     Button: {
       baseStyle: {
+        borderRadius: '2px',
         transitionProperty: 'transform, box-shadow, background-color, color',
         transitionDuration: '0.2s',
         transitionTimingFunction: 'ease-out',
