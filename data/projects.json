@@ -1,0 +1,51 @@
+[
+  {
+    "name": "New Tab Homie",
+    "details": "New Tab Homie is a Chrome extension that turns the new tab page into a clean, minimalist dashboard with a personalized greeting, live weather, quick search, daily quotes, and customizable settings. It focuses on simplicity, performance, and user-centered design while providing a scalable foundation for future features.",
+    "stack": ["React", "Vite", "Tailwind", "TypeScript"],
+    "url": "https://chromewebstore.google.com/detail/new-tab-homie/fompnhapcdbjbekdabkplcddnmmapbko?authuser=0&hl=en",
+    "repo": "https://github.com/jeremiahcanlas/new-tab-homie",
+    "image": "/assets/nth.png"
+  },
+  {
+    "name": "Newty",
+    "details": "Newty is a productivity timer app built with Next.js, Chakra UI, and Redux, inspired by the Pomodoro Technique. It features a responsive UI that helps users track work intervals and breaks with a clean, focused interface designed for distraction-free time management.",
+    "stack": ["NextJS", "Redux", "ChakraUI", "Framer Motion", "Typescript"],
+    "url": "https://newty.vercel.app",
+    "repo": "https://github.com/jeremiahcanlas/new-tab-homie",
+    "image": "/assets/nty1.png"
+  },
+  {
+    "name": "Through the Woods",
+    "details": "Through the Woods is a personal hiking blog application developed using Next.js, Strapi CMS, MongoDB, and Cloudinary. It allows authenticated users to create, update, and manage trail posts with dynamic image uploads, showcasing full CRUD functionality and a mobile-first layout for outdoor journaling.",
+    "stack": [
+      "NextJS",
+      "NextAuth",
+      "ChakraUI",
+      "Strapi",
+      "MongoDB",
+      "Cloudinary",
+      "Axios",
+      "MapboxGL"
+    ],
+    "url": "https://throughthewoods.netlify.app",
+    "repo": "https://github.com/jeremiahcanlas/through-the-woods",
+    "image": "/assets/ttw.png"
+  },
+  {
+    "name": "Experience Rally",
+    "details": "Experience Rally is a front-end e-commerce prototype built using React, SCSS, and Framer Motion. It showcases three rally event subscription tiers through a smooth, intuitive flow from landing page to pricing, checkout, and confirmation, while emphasizing clean component architecture and polished animations.",
+    "stack": [
+      "HTML5",
+      "Javascript",
+      "React",
+      "Sass",
+      "Framer Motion",
+      "React Reveal",
+      "React Responsive"
+    ],
+    "url": "https://experience-rally.netlify.app",
+    "repo": "https://github.com/jeremiahcanlas/experience",
+    "image": "/assets/rally.png"
+  }
+]

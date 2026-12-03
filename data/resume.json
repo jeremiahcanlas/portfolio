@@ -1,0 +1,170 @@
+{
+  "name": "Jeremiah Canlas",
+  "title": "Web Developer",
+  "resumePath": "/assets/jeremiah-canlas-resume.pdf",
+  "social": [
+    {
+      "name": "email",
+      "username": "jeremiahcanlas@gmail.com",
+      "url": "jeremiahcanlas@gmail.com",
+      "showInFooter": false
+    },
+    {
+      "name": "website",
+      "username": "jeremiahcanlas.com",
+      "url": "https://jeremiahcanlas.com",
+      "showInFooter": false
+    },
+    {
+      "name": "github",
+      "username": "jeremiahcanlas",
+      "url": "https://github.com/jeremiahcanlas",
+      "showInFooter": true
+    },
+    {
+      "name": "linkedin",
+      "username": "in/jeremiahcanlas",
+      "url": "https://linkedin.com/in/jeremiahcanlas/",
+      "showInFooter": true
+    }
+  ],
+  "technical": [
+    {
+      "type": "Language & Scripting",
+      "skills": [
+        "HTML5",
+        "CSS3",
+        "SASS/SCSS",
+        "JavaScript (ES6+)",
+        "TypeScript"
+      ]
+    },
+    {
+      "type": "Frameworks",
+      "skills": [
+        "React",
+        "Next.js",
+        "Gatsby",
+        "Chakra UI",
+        "Styled Components",
+        "Framer Motion"
+      ]
+    },
+    {
+      "type": "Styling & UI",
+      "skills": [
+        "Tailwind CSS",
+        "CSS Modules",
+        "Responsive Design",
+        "Accessibility (WCAG)"
+      ]
+    },
+    {
+      "type": "State & Data Management",
+      "skills": [
+        "React Query",
+        "Redux/Toolkit",
+        "Context API",
+        "GraphQL",
+        "REST APIs",
+        "MongoDB"
+      ]
+    },
+    {
+      "type": "Back-End",
+      "skills": [
+        "Websockets",
+        "Express.js",
+        "Node.js",
+        "Strapi",
+        "Contentful",
+        "NextAuth"
+      ]
+    },
+    {
+      "type": "Testing & QA",
+      "skills": ["Jest", "Vitest", "React Testing Library", "Playwright"]
+    },
+    {
+      "type": "Collaboration & Tools",
+      "skills": ["git", "JIRA", "Figma", "Agile/Scrum"]
+    },
+    {
+      "type": "Build & Deployment",
+      "skills": ["Vercel", "Netlify", "Vite", "Webpack"]
+    }
+  ],
+  "employment": [
+    {
+      "position": "Frontend Developer",
+      "company": "Fairplay Sports Media (formerly Quarter4 Inc.)",
+      "location": "Toronto, ON",
+      "startDate": "June 2022",
+      "endDate": "June 2025",
+      "objectives": [
+        "Built and maintained a React/Next.js B2B dashboard with AI-driven sports insights and no-code features, showcasing interactive player and game stats, projections, and real-time performance to client partners.",
+        "Implemented and maintained a white-label Brackets solution for NBA, NFL, NHL, and NCAAB, offering real-time interactive brackets, personalized predictions, and enhanced fan engagement.",
+        "Developed FairPlay's \"Value Bet\" component, showcasing top spreads, totals, and player props from bookmakers while highlighting the best bets using market odds and line values.",
+        "Collaborated with UX designer to translate Figma prototypes into pixel-perfect, accessible UIs optimized for performance.",
+        "Worked closely with backend developers to implement APIs, enabling reliable and efficient data integration for key product features.",
+        "Leveraged Server-Side Rendering (SSR) to improve SEO and scalability under high-traffic conditions.",
+        "Delivered clean, maintainable TypeScript/JavaScript code supported by end-to-end Playwright tests for production reliability."
+      ]
+    },
+    {
+      "position": "Web Developer",
+      "company": "Independent Freelance",
+      "location": "Toronto, ON",
+      "startDate": "November 2020",
+      "endDate": "Present",
+      "objectives": [
+        "Designed and delivered responsive applications and landing pages using React, Next.js, and Tailwind CSS.",
+        "Integrated REST APIs and headless CMSs (Strapi, Contentful) to deliver scalable content-driven platforms.",
+        "Ensured WCAG-compliant accessibility, SEO, and cross-browser performance.",
+        "Partnered with clients from healthcare, retail, and beauty to gather requirements, build prototypes, and deliver polished solutions."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "New Tab Homie",
+      "link": "chromewebstore.google.com/new-tab-homie",
+      "url": "https://chromewebstore.google.com/detail/new-tab-homie/fompnhapcdbjbekdabkplcddnmmapbko?authuser=0&hl=en",
+      "details": [
+        "A Chrome extension that turns the new tab page into a clean, minimalist dashboard with a personalized greeting, live weather, quick search, daily quotes, and customizable settings.",
+        "Built using React, Vite, Tailwind, and TypeScript.",
+        "Focuses on simplicity, performance, and user-centered design."
+      ]
+    },
+    {
+      "name": "Newty",
+      "link": "newty.netlify.app",
+      "url": "https://newty.vercel.app",
+      "details": [
+        "A focus timer that is based off a time management called the Pomodoro Technique.",
+        "Built using Next.js with Chakara UI, and Redux",
+        "Includes session tracking, break intervals, and UI state management."
+      ]
+    },
+    {
+      "name": "Through the Woods",
+      "link": "throughthewoods.netlify.app",
+      "url": "https://throughthewoods.netlify.app",
+      "details": [
+        "Personal blog for tracking hiking trails across Canada.",
+        "Built with Next.js, Strapi CMS, MongoDB, and Cloudinary.",
+        "Supports authenticated CRUD operations and image upload."
+      ]
+    },
+    {
+      "name": "Experience Rally",
+      "link": "experience-rally.netlify.app",
+      "url": "https://experience-rally.netlify.app",
+      "details": [
+        "Front-end prototype for a subscription-based rally event platform.",
+        "Built with React, SCSS, and Framer Motion.",
+        "Includes a landing page, subscription flow, and checkout process."
+      ]
+    }
+  ]
+}

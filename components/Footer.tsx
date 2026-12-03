@@ -8,7 +8,7 @@ import {
   useColorMode,
 } from '@chakra-ui/react';
 import { FaChevronUp } from 'react-icons/fa';
-import portfolioData from '../data/data.json';
+import resume from '../data/resume.json';
 import mapIcon from '../utils/mapIcon';
 import { scrollToTop } from '../utils/scrollTo';
 
@@ -21,8 +21,6 @@ const socialLabels: Record<string, string> = {
 
 const Footer = () => {
   const { colorMode } = useColorMode();
-
-  const { resume } = portfolioData;
 
   return (
     <Container as="footer" textAlign="center" py="0.8em">

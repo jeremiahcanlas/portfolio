@@ -1,10 +1,9 @@
 import { Container, Box, Text, useColorMode, Button } from '@chakra-ui/react';
-import portfolioData from '../data/data.json';
+import hero from '../data/hero.json';
 import { scrollToId } from '../utils/scrollTo';
 
 const Hero = () => {
   const { colorMode } = useColorMode();
-  const { hero } = portfolioData;
 
   return (
     <Container

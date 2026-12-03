@@ -1,4 +1,4 @@
-import portfolioData from '../data/data.json';
+import about from '../data/about.json';
 import { Box, Stack, Text, useColorMode, Button } from '@chakra-ui/react';
 import Link from 'next/link';
 import { m } from 'framer-motion';
@@ -7,8 +7,6 @@ import gradient from '../styles/gradients.module.scss';
 
 const AboutMe = () => {
   const { colorMode } = useColorMode();
-
-  const { about } = portfolioData;
 
   return (
     <Box id="about" my="3em" width={['100%', '100%', '60%']} mx="auto">

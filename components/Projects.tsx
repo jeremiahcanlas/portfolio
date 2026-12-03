@@ -1,11 +1,9 @@
 import { Box, Text } from '@chakra-ui/react';
-import portfolioData from '../data/data.json';
+import projects from '../data/projects.json';
 import ProjectItem from './ProjectItem';
 import { m } from 'framer-motion';
 
 const Projects = () => {
-  const { projects } = portfolioData;
-
   return (
     <Box
       id="project-section"
