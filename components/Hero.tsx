@@ -19,6 +19,7 @@ const Hero = () => {
             {hero.intro}
           </Text>
           <Text
+            w="fit-content"
             lineHeight={1}
             fontWeight={700}
             bgImage="linear-gradient(to left, var(--chakra-colors-brandPurple), var(--chakra-colors-brandBlue))"
