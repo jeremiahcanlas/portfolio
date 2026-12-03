@@ -2,9 +2,16 @@ import '../styles/globals.scss';
 import type { AppProps } from 'next/app';
 import { ChakraProvider, extendTheme } from '@chakra-ui/react';
 import { LazyMotion, domAnimation } from 'framer-motion';
+import { Geist } from 'next/font/google';
 import Layout from '../components/Layout';
 
+const geist = Geist({ subsets: ['latin'] });
+
 const theme = extendTheme({
+  fonts: {
+    heading: geist.style.fontFamily,
+    body: geist.style.fontFamily,
+  },
   styles: {
     global: {
       body: {
