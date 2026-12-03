@@ -45,7 +45,7 @@ const ProjectItem = ({ project }: { project: Project }) => {
       direction={['column-reverse', 'column-reverse', 'row']}
       spacing="6"
     >
-      <Container minW={['50%']} borderRadius="2px" padding="0">
+      <Container minW={['50%']} padding="0">
         <Box>
           <Text as="h3" fontWeight={'700'} letterSpacing="1px" fontSize="1.5em">
             {project.name}
@@ -81,7 +81,7 @@ const ProjectItem = ({ project }: { project: Project }) => {
             as="a"
             href={project.url}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className={gradient.gradientBorder}
           >
             See Live
@@ -90,8 +90,7 @@ const ProjectItem = ({ project }: { project: Project }) => {
             as="a"
             href={project.repo}
             target="_blank"
-            rel="noreferrer"
-            borderRadius="2px"
+            rel="noopener noreferrer"
             variant="ghost"
           >
             Source Code
@@ -117,7 +116,7 @@ const ProjectItem = ({ project }: { project: Project }) => {
             }}
             transition={{ type: 'spring', stiffness: 300, damping: 20 }}
           >
-            <a href={project.url} target="_blank" rel="noreferrer">
+            <a href={project.url} target="_blank" rel="noopener noreferrer">
               <Box
                 position="relative"
                 display="block"

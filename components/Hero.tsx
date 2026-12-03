@@ -47,12 +47,16 @@ const Hero = () => {
           size="md"
           mt="0.5em"
           borderWidth={'1px'}
-          borderRadius="2px"
           borderColor="borderStrong"
           variant="outline"
           _active={{ backgroundColor: 'transparent' }}
         >
-          <Text fontWeight={700} color="fgStrong" letterSpacing="0.5px">
+          <Text
+            as="span"
+            fontWeight={700}
+            color="fgStrong"
+            letterSpacing="0.5px"
+          >
             Know more
           </Text>
         </Button>

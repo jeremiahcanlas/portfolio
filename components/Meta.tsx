@@ -1,6 +1,7 @@
 import Head from 'next/head';
-
-const SITE_URL = 'https://jeremiahcanlas.com';
+import resume from '../data/resume.json';
+import site from '../data/site.json';
+import { canvas } from '../styles/colors';
 
 interface MetaProps {
   title?: string;
@@ -9,12 +10,12 @@ interface MetaProps {
 }
 
 const Meta = ({
-  title = 'Jeremiah Canlas',
-  description = 'Jeremiah Canlas is a software developer who builds web and mobile apps with React, Next.js and TypeScript.',
+  title = resume.name,
+  description = site.description,
   path = '/',
 }: MetaProps) => {
-  const url = `${SITE_URL}${path}`;
-  const image = `${SITE_URL}/assets/og-image.png`;
+  const url = `${site.url}${path}`;
+  const image = `${site.url}/assets/og-image.png`;
 
   return (
     <Head>
@@ -26,12 +27,12 @@ const Meta = ({
       <meta
         name="theme-color"
         media="(prefers-color-scheme: light)"
-        content="#f6f6f6"
+        content={canvas.light}
       />
       <meta
         name="theme-color"
         media="(prefers-color-scheme: dark)"
-        content="#0f0f12"
+        content={canvas.dark}
       />
 
       <link rel="icon" href="/assets/icon.ico" sizes="any" />
@@ -44,7 +45,7 @@ const Meta = ({
       <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
 
       <meta property="og:type" content="website" />
-      <meta property="og:site_name" content="Jeremiah Canlas" />
+      <meta property="og:site_name" content={resume.name} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
@@ -53,7 +54,7 @@ const Meta = ({
       <meta property="og:image:height" content="630" />
       <meta
         property="og:image:alt"
-        content="Jeremiah Canlas, Software Developer"
+        content={`${resume.name}, ${resume.title}`}
       />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
