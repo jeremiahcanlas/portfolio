@@ -24,17 +24,19 @@ const Resume = () => {
 
   return (
     <Box as="main" height={'100%'}>
-      <Link
-        href={'/'}
-        position={'sticky'}
-        paddingTop={'1.5em'}
-        top={0}
+      <Button
+        as={Link}
+        href="/"
+        aria-label="Home"
+        position="sticky"
+        top="1.5em"
         left={0}
+        variant="ghost"
+        size="md"
+        _focus={{ outline: 'none' }}
       >
-        <Button variant={'ghost'} size={'md'} _focus={{ outline: 'none' }}>
-          <Icon fontSize={['1.2em', '2em']} as={AiFillHome} />
-        </Button>
-      </Link>
+        <Icon aria-hidden fontSize={['1.2em', '2em']} as={AiFillHome} />
+      </Button>
       <Container>
         <Text as="h1" fontSize={'2.2em'} fontWeight={700} letterSpacing="1px">
           {name}
@@ -51,7 +53,11 @@ const Resume = () => {
           {social.map((item) => {
             return (
               <Stack key={item.name} direction="row">
-                <Icon as={mapIcon(item.name)} display="inline-block" />
+                <Icon
+                  aria-hidden
+                  as={mapIcon(item.name)}
+                  display="inline-block"
+                />
                 <Text
                   fontSize={'0.8em'}
                   fontWeight="300"
@@ -73,7 +79,9 @@ const Resume = () => {
           })}
         </Stack>
       </Container>
-      <Divider maxW="90%" mx="auto" my="1.5em" />
+      <Container>
+        <Divider my="1.5em" />
+      </Container>
       {/* Technical Skills*/}
       <Container>
         <Text as="h2" fontWeight={700} fontSize="1.5em" letterSpacing="1.2px">
@@ -97,7 +105,9 @@ const Resume = () => {
           ))}
         </Stack>
       </Container>
-      <Divider maxW="90%" mx="auto" my="1.5em" />
+      <Container>
+        <Divider my="1.5em" />
+      </Container>
       {/* Employment/Experience */}
       <Container>
         <Text as="h2" fontWeight={700} fontSize="1.5em" letterSpacing="1.2px">
@@ -125,7 +135,9 @@ const Resume = () => {
           ))}
         </Stack>
       </Container>
-      <Divider maxW="90%" mx="auto" my="1.5em" />
+      <Container>
+        <Divider my="1.5em" />
+      </Container>
       <Container>
         <Text as="h2" fontWeight={700} fontSize="1.5em" letterSpacing="1.2px">
           Projects
