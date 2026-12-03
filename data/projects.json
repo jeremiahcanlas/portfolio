@@ -12,7 +12,7 @@
     "details": "Newty is a productivity timer app built with Next.js, Chakra UI, and Redux, inspired by the Pomodoro Technique. It features a responsive UI that helps users track work intervals and breaks with a clean, focused interface designed for distraction-free time management.",
     "stack": ["Next.js", "Redux", "Chakra UI", "Framer Motion", "TypeScript"],
     "url": "https://newty.vercel.app",
-    "repo": "https://github.com/jeremiahcanlas/new-tab-homie",
+    "repo": "https://github.com/jeremiahcanlas/newty",
     "image": "/assets/nty1.png"
   },
   {
