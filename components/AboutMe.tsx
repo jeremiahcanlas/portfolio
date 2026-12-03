@@ -1,13 +1,11 @@
 import about from '../data/about.json';
-import { Box, Stack, Text, useColorMode, Button } from '@chakra-ui/react';
+import { Box, Stack, Text, Button } from '@chakra-ui/react';
 import Link from 'next/link';
 import { m } from 'framer-motion';
 import { scrollToId } from '../utils/scrollTo';
 import gradient from '../styles/gradients.module.scss';
 
 const AboutMe = () => {
-  const { colorMode } = useColorMode();
-
   return (
     <Box id="about" my="3em" width={['100%', '100%', '60%']} mx="auto">
       <Stack
@@ -26,11 +24,7 @@ const AboutMe = () => {
           <Text
             fontSize={'1.6em'}
             fontWeight={700}
-            bgGradient={
-              colorMode === 'light'
-                ? 'linear(to-l, black,black)'
-                : 'linear(to-l, #f7ba2c 60%,#ea5459)'
-            }
+            bgGradient="linear(to-l, black,black)"
             bgClip="text"
           >
             {about.title}
@@ -71,11 +65,7 @@ const AboutMe = () => {
           display="block"
           letterSpacing="1px"
           size="lg"
-          className={
-            colorMode === 'light'
-              ? gradient.lightBGradient
-              : gradient.darkBGradient
-          }
+          className={gradient.lightBGradient}
         >
           My Projects
         </Button>

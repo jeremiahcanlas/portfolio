@@ -1,10 +1,8 @@
-import { Container, Box, Text, useColorMode, Button } from '@chakra-ui/react';
+import { Container, Box, Text, Button } from '@chakra-ui/react';
 import hero from '../data/hero.json';
 import { scrollToId } from '../utils/scrollTo';
 
 const Hero = () => {
-  const { colorMode } = useColorMode();
-
   return (
     <Container
       height="100vh"
@@ -22,11 +20,7 @@ const Hero = () => {
           <Text
             lineHeight={1}
             fontWeight={700}
-            bgGradient={
-              colorMode === 'light'
-                ? 'linear(to-l, #8711c1,#2472fc)'
-                : 'linear(to-l, #f7ba2c 60%,#ea5459)'
-            }
+            bgGradient="linear(to-l, #8711c1,#2472fc)"
             bgClip="text"
             letterSpacing="1.5px"
             fontSize={['2.7em', '3em']}
@@ -52,18 +46,12 @@ const Hero = () => {
           mt="0.5em"
           borderWidth={'1px'}
           borderRadius="2px"
-          borderColor={
-            colorMode === 'light' ? 'blackAlpha.700' : 'whiteAlpha.700'
-          }
+          borderColor="blackAlpha.700"
           variant="outline"
           _active={{ backgroundColor: 'transparent' }}
           _focus={{ outline: 'none' }} // this removes chakra ui weird focus border
         >
-          <Text
-            fontWeight={700}
-            color={colorMode === 'light' ? 'blackAlpha.800' : 'whiteAlpha.800'}
-            letterSpacing="0.5px"
-          >
+          <Text fontWeight={700} color="blackAlpha.800" letterSpacing="0.5px">
             Know more
           </Text>
         </Button>

@@ -7,16 +7,17 @@ import {
   WrapItem,
   Stack,
   Text,
-  useColorMode,
 } from '@chakra-ui/react';
 import Image from 'next/image';
 import { m, useMotionValue, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import gradient from '../styles/gradients.module.scss';
 import styles from '../styles/projects.module.scss';
+import type projects from '../data/projects.json';
 
-const ProjectItem = ({ project }: any) => {
-  const { colorMode } = useColorMode();
+type Project = (typeof projects)[number];
+
+const ProjectItem = ({ project }: { project: Project }) => {
   const ref = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -52,13 +53,10 @@ const ProjectItem = ({ project }: any) => {
 
         <Box mt="1em">
           <Wrap mt="0.5em" maxW={'90%'} direction={'row'} spacing="1.5">
-            {project.stack.map((item: string) => {
+            {project.stack.map((item) => {
               return (
                 <WrapItem key={item}>
-                  <Badge
-                    variant={colorMode === 'light' ? 'outline' : 'subtle'}
-                    fontSize="0.7em"
-                  >
+                  <Badge variant="outline" fontSize="0.7em">
                     {item}
                   </Badge>
                 </WrapItem>
@@ -72,11 +70,7 @@ const ProjectItem = ({ project }: any) => {
             href={project.url}
             target="_blank"
             rel="noreferrer"
-            className={
-              colorMode === 'light'
-                ? gradient.lightBGradient
-                : gradient.darkBGradient
-            }
+            className={gradient.lightBGradient}
           >
             See Live
           </Button>
@@ -123,11 +117,7 @@ const ProjectItem = ({ project }: any) => {
                 aspectRatio="16/9"
               >
                 <Image
-                  src={
-                    project.altImage && colorMode === 'light'
-                      ? project.altImage
-                      : project.image
-                  }
+                  src={project.image}
                   alt={`${project.name} image`}
                   fill
                   style={{ objectFit: 'cover' }}
