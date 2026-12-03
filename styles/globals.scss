@@ -13,6 +13,14 @@ a {
   box-sizing: border-box;
 }
 
+// Color mode switch: ColorModeToggle reveals the new theme with a growing
+// circle, so replace the default cross-fade with a plain swap.
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
