@@ -39,7 +39,11 @@ const ProjectItem = ({ project }: { project: Project }) => {
   };
 
   return (
-    <Stack my={'2em'} direction={['column', 'column', 'row']} spacing="6">
+    <Stack
+      my={'2em'}
+      direction={['column-reverse', 'column-reverse', 'row']}
+      spacing="6"
+    >
       <Container minW={['50%']} borderRadius="2px" padding="0">
         <Box>
           <Text as="h3" fontWeight={'700'} letterSpacing="1px" fontSize="1.5em">
