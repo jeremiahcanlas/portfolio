@@ -41,7 +41,6 @@ const AboutMe = () => {
         <Button
           onClick={() => scrollToId('project-section', -50)}
           borderRadius="2px"
-          _focus={{ outline: 'none' }}
           letterSpacing="1px"
           size="lg"
           className={gradient.lightBGradient}
@@ -52,7 +51,6 @@ const AboutMe = () => {
           as={Link}
           href="/resume"
           borderRadius="2px"
-          _focus={{ outline: 'none' }}
           letterSpacing="1px"
           size="lg"
           variant="outline"

@@ -15,6 +15,10 @@ const theme = extendTheme({
   sizes: {
     content: '1000px',
   },
+  shadows: {
+    // Focus ring: solid brand blue with a gap, so it clears 3:1 contrast
+    outline: '0 0 0 2px #f6f6f6, 0 0 0 4px #2472fc',
+  },
   components: {
     Button: {
       baseStyle: {
