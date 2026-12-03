@@ -6,7 +6,8 @@ const Hero = () => {
   return (
     <Container
       maxW="content"
-      minH={['70vh', '75vh', '100vh']}
+      minH="100vh"
+      sx={{ '@supports (min-height: 100svh)': { minHeight: '100svh' } }}
       display="flex"
       flexDirection="column"
       justifyContent="center"
