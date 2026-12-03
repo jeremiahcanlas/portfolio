@@ -1,15 +1,8 @@
 import { Text, Box, Container, Link, Icon, HStack } from '@chakra-ui/react';
 import { FaChevronUp } from 'react-icons/fa';
 import resume from '../data/resume.json';
-import mapIcon from '../utils/mapIcon';
+import { getSocial } from '../utils/social';
 import { scrollToTop } from '../utils/scrollTo';
-
-const socialLabels: Record<string, string> = {
-  github: 'GitHub',
-  linkedin: 'LinkedIn',
-  website: 'Website',
-  email: 'Email',
-};
 
 const Footer = () => {
   return (
@@ -41,12 +34,11 @@ const Footer = () => {
             <Link
               href={item.url}
               isExternal
-              aria-label={`${socialLabels[item.name] ?? item.name} (opens in new tab)`}
-              cursor="pointer"
-              key={`social_key_${item.name}`}
+              aria-label={`${getSocial(item.name).label} (opens in new tab)`}
+              key={item.name}
             >
               <Icon
-                as={mapIcon(item.name)}
+                as={getSocial(item.name).icon}
                 color="fg"
                 fontSize="2em"
                 mb="1em"

@@ -15,7 +15,7 @@ import {
 } from '@chakra-ui/react';
 import resume from '../data/resume.json';
 import { FaDownload } from 'react-icons/fa';
-import mapIcon from '../utils/mapIcon';
+import { getSocial } from '../utils/social';
 import { AiFillHome } from 'react-icons/ai';
 
 const Resume = () => {
@@ -54,7 +54,7 @@ const Resume = () => {
               <Stack key={item.name} direction="row">
                 <Icon
                   aria-hidden
-                  as={mapIcon(item.name)}
+                  as={getSocial(item.name).icon}
                   display="inline-block"
                 />
                 <Text
