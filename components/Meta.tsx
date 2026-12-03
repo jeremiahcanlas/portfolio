@@ -2,14 +2,12 @@ import Head from 'next/head';
 
 interface MetaProps {
   title?: string;
-  keywords?: string;
   description?: string;
 }
 
 const Meta = ({
   title = 'Jeremiah Canlas',
-  keywords = 'jeremiah canlas, portfolio, frontend developer, developer, software developer, code, best front end developers, best software developer in canada',
-  description = 'Hello!, My name is Jeremiah and I am a software developer.',
+  description = 'Jeremiah Canlas is a software developer who builds web and mobile apps with React, Next.js and TypeScript.',
 }: MetaProps) => (
   <Head>
     <meta charSet="utf-8" />
@@ -17,7 +15,6 @@ const Meta = ({
     <meta name="robots" content="noindex, nofollow" />
     <meta name="googlebot" content="noindex, nofollow" />
     <meta name="description" content={description} />
-    <meta name="keywords" content={keywords} />
     <meta name="theme-color" content="#f6f6f6" />
     <link rel="icon" href="/assets/icon.ico" sizes="any" />
     <link
