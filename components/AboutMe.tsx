@@ -43,7 +43,7 @@ const AboutMe = () => {
           borderRadius="2px"
           letterSpacing="1px"
           size="lg"
-          className={gradient.lightBGradient}
+          className={gradient.gradientBorder}
         >
           My Projects
         </Button>

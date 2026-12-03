@@ -11,6 +11,7 @@ import {
 import Image from 'next/image';
 import { m, useMotionValue, useTransform } from 'framer-motion';
 import { useRef } from 'react';
+import type { MouseEvent } from 'react';
 import gradient from '../styles/gradients.module.scss';
 import type projects from '../data/projects.json';
 
@@ -24,7 +25,7 @@ const ProjectItem = ({ project }: { project: Project }) => {
   const rotateX = useTransform(y, [-0.5, 0.5], [5, -5]);
   const rotateY = useTransform(x, [-0.5, 0.5], [-5, 5]);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
     if (!ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
@@ -56,26 +57,24 @@ const ProjectItem = ({ project }: { project: Project }) => {
 
         <Box mt="1em">
           <Wrap mt="0.5em" maxW={'90%'} direction={'row'} spacing="1.5">
-            {project.stack.map((item) => {
-              return (
-                <WrapItem key={item}>
-                  <Badge
-                    variant="subtle"
-                    bg="badgeBg"
-                    color="badgeFg"
-                    textTransform="none"
-                    fontSize="0.8em"
-                    fontWeight={500}
-                    borderRadius="full"
-                    px="2.5"
-                    py="0.5"
-                  >
-                    {item}
-                  </Badge>
-                </WrapItem>
-              );
-            })}
-          </Wrap>{' '}
+            {project.stack.map((item) => (
+              <WrapItem key={item}>
+                <Badge
+                  variant="subtle"
+                  bg="badgeBg"
+                  color="badgeFg"
+                  textTransform="none"
+                  fontSize="0.8em"
+                  fontWeight={500}
+                  borderRadius="full"
+                  px="2.5"
+                  py="0.5"
+                >
+                  {item}
+                </Badge>
+              </WrapItem>
+            ))}
+          </Wrap>
         </Box>
         <Stack mt="1em" direction={'row'}>
           <Button
@@ -83,7 +82,7 @@ const ProjectItem = ({ project }: { project: Project }) => {
             href={project.url}
             target="_blank"
             rel="noreferrer"
-            className={gradient.lightBGradient}
+            className={gradient.gradientBorder}
           >
             See Live
           </Button>
