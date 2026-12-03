@@ -3,7 +3,7 @@ import ColorModeToggle from './ColorModeToggle';
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <Container style={{ maxWidth: '100%', height: '100%', padding: 'none' }}>
+    <Container style={{ maxWidth: '100%', height: '100%' }}>
       <ColorModeToggle />
       <Box
         pos={'sticky'}

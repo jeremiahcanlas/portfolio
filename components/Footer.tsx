@@ -51,7 +51,7 @@ const Footer = () => {
                 fontSize="2em"
                 mb="1em"
                 opacity="0.8"
-                _hover={{ opacity: '1', color: 'smoke' }}
+                _hover={{ opacity: '1', color: 'brandBlue' }}
               />
             </Link>
           ))}
