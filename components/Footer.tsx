@@ -25,7 +25,7 @@ const Footer = () => {
   const { resume } = portfolioData;
 
   return (
-    <Container textAlign="center" py="0.8em">
+    <Container as="footer" textAlign="center" py="0.8em">
       <Box mb="2em">
         <Box
           as="button"

@@ -25,7 +25,7 @@ const Resume = () => {
     resume;
 
   return (
-    <Box height={'100%'}>
+    <Box as="main" height={'100%'}>
       <Link
         href={'/'}
         position={'sticky'}

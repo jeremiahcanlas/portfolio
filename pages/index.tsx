@@ -10,12 +10,12 @@ const Home: NextPage = () => {
   return (
     <>
       <Meta />
-      <Box>
+      <Box as="main">
         <Hero />
         <AboutMe />
         <Projects />
-        <Footer />
       </Box>
+      <Footer />
     </>
   );
 };
