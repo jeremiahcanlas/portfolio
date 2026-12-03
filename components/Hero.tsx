@@ -6,7 +6,7 @@ const Hero = () => {
   return (
     <Container
       maxW="content"
-      minH={['70vh', '75vh']}
+      minH={['70vh', '75vh', '100vh']}
       display="flex"
       flexDirection="column"
       justifyContent="center"
