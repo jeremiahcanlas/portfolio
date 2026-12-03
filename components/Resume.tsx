@@ -33,7 +33,6 @@ const Resume = () => {
         left={0}
         variant="ghost"
         size="md"
-        _focus={{ outline: 'none' }}
       >
         <Icon aria-hidden fontSize={['1.2em', '2em']} as={AiFillHome} />
       </Button>
@@ -176,15 +175,15 @@ const Resume = () => {
       </Container>
 
       <Container my="2em">
-        <Link href={resumePath} target="_blank">
-          <Button
-            fontSize={'0.8em'}
-            leftIcon={<FaDownload />}
-            _focus={{ outline: 'none' }}
-          >
-            Download PDF Version
-          </Button>
-        </Link>
+        <Button
+          as={Link}
+          href={resumePath}
+          isExternal
+          fontSize={'0.8em'}
+          leftIcon={<FaDownload />}
+        >
+          Download PDF Version
+        </Button>
       </Container>
     </Box>
   );
