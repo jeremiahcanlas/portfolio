@@ -25,11 +25,13 @@ const Meta = ({
       <meta name="googlebot" content="noindex, nofollow" />
       <meta name="description" content={description} />
       <meta
+        key="theme-color-light"
         name="theme-color"
         media="(prefers-color-scheme: light)"
         content={canvas.light}
       />
       <meta
+        key="theme-color-dark"
         name="theme-color"
         media="(prefers-color-scheme: dark)"
         content={canvas.dark}
