@@ -1,5 +1,5 @@
 import about from '../data/about.json';
-import { Box, Stack, Text, Button } from '@chakra-ui/react';
+import { Box, Container, Stack, Text, Button } from '@chakra-ui/react';
 import Link from 'next/link';
 import { m } from 'framer-motion';
 import { scrollToId } from '../utils/scrollTo';
@@ -7,10 +7,10 @@ import gradient from '../styles/gradients.module.scss';
 
 const AboutMe = () => {
   return (
-    <Box id="about" my="3em" width={['100%', '100%', '60%']} mx="auto">
+    <Container id="about" maxW="content" py={['3em', '4em']}>
       <Stack
         direction={'column'}
-        mx="1em"
+        maxW="70ch"
         spacing={'1em'}
         letterSpacing={['1px', '1.6px']}
         lineHeight={8}
@@ -46,7 +46,6 @@ const AboutMe = () => {
         <Button
           as={Link}
           href="/resume"
-          mx="1em"
           borderRadius="2px"
           _focus={{ outline: 'none' }}
           display="flex"
@@ -59,7 +58,6 @@ const AboutMe = () => {
         <Button
           onClick={() => scrollToId('project-section', -50)}
           mt="1em"
-          mx="1em"
           borderRadius="2px"
           _focus={{ outline: 'none' }}
           display="block"
@@ -70,7 +68,7 @@ const AboutMe = () => {
           My Projects
         </Button>
       </Box>
-    </Box>
+    </Container>
   );
 };
 

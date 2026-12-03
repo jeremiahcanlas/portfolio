@@ -12,6 +12,9 @@ const theme = extendTheme({
       },
     },
   },
+  sizes: {
+    content: '1000px',
+  },
   components: {
     Button: {
       baseStyle: {
