@@ -81,7 +81,7 @@ const ProjectItem = ({ project }: { project: Project }) => {
             as="a"
             href={project.url}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className={gradient.gradientBorder}
           >
             See Live
@@ -90,7 +90,7 @@ const ProjectItem = ({ project }: { project: Project }) => {
             as="a"
             href={project.repo}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             variant="ghost"
           >
             Source Code
@@ -116,7 +116,7 @@ const ProjectItem = ({ project }: { project: Project }) => {
             }}
             transition={{ type: 'spring', stiffness: 300, damping: 20 }}
           >
-            <a href={project.url} target="_blank" rel="noreferrer">
+            <a href={project.url} target="_blank" rel="noopener noreferrer">
               <Box
                 position="relative"
                 display="block"
