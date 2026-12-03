@@ -67,26 +67,30 @@ const ProjectItem = ({ project }: any) => {
           </Wrap>{' '}
         </Box>
         <Stack mt="1em" direction={'row'}>
-          <a href={project.url} target="_blank" rel="noreferrer">
-            <Button
-              className={
-                colorMode === 'light'
-                  ? gradient.lightBGradient
-                  : gradient.darkBGradient
-              }
-            >
-              See Live
-            </Button>
-          </a>
-          <a href={project.repo} target="_blank" rel="noreferrer">
-            <Button
-              borderRadius="2px"
-              variant="ghost"
-              className={styles.buttonstyle}
-            >
-              Source Code
-            </Button>
-          </a>
+          <Button
+            as="a"
+            href={project.url}
+            target="_blank"
+            rel="noreferrer"
+            className={
+              colorMode === 'light'
+                ? gradient.lightBGradient
+                : gradient.darkBGradient
+            }
+          >
+            See Live
+          </Button>
+          <Button
+            as="a"
+            href={project.repo}
+            target="_blank"
+            rel="noreferrer"
+            borderRadius="2px"
+            variant="ghost"
+            className={styles.buttonstyle}
+          >
+            Source Code
+          </Button>
         </Stack>
       </Container>
 

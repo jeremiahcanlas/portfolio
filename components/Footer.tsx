@@ -12,6 +12,13 @@ import portfolioData from '../data/data.json';
 import mapIcon from '../utils/mapIcon';
 import { scrollToTop } from '../utils/scrollTo';
 
+const socialLabels: Record<string, string> = {
+  github: 'GitHub',
+  linkedin: 'LinkedIn',
+  website: 'Website',
+  email: 'Email',
+};
+
 const Footer = () => {
   const { colorMode } = useColorMode();
 
@@ -39,6 +46,7 @@ const Footer = () => {
             <Link
               href={item.url}
               isExternal
+              aria-label={`${socialLabels[item.name] ?? item.name} (opens in new tab)`}
               cursor="pointer"
               _focus={{ outline: 'none' }}
               key={`social_key_${item.name}`}

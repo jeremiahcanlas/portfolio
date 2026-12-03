@@ -51,18 +51,19 @@ const AboutMe = () => {
         ))}
       </Stack>
       <Box mt="3em">
-        <Link href={'/resume'} passHref>
-          <Button
-            mx="1em"
-            borderRadius="2px"
-            _focus={{ outline: 'none' }}
-            display="block"
-            letterSpacing="1px"
-            variant="outline"
-          >
-            Resume
-          </Button>
-        </Link>
+        <Button
+          as={Link}
+          href="/resume"
+          mx="1em"
+          borderRadius="2px"
+          _focus={{ outline: 'none' }}
+          display="flex"
+          w="fit-content"
+          letterSpacing="1px"
+          variant="outline"
+        >
+          Resume
+        </Button>
         <Button
           onClick={() => scrollToId('project-section', -50)}
           mt="1em"
