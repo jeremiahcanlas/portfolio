@@ -1,7 +1,8 @@
 import { Box, Container } from '@chakra-ui/react';
+import type { ReactNode } from 'react';
 import ColorModeToggle from './ColorModeToggle';
 
-const Layout = ({ children }: { children: React.ReactNode }) => {
+const Layout = ({ children }: { children: ReactNode }) => {
   return (
     <Container style={{ maxWidth: '100%', height: '100%' }}>
       <ColorModeToggle />

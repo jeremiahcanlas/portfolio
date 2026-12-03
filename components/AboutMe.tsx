@@ -1,13 +1,14 @@
 import about from '../data/about.json';
 import { Container, Stack, Text, Button } from '@chakra-ui/react';
 import Link from 'next/link';
-import { m } from 'framer-motion';
-import { scrollToId } from '../utils/scrollTo';
+import { SECTION_IDS, scrollToSection } from '../utils/scrollTo';
 import gradient from '../styles/gradients.module.scss';
+import FadeIn from './FadeIn';
+import SectionHeading from './SectionHeading';
 
 const AboutMe = () => {
   return (
-    <Container id="about" maxW="content" py={['3em', '4em']}>
+    <Container id={SECTION_IDS.about} maxW="content" py={['3em', '4em']}>
       <Stack
         direction={'column'}
         maxW="70ch"
@@ -15,35 +16,22 @@ const AboutMe = () => {
         fontSize={['md', 'lg']}
         lineHeight="tall"
       >
-        <m.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ delay: 0.1, duration: 0.5 }}
-        >
-          <Text as="h2" fontSize="2.2rem" fontWeight={700} letterSpacing="1px">
-            {about.title}
-          </Text>
-        </m.div>
-        {about.body.map((text, index) => (
-          <m.div
-            key={`about_me_text_${index}`}
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ delay: 0.1, duration: 0.5 }}
-          >
+        <FadeIn>
+          <SectionHeading>{about.title}</SectionHeading>
+        </FadeIn>
+        {about.body.map((text) => (
+          <FadeIn key={text}>
             <Text>{text}</Text>
-          </m.div>
+          </FadeIn>
         ))}
       </Stack>
       <Stack direction="row" spacing="4" mt="3em" wrap="wrap">
         <Button
-          onClick={() => scrollToId('project-section', -50)}
+          onClick={() => scrollToSection(SECTION_IDS.projects)}
           borderRadius="2px"
           letterSpacing="1px"
           size="lg"
-          className={gradient.lightBGradient}
+          className={gradient.gradientBorder}
         >
           My Projects
         </Button>
