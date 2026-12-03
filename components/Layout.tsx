@@ -1,8 +1,10 @@
 import { Box, Container } from '@chakra-ui/react';
+import ColorModeToggle from './ColorModeToggle';
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
     <Container style={{ maxWidth: '100%', height: '100%', padding: 'none' }}>
+      <ColorModeToggle />
       <Box
         pos={'sticky'}
         top={0}
