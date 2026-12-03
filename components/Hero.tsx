@@ -50,7 +50,6 @@ const Hero = () => {
           borderColor="blackAlpha.700"
           variant="outline"
           _active={{ backgroundColor: 'transparent' }}
-          _focus={{ outline: 'none' }} // this removes chakra ui weird focus border
         >
           <Text fontWeight={700} color="blackAlpha.800" letterSpacing="0.5px">
             Know more

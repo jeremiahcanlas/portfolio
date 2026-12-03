@@ -3,7 +3,7 @@ import Meta from '../components/Meta';
 
 const resume = () => (
   <>
-    <Meta title="Resume - Jeremiah Canlas" />
+    <Meta title="Resume - Jeremiah Canlas" path="/resume" />
     <Resume />
   </>
 );

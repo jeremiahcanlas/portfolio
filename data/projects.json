@@ -5,7 +5,7 @@
     "stack": ["React", "Vite", "Tailwind", "TypeScript"],
     "url": "https://chromewebstore.google.com/detail/new-tab-homie/fompnhapcdbjbekdabkplcddnmmapbko?authuser=0&hl=en",
     "repo": "https://github.com/jeremiahcanlas/new-tab-homie",
-    "image": "/assets/nth.png"
+    "image": "/assets/nth.webp"
   },
   {
     "name": "Newty",
@@ -13,7 +13,7 @@
     "stack": ["Next.js", "Redux", "Chakra UI", "Framer Motion", "TypeScript"],
     "url": "https://newty.vercel.app",
     "repo": "https://github.com/jeremiahcanlas/newty",
-    "image": "/assets/nty1.png"
+    "image": "/assets/nty1.webp"
   },
   {
     "name": "Through the Woods",
@@ -30,7 +30,7 @@
     ],
     "url": "https://throughthewoods.netlify.app",
     "repo": "https://github.com/jeremiahcanlas/through-the-woods",
-    "image": "/assets/ttw.png"
+    "image": "/assets/ttw.webp"
   },
   {
     "name": "Experience Rally",
@@ -46,6 +46,6 @@
     ],
     "url": "https://experience-rally.netlify.app",
     "repo": "https://github.com/jeremiahcanlas/experience",
-    "image": "/assets/rally.png"
+    "image": "/assets/rally.webp"
   }
 ]

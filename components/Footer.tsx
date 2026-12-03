@@ -43,7 +43,6 @@ const Footer = () => {
               isExternal
               aria-label={`${socialLabels[item.name] ?? item.name} (opens in new tab)`}
               cursor="pointer"
-              _focus={{ outline: 'none' }}
               key={`social_key_${item.name}`}
             >
               <Icon
