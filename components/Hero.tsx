@@ -1,5 +1,4 @@
 import { Container, Box, Text, useColorMode, Button } from '@chakra-ui/react';
-import { motion } from 'framer-motion';
 import portfolioData from '../data/data.json';
 import { scrollToId } from '../utils/scrollTo';
 
@@ -16,14 +15,7 @@ const Hero = () => {
       justifyContent="center"
       cursor={'default'}
     >
-      <Box
-        w={['100%', '90%', '100%']}
-        h="50vh"
-        as={motion.div} //will triger framer motion
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition="0.5s ease-in"
-      >
+      <Box w={['100%', '90%', '100%']} h="50vh" className="fade-in">
         <Box letterSpacing="1px">
           <Text fontWeight={800} fontSize={['1em', '1.5em']}>
             {hero.intro}
@@ -55,11 +47,8 @@ const Hero = () => {
           </Text>
         </Box>
         <Button
+          className="fade-in-delayed"
           onClick={() => scrollToId('about', -50)}
-          as={motion.button}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition="0.5s ease-in 0.3s"
           size="md"
           mt="0.5em"
           borderWidth={'1px'}
