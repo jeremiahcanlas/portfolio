@@ -1,6 +1,6 @@
 import { Container, Box, Text, Button } from '@chakra-ui/react';
 import hero from '../data/hero.json';
-import { scrollToId } from '../utils/scrollTo';
+import { SECTION_IDS, scrollToSection } from '../utils/scrollTo';
 
 const Hero = () => {
   return (
@@ -43,7 +43,7 @@ const Hero = () => {
         </Box>
         <Button
           className="fade-in-delayed"
-          onClick={() => scrollToId('about', -50)}
+          onClick={() => scrollToSection(SECTION_IDS.about)}
           size="md"
           mt="0.5em"
           borderWidth={'1px'}

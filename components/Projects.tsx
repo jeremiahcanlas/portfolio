@@ -1,29 +1,21 @@
-import { Box, Container, Text } from '@chakra-ui/react';
+import { Box, Container } from '@chakra-ui/react';
 import projects from '../data/projects.json';
+import { SECTION_IDS } from '../utils/scrollTo';
+import FadeIn from './FadeIn';
 import ProjectItem from './ProjectItem';
-import { m } from 'framer-motion';
+import SectionHeading from './SectionHeading';
 
 const Projects = () => {
   return (
-    <Container id="project-section" maxW="content" py={['3em', '5em']}>
-      <Text as="h2" fontSize="2.2rem" fontWeight={700} letterSpacing="1px">
-        Projects
-      </Text>
+    <Container id={SECTION_IDS.projects} maxW="content" py={['3em', '5em']}>
+      <SectionHeading>Projects</SectionHeading>
 
       <Box width={'100%'}>
-        {projects.map((project) => {
-          return (
-            <m.div
-              key={project.name}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true, margin: '-100px' }}
-              transition={{ delay: 0.2, duration: 0.5 }}
-            >
-              <ProjectItem project={project} />
-            </m.div>
-          );
-        })}
+        {projects.map((project) => (
+          <FadeIn key={project.name} delay={0.2}>
+            <ProjectItem project={project} />
+          </FadeIn>
+        ))}
       </Box>
     </Container>
   );

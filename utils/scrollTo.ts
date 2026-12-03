@@ -1,8 +1,15 @@
-// Native smooth scroll, replaces react-scroll.
-export const scrollToId = (id: string, offset = 0) => {
+export const SECTION_IDS = {
+  about: 'about',
+  projects: 'project-section',
+} as const;
+
+// Leaves room for the sticky fade at the top of the page.
+const SECTION_OFFSET = -50;
+
+export const scrollToSection = (id: string) => {
   const el = document.getElementById(id);
   if (!el) return;
-  const top = el.getBoundingClientRect().top + window.scrollY + offset;
+  const top = el.getBoundingClientRect().top + window.scrollY + SECTION_OFFSET;
   window.scrollTo({ top, behavior: 'smooth' });
 };
 
