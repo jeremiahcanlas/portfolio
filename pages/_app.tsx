@@ -2,13 +2,39 @@ import '../styles/globals.scss';
 import type { AppProps } from 'next/app';
 import { ChakraProvider, extendTheme } from '@chakra-ui/react';
 import { LazyMotion, domAnimation } from 'framer-motion';
+import { Geist } from 'next/font/google';
 import Layout from '../components/Layout';
 
+const geist = Geist({ subsets: ['latin'] });
+
 const theme = extendTheme({
+  fonts: {
+    heading: geist.style.fontFamily,
+    body: geist.style.fontFamily,
+  },
+  config: {
+    initialColorMode: 'system',
+    useSystemColorMode: false,
+  },
+  semanticTokens: {
+    colors: {
+      canvas: { default: '#f6f6f6', _dark: '#0f0f12' },
+      surface: { default: 'white', _dark: 'whiteAlpha.100' },
+      fg: { default: 'gray.800', _dark: 'whiteAlpha.900' },
+      fgStrong: { default: 'blackAlpha.800', _dark: 'whiteAlpha.900' },
+      borderStrong: { default: 'blackAlpha.700', _dark: 'whiteAlpha.700' },
+      badgeBg: { default: 'gray.200', _dark: 'whiteAlpha.200' },
+      badgeFg: { default: 'gray.700', _dark: 'gray.100' },
+      // Name gradient: lighter stops in dark mode keep it above 3:1
+      brandPurple: { default: '#8711c1', _dark: '#b26ef0' },
+      brandBlue: { default: '#2472fc', _dark: '#6ea2ff' },
+    },
+  },
   styles: {
     global: {
       body: {
-        bg: '#f6f6f6',
+        bg: 'canvas',
+        color: 'fg',
       },
     },
   },
@@ -17,7 +43,8 @@ const theme = extendTheme({
   },
   shadows: {
     // Focus ring: solid brand blue with a gap, so it clears 3:1 contrast
-    outline: '0 0 0 2px #f6f6f6, 0 0 0 4px #2472fc',
+    outline:
+      '0 0 0 2px var(--chakra-colors-canvas), 0 0 0 4px var(--chakra-colors-brandBlue)',
   },
   components: {
     Button: {
@@ -40,7 +67,7 @@ const theme = extendTheme({
       },
       variants: {
         outline: {
-          _hover: { bg: 'white' },
+          _hover: { bg: 'surface' },
         },
       },
     },

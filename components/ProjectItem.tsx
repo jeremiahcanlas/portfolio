@@ -61,8 +61,8 @@ const ProjectItem = ({ project }: { project: Project }) => {
                 <WrapItem key={item}>
                   <Badge
                     variant="subtle"
-                    bg="gray.200"
-                    color="gray.700"
+                    bg="badgeBg"
+                    color="badgeFg"
                     textTransform="none"
                     fontSize="0.8em"
                     fontWeight={500}

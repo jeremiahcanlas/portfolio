@@ -1,15 +1,17 @@
 import { Box, Container } from '@chakra-ui/react';
+import ColorModeToggle from './ColorModeToggle';
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
     <Container style={{ maxWidth: '100%', height: '100%', padding: 'none' }}>
+      <ColorModeToggle />
       <Box
         pos={'sticky'}
         top={0}
         p="0.8em"
         zIndex={100}
         bgGradient={
-          'linear-gradient(to-t,rgba(246,246,246,0),rgba(246,246,246,1) 40%)'
+          'linear-gradient(to top, transparent, var(--chakra-colors-canvas) 40%)'
         }
       />
       {children}
@@ -19,7 +21,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
         p="0.8em"
         zIndex={100}
         bgGradient={
-          'linear-gradient(to-b,rgba(246,246,246,0),rgba(246,246,246,1) 40%)'
+          'linear-gradient(to bottom, transparent, var(--chakra-colors-canvas) 40%)'
         }
       />
     </Container>

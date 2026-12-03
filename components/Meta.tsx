@@ -23,7 +23,16 @@ const Meta = ({
       <meta name="robots" content="noindex, nofollow" />
       <meta name="googlebot" content="noindex, nofollow" />
       <meta name="description" content={description} />
-      <meta name="theme-color" content="#f6f6f6" />
+      <meta
+        name="theme-color"
+        media="(prefers-color-scheme: light)"
+        content="#f6f6f6"
+      />
+      <meta
+        name="theme-color"
+        media="(prefers-color-scheme: dark)"
+        content="#0f0f12"
+      />
 
       <link rel="icon" href="/assets/icon.ico" sizes="any" />
       <link
