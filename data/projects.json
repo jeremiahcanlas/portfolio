@@ -10,7 +10,7 @@
   {
     "name": "Newty",
     "details": "Newty is a productivity timer app built with Next.js, Chakra UI, and Redux, inspired by the Pomodoro Technique. It features a responsive UI that helps users track work intervals and breaks with a clean, focused interface designed for distraction-free time management.",
-    "stack": ["NextJS", "Redux", "ChakraUI", "Framer Motion", "Typescript"],
+    "stack": ["Next.js", "Redux", "Chakra UI", "Framer Motion", "TypeScript"],
     "url": "https://newty.vercel.app",
     "repo": "https://github.com/jeremiahcanlas/new-tab-homie",
     "image": "/assets/nty1.png"
@@ -19,14 +19,14 @@
     "name": "Through the Woods",
     "details": "Through the Woods is a personal hiking blog application developed using Next.js, Strapi CMS, MongoDB, and Cloudinary. It allows authenticated users to create, update, and manage trail posts with dynamic image uploads, showcasing full CRUD functionality and a mobile-first layout for outdoor journaling.",
     "stack": [
-      "NextJS",
+      "Next.js",
       "NextAuth",
-      "ChakraUI",
+      "Chakra UI",
       "Strapi",
       "MongoDB",
       "Cloudinary",
       "Axios",
-      "MapboxGL"
+      "Mapbox GL"
     ],
     "url": "https://throughthewoods.netlify.app",
     "repo": "https://github.com/jeremiahcanlas/through-the-woods",
@@ -37,7 +37,7 @@
     "details": "Experience Rally is a front-end e-commerce prototype built using React, SCSS, and Framer Motion. It showcases three rally event subscription tiers through a smooth, intuitive flow from landing page to pricing, checkout, and confirmation, while emphasizing clean component architecture and polished animations.",
     "stack": [
       "HTML5",
-      "Javascript",
+      "JavaScript",
       "React",
       "Sass",
       "Framer Motion",

@@ -59,7 +59,17 @@ const ProjectItem = ({ project }: { project: Project }) => {
             {project.stack.map((item) => {
               return (
                 <WrapItem key={item}>
-                  <Badge variant="outline" fontSize="0.7em">
+                  <Badge
+                    variant="subtle"
+                    bg="gray.200"
+                    color="gray.700"
+                    textTransform="none"
+                    fontSize="0.8em"
+                    fontWeight={500}
+                    borderRadius="full"
+                    px="2.5"
+                    py="0.5"
+                  >
                     {item}
                   </Badge>
                 </WrapItem>
