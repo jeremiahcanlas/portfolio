@@ -12,6 +12,32 @@ const theme = extendTheme({
       },
     },
   },
+  components: {
+    Button: {
+      baseStyle: {
+        transitionProperty: 'transform, box-shadow, background-color, color',
+        transitionDuration: '0.2s',
+        transitionTimingFunction: 'ease-out',
+        _hover: {
+          transform: 'translateY(-2px)',
+          boxShadow: 'md',
+          _disabled: { transform: 'none', boxShadow: 'none' },
+        },
+        _active: {
+          transform: 'translateY(0)',
+          boxShadow: 'sm',
+        },
+        '@media (prefers-reduced-motion: reduce)': {
+          _hover: { transform: 'none' },
+        },
+      },
+      variants: {
+        outline: {
+          _hover: { bg: 'white' },
+        },
+      },
+    },
+  },
 });
 
 function MyApp({ Component, pageProps }: AppProps) {

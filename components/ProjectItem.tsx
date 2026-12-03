@@ -12,7 +12,6 @@ import Image from 'next/image';
 import { m, useMotionValue, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import gradient from '../styles/gradients.module.scss';
-import styles from '../styles/projects.module.scss';
 import type projects from '../data/projects.json';
 
 type Project = (typeof projects)[number];
@@ -81,7 +80,6 @@ const ProjectItem = ({ project }: { project: Project }) => {
             rel="noreferrer"
             borderRadius="2px"
             variant="ghost"
-            className={styles.buttonstyle}
           >
             Source Code
           </Button>
