@@ -6,9 +6,7 @@ import { m } from 'framer-motion';
 const Projects = () => {
   return (
     <Container id="project-section" maxW="content" py={['3em', '5em']}>
-      <Text
-        style={{ letterSpacing: '1px', fontWeight: 700, fontSize: '2.2em' }}
-      >
+      <Text as="h2" fontSize="2.2rem" fontWeight={700} letterSpacing="1px">
         Projects
       </Text>
 

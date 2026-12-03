@@ -12,8 +12,8 @@ const AboutMe = () => {
         direction={'column'}
         maxW="70ch"
         spacing={'1em'}
-        letterSpacing={['1px', '1.6px']}
-        lineHeight={8}
+        fontSize={['md', 'lg']}
+        lineHeight="tall"
       >
         <m.div
           initial={{ opacity: 0 }}
@@ -21,12 +21,7 @@ const AboutMe = () => {
           viewport={{ once: true, margin: '-100px' }}
           transition={{ delay: 0.1, duration: 0.5 }}
         >
-          <Text
-            fontSize={'1.6em'}
-            fontWeight={700}
-            bgGradient="linear(to-l, black,black)"
-            bgClip="text"
-          >
+          <Text as="h2" fontSize="2.2rem" fontWeight={700} letterSpacing="1px">
             {about.title}
           </Text>
         </m.div>
