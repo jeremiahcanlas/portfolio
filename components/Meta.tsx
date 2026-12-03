@@ -18,7 +18,15 @@ const Meta = ({
     <meta name="googlebot" content="noindex, nofollow" />
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
-    <link rel="shortcut icon" href="/assets/icon.ico" type="image/x-icon" />
+    <meta name="theme-color" content="#f6f6f6" />
+    <link rel="icon" href="/assets/icon.ico" sizes="any" />
+    <link
+      rel="icon"
+      href="/assets/favicon-32.png"
+      type="image/png"
+      sizes="32x32"
+    />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
 
     <title>{title}</title>
   </Head>
