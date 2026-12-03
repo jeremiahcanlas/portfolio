@@ -1,12 +1,4 @@
-import {
-  Text,
-  Box,
-  Container,
-  Link,
-  Icon,
-  HStack,
-  useColorMode,
-} from '@chakra-ui/react';
+import { Text, Box, Container, Link, Icon, HStack } from '@chakra-ui/react';
 import { FaChevronUp } from 'react-icons/fa';
 import resume from '../data/resume.json';
 import mapIcon from '../utils/mapIcon';
@@ -20,8 +12,6 @@ const socialLabels: Record<string, string> = {
 };
 
 const Footer = () => {
-  const { colorMode } = useColorMode();
-
   return (
     <Container as="footer" textAlign="center" py="0.8em">
       <Box mb="2em">

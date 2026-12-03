@@ -1,11 +1,8 @@
 import { Box, Container } from '@chakra-ui/react';
 
-const Layout = ({ children }: any) => {
+const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <Container
-      className="scroll-top"
-      style={{ maxWidth: '100%', height: '100%', padding: 'none' }}
-    >
+    <Container style={{ maxWidth: '100%', height: '100%', padding: 'none' }}>
       <Box
         pos={'sticky'}
         top={0}
