@@ -1,5 +1,5 @@
 import about from '../data/about.json';
-import { Box, Container, Stack, Text, Button } from '@chakra-ui/react';
+import { Container, Stack, Text, Button } from '@chakra-ui/react';
 import Link from 'next/link';
 import { m } from 'framer-motion';
 import { scrollToId } from '../utils/scrollTo';
@@ -42,32 +42,30 @@ const AboutMe = () => {
           </m.div>
         ))}
       </Stack>
-      <Box mt="3em">
-        <Button
-          as={Link}
-          href="/resume"
-          borderRadius="2px"
-          _focus={{ outline: 'none' }}
-          display="flex"
-          w="fit-content"
-          letterSpacing="1px"
-          variant="outline"
-        >
-          Resume
-        </Button>
+      <Stack direction="row" spacing="4" mt="3em" wrap="wrap">
         <Button
           onClick={() => scrollToId('project-section', -50)}
-          mt="1em"
           borderRadius="2px"
           _focus={{ outline: 'none' }}
-          display="block"
           letterSpacing="1px"
           size="lg"
           className={gradient.lightBGradient}
         >
           My Projects
         </Button>
-      </Box>
+        <Button
+          as={Link}
+          href="/resume"
+          borderRadius="2px"
+          _focus={{ outline: 'none' }}
+          letterSpacing="1px"
+          size="lg"
+          variant="outline"
+          borderColor="blackAlpha.700"
+        >
+          Resume
+        </Button>
+      </Stack>
     </Container>
   );
 };
