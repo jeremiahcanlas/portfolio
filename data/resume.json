@@ -1,6 +1,6 @@
 {
   "name": "Jeremiah Canlas",
-  "title": "Web Developer",
+  "title": "Software Developer",
   "resumePath": "/assets/jeremiah-canlas-resume.pdf",
   "social": [
     {
@@ -30,24 +30,25 @@
   ],
   "technical": [
     {
-      "type": "Language & Scripting",
+      "type": "Languages & Scripting",
       "skills": [
+        "JavaScript (ES6+)",
+        "TypeScript",
+        "Python",
         "HTML5",
         "CSS3",
-        "SASS/SCSS",
-        "JavaScript (ES6+)",
-        "TypeScript"
+        "SASS/SCSS"
       ]
     },
     {
       "type": "Frameworks",
       "skills": [
         "React",
+        "React Native",
         "Next.js",
-        "Gatsby",
         "Chakra UI",
         "Styled Components",
-        "Framer Motion"
+        "Motion"
       ]
     },
     {
@@ -63,38 +64,46 @@
       "type": "State & Data Management",
       "skills": [
         "React Query",
-        "Redux/Toolkit",
+        "Redux",
         "Context API",
-        "GraphQL",
         "REST APIs",
-        "MongoDB"
+        "PostgreSQL"
       ]
     },
     {
-      "type": "Back-End",
-      "skills": [
-        "Websockets",
-        "Express.js",
-        "Node.js",
-        "Strapi",
-        "Contentful",
-        "NextAuth"
-      ]
+      "type": "Back-End & Integrations",
+      "skills": ["FastAPI", "WebSocket", "Node.js", "Strapi"]
     },
     {
       "type": "Testing & QA",
-      "skills": ["Jest", "Vitest", "React Testing Library", "Playwright"]
+      "skills": ["Playwright", "Jest/Vitest", "React Testing Library"]
     },
     {
       "type": "Collaboration & Tools",
-      "skills": ["git", "JIRA", "Figma", "Agile/Scrum"]
+      "skills": ["Git", "JIRA", "Figma", "Agile/Scrum"]
     },
     {
       "type": "Build & Deployment",
-      "skills": ["Vercel", "Netlify", "Vite", "Webpack"]
+      "skills": ["Vercel", "Vite", "Webpack", "Expo"]
     }
   ],
   "employment": [
+    {
+      "position": "Intermediate Frontend Developer",
+      "company": "Madhaus.io",
+      "location": "Toronto, ON",
+      "startDate": "March 2026",
+      "endDate": "July 2026",
+      "objectives": [
+        "Developed React and TypeScript features for Bracco (playbracco.com) and Bet105 (bet105.ag), supporting sportsbook and online casino experiences.",
+        "Migrated legacy front-end applications for both platforms to Next.js, modernizing their architecture and improving maintainability.",
+        "Built responsive UI components and integrated REST APIs and backend services across core platform features.",
+        "Developed and integrated payment flows for both platforms, conducting extensive testing to validate functionality, reliability, and user experience.",
+        "Contributed to AI-powered feature development and integration.",
+        "Built a WordPress landing page and experience with mobile application development and deployment using React Native and Expo.",
+        "Collaborated with product and backend teams through Git, pull requests, and code reviews."
+      ]
+    },
     {
       "position": "Frontend Developer",
       "company": "Fairplay Sports Media (formerly Quarter4 Inc.)",
@@ -102,13 +111,12 @@
       "startDate": "June 2022",
       "endDate": "June 2025",
       "objectives": [
-        "Built and maintained a React/Next.js B2B dashboard with AI-driven sports insights and no-code features, showcasing interactive player and game stats, projections, and real-time performance to client partners.",
+        "Built and maintained a Next.js B2B dashboard with AI-driven sports insights and no-code features, showcasing interactive player and game stats, projections, and real-time performance to client partners.",
         "Implemented and maintained a white-label Brackets solution for NBA, NFL, NHL, and NCAAB, offering real-time interactive brackets, personalized predictions, and enhanced fan engagement.",
-        "Developed FairPlay's \"Value Bet\" component, showcasing top spreads, totals, and player props from bookmakers while highlighting the best bets using market odds and line values.",
         "Collaborated with UX designer to translate Figma prototypes into pixel-perfect, accessible UIs optimized for performance.",
         "Worked closely with backend developers to implement APIs, enabling reliable and efficient data integration for key product features.",
         "Leveraged Server-Side Rendering (SSR) to improve SEO and scalability under high-traffic conditions.",
-        "Delivered clean, maintainable TypeScript/JavaScript code supported by end-to-end Playwright tests for production reliability."
+        "Participated in Agile sprints, including code reviews, architecture discussions, and sprint planning."
       ]
     },
     {
