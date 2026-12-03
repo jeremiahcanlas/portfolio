@@ -12,6 +12,10 @@ const theme = extendTheme({
     heading: geist.style.fontFamily,
     body: geist.style.fontFamily,
   },
+  config: {
+    initialColorMode: 'system',
+    useSystemColorMode: false,
+  },
   semanticTokens: {
     colors: {
       canvas: { default: '#f6f6f6', _dark: '#0f0f12' },
