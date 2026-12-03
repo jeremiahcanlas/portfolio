@@ -122,11 +122,19 @@ const ProjectItem = ({ project }: { project: Project }) => {
               <Box
                 position="relative"
                 display="block"
-                border="2px solid white"
                 overflow={'hidden'}
+                borderRadius="lg"
+                boxShadow="lg"
                 width="100%"
                 height="auto"
                 aspectRatio="16/9"
+                sx={{
+                  '& img': { transition: 'transform 0.4s ease-out' },
+                  '&:hover img': { transform: 'scale(1.03)' },
+                  '@media (prefers-reduced-motion: reduce)': {
+                    '&:hover img': { transform: 'none' },
+                  },
+                }}
               >
                 <Image
                   src={project.image}
