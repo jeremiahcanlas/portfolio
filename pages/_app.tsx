@@ -1,6 +1,7 @@
 import '../styles/globals.scss';
 import type { AppProps } from 'next/app';
 import { ChakraProvider, extendTheme } from '@chakra-ui/react';
+import { LazyMotion, domAnimation } from 'framer-motion';
 import Layout from '../components/Layout';
 
 const theme = extendTheme({
@@ -16,9 +17,11 @@ const theme = extendTheme({
 function MyApp({ Component, pageProps }: AppProps) {
   return (
     <ChakraProvider theme={theme}>
-      <Layout>
-        <Component {...pageProps} />
-      </Layout>
+      <LazyMotion features={domAnimation}>
+        <Layout>
+          <Component {...pageProps} />
+        </Layout>
+      </LazyMotion>
     </ChakraProvider>
   );
 }

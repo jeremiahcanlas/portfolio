@@ -1,7 +1,7 @@
 import portfolioData from '../data/data.json';
 import { Box, Stack, Text, useColorMode, Button } from '@chakra-ui/react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { scrollToId } from '../utils/scrollTo';
 import gradient from '../styles/gradients.module.scss';
 
@@ -19,7 +19,7 @@ const AboutMe = () => {
         letterSpacing={['1px', '1.6px']}
         lineHeight={8}
       >
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: '-100px' }}
@@ -37,9 +37,9 @@ const AboutMe = () => {
           >
             {about.title}
           </Text>
-        </motion.div>
+        </m.div>
         {about.body.map((text, index) => (
-          <motion.div
+          <m.div
             key={`about_me_text_${index}`}
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -47,7 +47,7 @@ const AboutMe = () => {
             transition={{ delay: 0.1, duration: 0.5 }}
           >
             <Text>{text}</Text>
-          </motion.div>
+          </m.div>
         ))}
       </Stack>
       <Box mt="3em">

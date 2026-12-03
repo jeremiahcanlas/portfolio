@@ -10,7 +10,7 @@ import {
   useColorMode,
 } from '@chakra-ui/react';
 import Image from 'next/image';
-import { motion, useMotionValue, useTransform } from 'framer-motion';
+import { m, useMotionValue, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import gradient from '../styles/gradients.module.scss';
 import styles from '../styles/projects.module.scss';
@@ -91,7 +91,7 @@ const ProjectItem = ({ project }: any) => {
       </Container>
 
       <Container margin="0" p={0}>
-        <motion.div
+        <m.div
           ref={ref}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
@@ -100,7 +100,7 @@ const ProjectItem = ({ project }: any) => {
             transformStyle: 'preserve-3d',
           }}
         >
-          <motion.div
+          <m.div
             style={{
               rotateX,
               rotateY,
@@ -131,8 +131,8 @@ const ProjectItem = ({ project }: any) => {
                 />
               </Box>
             </a>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       </Container>
     </Stack>
   );
