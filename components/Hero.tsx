@@ -1,7 +1,7 @@
 import { Container, Box, Text, useColorMode, Button } from '@chakra-ui/react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-scroll';
 import portfolioData from '../data/data.json';
+import { scrollToId } from '../utils/scrollTo';
 
 const Hero = () => {
   const { colorMode } = useColorMode();
@@ -54,34 +54,31 @@ const Hero = () => {
             {hero.info}
           </Text>
         </Box>
-        <Link to="about" smooth duration={800} offset={-50}>
-          <Button
-            as={motion.button}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition="0.5s ease-in 0.3s"
-            size="md"
-            mt="0.5em"
-            borderWidth={'1px'}
-            borderRadius="2px"
-            borderColor={
-              colorMode === 'light' ? 'blackAlpha.700' : 'whiteAlpha.700'
-            }
-            variant="outline"
-            _active={{ backgroundColor: 'transparent' }}
-            _focus={{ outline: 'none' }} // this removes chakra ui weird focus border
+        <Button
+          onClick={() => scrollToId('about', -50)}
+          as={motion.button}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition="0.5s ease-in 0.3s"
+          size="md"
+          mt="0.5em"
+          borderWidth={'1px'}
+          borderRadius="2px"
+          borderColor={
+            colorMode === 'light' ? 'blackAlpha.700' : 'whiteAlpha.700'
+          }
+          variant="outline"
+          _active={{ backgroundColor: 'transparent' }}
+          _focus={{ outline: 'none' }} // this removes chakra ui weird focus border
+        >
+          <Text
+            fontWeight={700}
+            color={colorMode === 'light' ? 'blackAlpha.800' : 'whiteAlpha.800'}
+            letterSpacing="0.5px"
           >
-            <Text
-              fontWeight={700}
-              color={
-                colorMode === 'light' ? 'blackAlpha.800' : 'whiteAlpha.800'
-              }
-              letterSpacing="0.5px"
-            >
-              Know more
-            </Text>
-          </Button>
-        </Link>
+            Know more
+          </Text>
+        </Button>
       </Box>
     </Container>
   );

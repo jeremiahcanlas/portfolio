@@ -7,10 +7,10 @@ import {
   HStack,
   useColorMode,
 } from '@chakra-ui/react';
-import { Link as LinkScroll } from 'react-scroll';
 import { FaChevronUp } from 'react-icons/fa';
 import portfolioData from '../data/data.json';
 import mapIcon from '../utils/mapIcon';
+import { scrollToTop } from '../utils/scrollTo';
 
 const Footer = () => {
   const { colorMode } = useColorMode();
@@ -20,14 +20,14 @@ const Footer = () => {
   return (
     <Container textAlign="center" py="0.8em">
       <Box mb="2em">
-        <LinkScroll to="scroll-top" smooth duration={800}>
-          <Icon
-            as={FaChevronUp}
-            color={'black'}
-            fontSize="1em"
-            cursor="pointer"
-          />
-        </LinkScroll>
+        <Box
+          as="button"
+          onClick={scrollToTop}
+          aria-label="Back to top"
+          cursor="pointer"
+        >
+          <Icon as={FaChevronUp} color={'black'} fontSize="1em" />
+        </Box>
 
         <Text fontSize={'0.8em'}>Back to Top</Text>
       </Box>

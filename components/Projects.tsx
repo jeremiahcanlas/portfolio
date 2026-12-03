@@ -8,7 +8,7 @@ const Projects = () => {
 
   return (
     <Box
-      className="project-section"
+      id="project-section"
       maxW={['90%', '70%']}
       my="20em"
       mx="auto"

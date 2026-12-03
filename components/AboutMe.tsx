@@ -1,8 +1,8 @@
 import portfolioData from '../data/data.json';
 import { Box, Stack, Text, useColorMode, Button } from '@chakra-ui/react';
 import Link from 'next/link';
-import { Link as LinkScroll } from 'react-scroll';
 import { motion } from 'framer-motion';
+import { scrollToId } from '../utils/scrollTo';
 import gradient from '../styles/gradients.module.scss';
 
 const AboutMe = () => {
@@ -63,24 +63,23 @@ const AboutMe = () => {
             Resume
           </Button>
         </Link>
-        <LinkScroll to="project-section" smooth duration={800} offset={-50}>
-          <Button
-            mt="1em"
-            mx="1em"
-            borderRadius="2px"
-            _focus={{ outline: 'none' }}
-            display="block"
-            letterSpacing="1px"
-            size="lg"
-            className={
-              colorMode === 'light'
-                ? gradient.lightBGradient
-                : gradient.darkBGradient
-            }
-          >
-            My Projects
-          </Button>
-        </LinkScroll>
+        <Button
+          onClick={() => scrollToId('project-section', -50)}
+          mt="1em"
+          mx="1em"
+          borderRadius="2px"
+          _focus={{ outline: 'none' }}
+          display="block"
+          letterSpacing="1px"
+          size="lg"
+          className={
+            colorMode === 'light'
+              ? gradient.lightBGradient
+              : gradient.darkBGradient
+          }
+        >
+          My Projects
+        </Button>
       </Box>
     </Box>
   );
