@@ -4,6 +4,7 @@ import { ChakraProvider, extendTheme } from '@chakra-ui/react';
 import { LazyMotion, domAnimation } from 'framer-motion';
 import { Geist } from 'next/font/google';
 import Layout from '../components/Layout';
+import { canvas } from '../styles/colors';
 import { colorModeManager } from '../utils/colorMode';
 
 const geist = Geist({ subsets: ['latin'] });
@@ -19,14 +20,14 @@ const theme = extendTheme({
   },
   semanticTokens: {
     colors: {
-      canvas: { default: '#f6f6f6', _dark: '#0f0f12' },
+      canvas: { default: canvas.light, _dark: canvas.dark },
       surface: { default: 'white', _dark: 'whiteAlpha.100' },
       fg: { default: 'gray.800', _dark: 'whiteAlpha.900' },
       fgStrong: { default: 'blackAlpha.800', _dark: 'whiteAlpha.900' },
       borderStrong: { default: 'blackAlpha.700', _dark: 'whiteAlpha.700' },
       badgeBg: { default: 'gray.200', _dark: 'whiteAlpha.200' },
       badgeFg: { default: 'gray.700', _dark: 'gray.100' },
-      // Name gradient: lighter stops in dark mode keep it above 3:1
+      // Brand gradient: lighter stops in dark mode keep it above 3:1
       brandPurple: { default: '#8711c1', _dark: '#b26ef0' },
       brandBlue: { default: '#2472fc', _dark: '#6ea2ff' },
     },

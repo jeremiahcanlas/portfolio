@@ -1,4 +1,5 @@
 import Head from 'next/head';
+import { canvas } from '../styles/colors';
 
 const SITE_URL = 'https://jeremiahcanlas.com';
 
@@ -26,12 +27,12 @@ const Meta = ({
       <meta
         name="theme-color"
         media="(prefers-color-scheme: light)"
-        content="#f6f6f6"
+        content={canvas.light}
       />
       <meta
         name="theme-color"
         media="(prefers-color-scheme: dark)"
-        content="#0f0f12"
+        content={canvas.dark}
       />
 
       <link rel="icon" href="/assets/icon.ico" sizes="any" />
