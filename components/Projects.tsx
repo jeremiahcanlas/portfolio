@@ -1,14 +1,12 @@
 import { Box, Text } from '@chakra-ui/react';
-import portfolioData from '../data/data.json';
+import projects from '../data/projects.json';
 import ProjectItem from './ProjectItem';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 const Projects = () => {
-  const { projects } = portfolioData;
-
   return (
     <Box
-      className="project-section"
+      id="project-section"
       maxW={['90%', '70%']}
       my="20em"
       mx="auto"
@@ -23,7 +21,7 @@ const Projects = () => {
       <Box width={'100%'}>
         {projects.map((project) => {
           return (
-            <motion.div
+            <m.div
               key={project.name}
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
@@ -31,7 +29,7 @@ const Projects = () => {
               transition={{ delay: 0.2, duration: 0.5 }}
             >
               <ProjectItem project={project} />
-            </motion.div>
+            </m.div>
           );
         })}
       </Box>

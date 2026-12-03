@@ -10,7 +10,7 @@ import {
   useColorMode,
 } from '@chakra-ui/react';
 import Image from 'next/image';
-import { motion, useMotionValue, useTransform } from 'framer-motion';
+import { m, useMotionValue, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import gradient from '../styles/gradients.module.scss';
 import styles from '../styles/projects.module.scss';
@@ -67,31 +67,35 @@ const ProjectItem = ({ project }: any) => {
           </Wrap>{' '}
         </Box>
         <Stack mt="1em" direction={'row'}>
-          <a href={project.url} target="_blank" rel="noreferrer">
-            <Button
-              className={
-                colorMode === 'light'
-                  ? gradient.lightBGradient
-                  : gradient.darkBGradient
-              }
-            >
-              See Live
-            </Button>
-          </a>
-          <a href={project.repo} target="_blank" rel="noreferrer">
-            <Button
-              borderRadius="2px"
-              variant="ghost"
-              className={styles.buttonstyle}
-            >
-              Source Code
-            </Button>
-          </a>
+          <Button
+            as="a"
+            href={project.url}
+            target="_blank"
+            rel="noreferrer"
+            className={
+              colorMode === 'light'
+                ? gradient.lightBGradient
+                : gradient.darkBGradient
+            }
+          >
+            See Live
+          </Button>
+          <Button
+            as="a"
+            href={project.repo}
+            target="_blank"
+            rel="noreferrer"
+            borderRadius="2px"
+            variant="ghost"
+            className={styles.buttonstyle}
+          >
+            Source Code
+          </Button>
         </Stack>
       </Container>
 
       <Container margin="0" p={0}>
-        <motion.div
+        <m.div
           ref={ref}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
@@ -100,7 +104,7 @@ const ProjectItem = ({ project }: any) => {
             transformStyle: 'preserve-3d',
           }}
         >
-          <motion.div
+          <m.div
             style={{
               rotateX,
               rotateY,
@@ -127,13 +131,12 @@ const ProjectItem = ({ project }: any) => {
                   alt={`${project.name} image`}
                   fill
                   style={{ objectFit: 'cover' }}
-                  priority
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />
               </Box>
             </a>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       </Container>
     </Stack>
   );

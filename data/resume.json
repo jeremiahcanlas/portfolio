@@ -1,0 +1,178 @@
+{
+  "name": "Jeremiah Canlas",
+  "title": "Software Developer",
+  "resumePath": "/assets/jeremiah-canlas-resume.pdf",
+  "social": [
+    {
+      "name": "email",
+      "username": "jeremiahcanlas@gmail.com",
+      "url": "jeremiahcanlas@gmail.com",
+      "showInFooter": false
+    },
+    {
+      "name": "website",
+      "username": "jeremiahcanlas.com",
+      "url": "https://jeremiahcanlas.com",
+      "showInFooter": false
+    },
+    {
+      "name": "github",
+      "username": "jeremiahcanlas",
+      "url": "https://github.com/jeremiahcanlas",
+      "showInFooter": true
+    },
+    {
+      "name": "linkedin",
+      "username": "in/jeremiahcanlas",
+      "url": "https://linkedin.com/in/jeremiahcanlas/",
+      "showInFooter": true
+    }
+  ],
+  "technical": [
+    {
+      "type": "Languages & Scripting",
+      "skills": [
+        "JavaScript (ES6+)",
+        "TypeScript",
+        "Python",
+        "HTML5",
+        "CSS3",
+        "SASS/SCSS"
+      ]
+    },
+    {
+      "type": "Frameworks",
+      "skills": [
+        "React",
+        "React Native",
+        "Next.js",
+        "Chakra UI",
+        "Styled Components",
+        "Motion"
+      ]
+    },
+    {
+      "type": "Styling & UI",
+      "skills": [
+        "Tailwind CSS",
+        "CSS Modules",
+        "Responsive Design",
+        "Accessibility (WCAG)"
+      ]
+    },
+    {
+      "type": "State & Data Management",
+      "skills": [
+        "React Query",
+        "Redux",
+        "Context API",
+        "REST APIs",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "type": "Back-End & Integrations",
+      "skills": ["FastAPI", "WebSocket", "Node.js", "Strapi"]
+    },
+    {
+      "type": "Testing & QA",
+      "skills": ["Playwright", "Jest/Vitest", "React Testing Library"]
+    },
+    {
+      "type": "Collaboration & Tools",
+      "skills": ["Git", "JIRA", "Figma", "Agile/Scrum"]
+    },
+    {
+      "type": "Build & Deployment",
+      "skills": ["Vercel", "Vite", "Webpack", "Expo"]
+    }
+  ],
+  "employment": [
+    {
+      "position": "Intermediate Frontend Developer",
+      "company": "Madhaus.io",
+      "location": "Toronto, ON",
+      "startDate": "March 2026",
+      "endDate": "July 2026",
+      "objectives": [
+        "Developed React and TypeScript features for Bracco (playbracco.com) and Bet105 (bet105.ag), supporting sportsbook and online casino experiences.",
+        "Migrated legacy front-end applications for both platforms to Next.js, modernizing their architecture and improving maintainability.",
+        "Built responsive UI components and integrated REST APIs and backend services across core platform features.",
+        "Developed and integrated payment flows for both platforms, conducting extensive testing to validate functionality, reliability, and user experience.",
+        "Contributed to AI-powered feature development and integration.",
+        "Built a WordPress landing page and experience with mobile application development and deployment using React Native and Expo.",
+        "Collaborated with product and backend teams through Git, pull requests, and code reviews."
+      ]
+    },
+    {
+      "position": "Frontend Developer",
+      "company": "Fairplay Sports Media (formerly Quarter4 Inc.)",
+      "location": "Toronto, ON",
+      "startDate": "June 2022",
+      "endDate": "June 2025",
+      "objectives": [
+        "Built and maintained a Next.js B2B dashboard with AI-driven sports insights and no-code features, showcasing interactive player and game stats, projections, and real-time performance to client partners.",
+        "Implemented and maintained a white-label Brackets solution for NBA, NFL, NHL, and NCAAB, offering real-time interactive brackets, personalized predictions, and enhanced fan engagement.",
+        "Collaborated with UX designer to translate Figma prototypes into pixel-perfect, accessible UIs optimized for performance.",
+        "Worked closely with backend developers to implement APIs, enabling reliable and efficient data integration for key product features.",
+        "Leveraged Server-Side Rendering (SSR) to improve SEO and scalability under high-traffic conditions.",
+        "Participated in Agile sprints, including code reviews, architecture discussions, and sprint planning."
+      ]
+    },
+    {
+      "position": "Web Developer",
+      "company": "Independent Freelance",
+      "location": "Toronto, ON",
+      "startDate": "November 2020",
+      "endDate": "Present",
+      "objectives": [
+        "Designed and delivered responsive applications and landing pages using React, Next.js, and Tailwind CSS.",
+        "Integrated REST APIs and headless CMSs (Strapi, Contentful) to deliver scalable content-driven platforms.",
+        "Ensured WCAG-compliant accessibility, SEO, and cross-browser performance.",
+        "Partnered with clients from healthcare, retail, and beauty to gather requirements, build prototypes, and deliver polished solutions."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "New Tab Homie",
+      "link": "chromewebstore.google.com/new-tab-homie",
+      "url": "https://chromewebstore.google.com/detail/new-tab-homie/fompnhapcdbjbekdabkplcddnmmapbko?authuser=0&hl=en",
+      "details": [
+        "A Chrome extension that turns the new tab page into a clean, minimalist dashboard with a personalized greeting, live weather, quick search, daily quotes, and customizable settings.",
+        "Built using React, Vite, Tailwind, and TypeScript.",
+        "Focuses on simplicity, performance, and user-centered design."
+      ]
+    },
+    {
+      "name": "Newty",
+      "link": "newty.netlify.app",
+      "url": "https://newty.vercel.app",
+      "details": [
+        "A focus timer that is based off a time management called the Pomodoro Technique.",
+        "Built using Next.js with Chakara UI, and Redux",
+        "Includes session tracking, break intervals, and UI state management."
+      ]
+    },
+    {
+      "name": "Through the Woods",
+      "link": "throughthewoods.netlify.app",
+      "url": "https://throughthewoods.netlify.app",
+      "details": [
+        "Personal blog for tracking hiking trails across Canada.",
+        "Built with Next.js, Strapi CMS, MongoDB, and Cloudinary.",
+        "Supports authenticated CRUD operations and image upload."
+      ]
+    },
+    {
+      "name": "Experience Rally",
+      "link": "experience-rally.netlify.app",
+      "url": "https://experience-rally.netlify.app",
+      "details": [
+        "Front-end prototype for a subscription-based rally event platform.",
+        "Built with React, SCSS, and Framer Motion.",
+        "Includes a landing page, subscription flow, and checkout process."
+      ]
+    }
+  ]
+}

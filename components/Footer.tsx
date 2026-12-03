@@ -7,27 +7,32 @@ import {
   HStack,
   useColorMode,
 } from '@chakra-ui/react';
-import { Link as LinkScroll } from 'react-scroll';
 import { FaChevronUp } from 'react-icons/fa';
-import portfolioData from '../data/data.json';
+import resume from '../data/resume.json';
 import mapIcon from '../utils/mapIcon';
+import { scrollToTop } from '../utils/scrollTo';
+
+const socialLabels: Record<string, string> = {
+  github: 'GitHub',
+  linkedin: 'LinkedIn',
+  website: 'Website',
+  email: 'Email',
+};
 
 const Footer = () => {
   const { colorMode } = useColorMode();
 
-  const { resume } = portfolioData;
-
   return (
-    <Container textAlign="center" py="0.8em">
+    <Container as="footer" textAlign="center" py="0.8em">
       <Box mb="2em">
-        <LinkScroll to="scroll-top" smooth duration={800}>
-          <Icon
-            as={FaChevronUp}
-            color={'black'}
-            fontSize="1em"
-            cursor="pointer"
-          />
-        </LinkScroll>
+        <Box
+          as="button"
+          onClick={scrollToTop}
+          aria-label="Back to top"
+          cursor="pointer"
+        >
+          <Icon as={FaChevronUp} color={'black'} fontSize="1em" />
+        </Box>
 
         <Text fontSize={'0.8em'}>Back to Top</Text>
       </Box>
@@ -39,6 +44,7 @@ const Footer = () => {
             <Link
               href={item.url}
               isExternal
+              aria-label={`${socialLabels[item.name] ?? item.name} (opens in new tab)`}
               cursor="pointer"
               _focus={{ outline: 'none' }}
               key={`social_key_${item.name}`}

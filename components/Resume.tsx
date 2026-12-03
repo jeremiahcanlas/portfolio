@@ -13,19 +13,17 @@ import {
   ListItem,
   Button,
 } from '@chakra-ui/react';
-import portfolioData from '../data/data.json';
+import resume from '../data/resume.json';
 import { FaDownload } from 'react-icons/fa';
 import mapIcon from '../utils/mapIcon';
 import { AiFillHome } from 'react-icons/ai';
 
 const Resume = () => {
-  const { resume } = portfolioData;
-
   const { name, title, social, technical, employment, projects, resumePath } =
     resume;
 
   return (
-    <Box height={'100%'}>
+    <Box as="main" height={'100%'}>
       <Link
         href={'/'}
         position={'sticky'}
