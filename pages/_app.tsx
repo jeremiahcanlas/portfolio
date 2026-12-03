@@ -4,6 +4,7 @@ import { ChakraProvider, extendTheme } from '@chakra-ui/react';
 import { LazyMotion, domAnimation } from 'framer-motion';
 import { Geist } from 'next/font/google';
 import Layout from '../components/Layout';
+import { colorModeManager } from '../utils/colorMode';
 
 const geist = Geist({ subsets: ['latin'] });
 
@@ -76,7 +77,7 @@ const theme = extendTheme({
 
 function MyApp({ Component, pageProps }: AppProps) {
   return (
-    <ChakraProvider theme={theme}>
+    <ChakraProvider theme={theme} colorModeManager={colorModeManager}>
       <LazyMotion features={domAnimation}>
         <Layout>
           <Component {...pageProps} />
