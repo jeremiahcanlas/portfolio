@@ -1,5 +1,5 @@
 import { Html, Head, Main, NextScript } from 'next/document';
-import { ColorModeScript } from '@chakra-ui/react';
+import { colorModeScript } from '../utils/colorMode';
 
 export default function Document() {
   return (
@@ -7,7 +7,7 @@ export default function Document() {
       <Head />
       <body>
         {/* Sets the color mode class before paint, so dark mode never flashes light */}
-        <ColorModeScript initialColorMode="system" />
+        <script dangerouslySetInnerHTML={{ __html: colorModeScript }} />
         <Main />
         <NextScript />
       </body>
