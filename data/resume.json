@@ -172,7 +172,7 @@
       "url": "https://experience-rally.netlify.app",
       "details": [
         "Front-end prototype for a subscription-based rally event platform.",
-        "Built with React, SCSS, and Framer Motion.",
+        "Built with React, Vite, Sass, and Motion, with Vitest unit tests.",
         "Includes a landing page, subscription flow, and checkout process."
       ]
     }
