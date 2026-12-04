@@ -34,15 +34,15 @@
   },
   {
     "name": "Experience Rally",
-    "details": "Experience Rally is a front-end e-commerce prototype built using React, SCSS, and Framer Motion. It showcases three rally event subscription tiers through a smooth, intuitive flow from landing page to pricing, checkout, and confirmation, while emphasizing clean component architecture and polished animations.",
+    "details": "Experience Rally is a front-end e-commerce prototype built using React, Vite, Sass, and Motion. It showcases three rally event subscription tiers through a smooth, intuitive flow from landing page to pricing, checkout, and confirmation, while emphasizing clean component architecture, polished animations, optimized media, and unit-tested checkout.",
     "stack": [
-      "HTML5",
-      "JavaScript",
       "React",
+      "Vite",
+      "JavaScript",
       "Sass",
-      "Framer Motion",
-      "React Reveal",
-      "React Responsive"
+      "Motion",
+      "React Router",
+      "Vitest"
     ],
     "url": "https://experience-rally.netlify.app",
     "repo": "https://github.com/jeremiahcanlas/experience",
