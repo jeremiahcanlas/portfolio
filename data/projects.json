@@ -27,16 +27,14 @@
   },
   {
     "name": "Through the Woods",
-    "details": "Through the Woods is a personal hiking blog application developed using Next.js, Strapi CMS, MongoDB, and Cloudinary. It allows authenticated users to create, update, and manage trail posts with dynamic image uploads, showcasing full CRUD functionality and a mobile-first layout for outdoor journaling.",
+    "details": "Through the Woods is a personal hiking blog rebuilt with Next.js 16, Chakra UI v3, and TypeScript. Trails are pinned on a custom-themed Mapbox map, with journal-style trail pages and a statistics page that draws every hike as a peak. Anyone can try full CRUD with photo uploads, with no sign-in, and changes are saved only in their own browser.",
     "stack": [
       "Next.js",
-      "NextAuth",
+      "React",
+      "TypeScript",
       "Chakra UI",
-      "Strapi",
-      "MongoDB",
-      "Cloudinary",
-      "Axios",
-      "Mapbox GL"
+      "Mapbox GL",
+      "IndexedDB"
     ],
     "url": "https://throughthewoods.netlify.app",
     "repo": "https://github.com/jeremiahcanlas/through-the-woods",

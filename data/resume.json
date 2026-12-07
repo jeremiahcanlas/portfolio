@@ -162,8 +162,8 @@
       "url": "https://throughthewoods.netlify.app",
       "details": [
         "Personal blog for tracking hiking trails across Canada.",
-        "Built with Next.js, Strapi CMS, MongoDB, and Cloudinary.",
-        "Supports authenticated CRUD operations and image upload."
+        "Built with Next.js 16, React 19, Chakra UI v3, TypeScript, and Mapbox.",
+        "Guest demo with full CRUD and photo uploads, stored in the browser."
       ]
     },
     {
