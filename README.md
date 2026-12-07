@@ -44,8 +44,10 @@ All copy lives in `data/` as JSON, one file per section, so most updates don't t
 | -------------------- | ------------------ | -------------------------------------------------------------- |
 | `data/hero.json`     | `Hero`             | Intro line, name, tagline                                      |
 | `data/about.json`    | `AboutMe`          | About section paragraphs                                       |
-| `data/projects.json` | `Projects`         | Project cards: description, stack, live/repo links, screenshot |
+| `data/projects.json` | `Projects`         | Project cards: description, stack, live/repo links, `images`   |
 | `data/resume.json`   | `Resume`, `Footer` | Name, title, social links, skills, employment, resume projects |
+
+Each project's `images` is a list of `{ src, alt }` screenshots (1600×900 webp, 16:9). With more than one, `ProjectGallery` crossfades through them every 4s while the card is on screen, pauses on hover or focus, and shows dot buttons to pick one; with reduced motion it doesn't auto-advance.
 
 Images and the resume PDF live in `public/assets/`. To update the resume, edit `data/resume.json` and replace `public/assets/jeremiah-canlas-resume.pdf`.
 

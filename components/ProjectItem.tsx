@@ -8,37 +8,13 @@ import {
   Stack,
   Text,
 } from '@chakra-ui/react';
-import Image from 'next/image';
-import { m, useMotionValue, useTransform } from 'framer-motion';
-import { useRef } from 'react';
-import type { MouseEvent } from 'react';
 import gradient from '../styles/gradients.module.scss';
 import type projects from '../data/projects.json';
+import ProjectGallery from './ProjectGallery';
 
 type Project = (typeof projects)[number];
 
 const ProjectItem = ({ project }: { project: Project }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-
-  const rotateX = useTransform(y, [-0.5, 0.5], [5, -5]);
-  const rotateY = useTransform(x, [-0.5, 0.5], [-5, 5]);
-
-  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (!ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    x.set((e.clientX - centerX) / rect.width);
-    y.set((e.clientY - centerY) / rect.height);
-  };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
-
   return (
     <Stack
       my={'2em'}
@@ -99,52 +75,7 @@ const ProjectItem = ({ project }: { project: Project }) => {
       </Container>
 
       <Container margin="0" p={0}>
-        <m.div
-          ref={ref}
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-          style={{
-            perspective: 1000,
-            transformStyle: 'preserve-3d',
-          }}
-        >
-          <m.div
-            style={{
-              rotateX,
-              rotateY,
-              transformStyle: 'preserve-3d',
-            }}
-            transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-          >
-            <a href={project.url} target="_blank" rel="noopener noreferrer">
-              <Box
-                position="relative"
-                display="block"
-                overflow={'hidden'}
-                borderRadius="lg"
-                boxShadow="lg"
-                width="100%"
-                height="auto"
-                aspectRatio="16/9"
-                sx={{
-                  '& img': { transition: 'transform 0.4s ease-out' },
-                  '&:hover img': { transform: 'scale(1.03)' },
-                  '@media (prefers-reduced-motion: reduce)': {
-                    '&:hover img': { transform: 'none' },
-                  },
-                }}
-              >
-                <Image
-                  src={project.image}
-                  alt={`${project.name} image`}
-                  fill
-                  style={{ objectFit: 'cover' }}
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                />
-              </Box>
-            </a>
-          </m.div>
-        </m.div>
+        <ProjectGallery project={project} />
       </Container>
     </Stack>
   );

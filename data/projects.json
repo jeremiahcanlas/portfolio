@@ -5,7 +5,12 @@
     "stack": ["React", "Vite", "Tailwind", "TypeScript"],
     "url": "https://chromewebstore.google.com/detail/new-tab-homie/fompnhapcdbjbekdabkplcddnmmapbko?authuser=0&hl=en",
     "repo": "https://github.com/jeremiahcanlas/new-tab-homie",
-    "image": "/assets/nth.webp"
+    "images": [
+      {
+        "src": "/assets/nth.webp",
+        "alt": "New Tab Homie screenshot"
+      }
+    ]
   },
   {
     "name": "Newty",
@@ -13,7 +18,12 @@
     "stack": ["Next.js", "Redux", "Chakra UI", "Framer Motion", "TypeScript"],
     "url": "https://newty.vercel.app",
     "repo": "https://github.com/jeremiahcanlas/newty",
-    "image": "/assets/nty1.webp"
+    "images": [
+      {
+        "src": "/assets/nty1.webp",
+        "alt": "Newty screenshot"
+      }
+    ]
   },
   {
     "name": "Through the Woods",
@@ -30,7 +40,28 @@
     ],
     "url": "https://throughthewoods.netlify.app",
     "repo": "https://github.com/jeremiahcanlas/through-the-woods",
-    "image": "/assets/ttw.webp"
+    "images": [
+      {
+        "src": "/assets/ttw-home.webp",
+        "alt": "Through the Woods home page"
+      },
+      {
+        "src": "/assets/ttw-trails.webp",
+        "alt": "Through the Woods trail tiles"
+      },
+      {
+        "src": "/assets/ttw-map.webp",
+        "alt": "Through the Woods trail map view"
+      },
+      {
+        "src": "/assets/ttw-trail.webp",
+        "alt": "Through the Woods trail post with photo gallery"
+      },
+      {
+        "src": "/assets/ttw-stats.webp",
+        "alt": "Through the Woods hiking statistics"
+      }
+    ]
   },
   {
     "name": "Experience Rally",
@@ -46,6 +77,27 @@
     ],
     "url": "https://experience-rally.netlify.app",
     "repo": "https://github.com/jeremiahcanlas/experience",
-    "image": "/assets/rally.webp"
+    "images": [
+      {
+        "src": "/assets/rally-home.webp",
+        "alt": "Experience Rally landing page hero"
+      },
+      {
+        "src": "/assets/rally-sound.webp",
+        "alt": "Experience Rally sound feature section"
+      },
+      {
+        "src": "/assets/rally-front-row.webp",
+        "alt": "Experience Rally front row seats video section"
+      },
+      {
+        "src": "/assets/rally-pricing.webp",
+        "alt": "Experience Rally pricing tiers"
+      },
+      {
+        "src": "/assets/rally-checkout.webp",
+        "alt": "Experience Rally checkout form"
+      }
+    ]
   }
 ]
