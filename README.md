@@ -33,6 +33,7 @@ Then open [http://localhost:3000](http://localhost:3000).
 | `npm run build`      | Production build                                         |
 | `npm start`          | Serve the production build on port 3000                  |
 | `npm run lint`       | Lint with ESLint (`eslint.config.mjs`)                   |
+| `npm run typecheck`  | Generate route types, then type check with `tsc`         |
 | `npm run format`     | Format everything with Prettier                          |
 | `npm run lighthouse` | Desktop Lighthouse audit of `localhost:3000` (see below) |
 
@@ -74,4 +75,5 @@ Reports are written to `.lighthouse/` (gitignored) as HTML and JSON. Set `LH_NAM
 
 ## Notes
 
+- Every pull request runs `lint`, `typecheck` and `build` through the shared [PR checks workflow](https://github.com/jeremiahcanlas/dependency-watch) (`.github/workflows/pr-checks.yml`), and `main` only accepts a merge once they pass.
 - The pages set `noindex, nofollow` on purpose (`components/Meta.tsx`), so the site stays out of search results.

@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
     "lighthouse": "mkdir -p .lighthouse && lighthouse http://localhost:3000 --preset=desktop --output=json --output=html --output-path=./.lighthouse/${LH_NAME:-report} --chrome-flags=--headless=new --quiet"
   },
