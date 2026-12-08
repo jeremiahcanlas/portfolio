@@ -27,15 +27,16 @@ Then open [http://localhost:3000](http://localhost:3000).
 
 ## Scripts
 
-| Command              | What it does                                             |
-| -------------------- | -------------------------------------------------------- |
-| `npm run dev`        | Start the dev server                                     |
-| `npm run build`      | Production build                                         |
-| `npm start`          | Serve the production build on port 3000                  |
-| `npm run lint`       | Lint with ESLint (`eslint.config.mjs`)                   |
-| `npm run typecheck`  | Generate route types, then type check with `tsc`         |
-| `npm run format`     | Format everything with Prettier                          |
-| `npm run lighthouse` | Desktop Lighthouse audit of `localhost:3000` (see below) |
+| Command                | What it does                                             |
+| ---------------------- | -------------------------------------------------------- |
+| `npm run dev`          | Start the dev server                                     |
+| `npm run build`        | Production build                                         |
+| `npm start`            | Serve the production build on port 3000                  |
+| `npm run lint`         | Lint with ESLint (`eslint.config.mjs`)                   |
+| `npm run typecheck`    | Generate route types, then type check with `tsc`         |
+| `npm run format`       | Format everything with Prettier                          |
+| `npm run format:check` | Check formatting without changing files (runs on PRs)    |
+| `npm run lighthouse`   | Desktop Lighthouse audit of `localhost:3000` (see below) |
 
 ## Editing content
 
@@ -79,5 +80,5 @@ Reports are written to `.lighthouse/` (gitignored) as HTML and JSON. Set `LH_NAM
 - Light/dark mode is a `light` or `dark` class on `<html>`, which Chakra's `_dark` styles read. `colorModeScript` (`utils/colorMode.ts`, injected by `_document`) sets the class before the first paint from the saved choice or the OS setting, so there's no flash; only a click on the toggle is saved.
 - `npm install` warns `ERESOLVE overriding peer dependency` three times. ESLint 10 is newer than the versions `eslint-plugin-react`, `-import` and `-jsx-a11y` (bundled by `eslint-config-next`) list as supported. Their rules still run, so the warning is harmless; it goes away once those plugins support ESLint 10.
 - On Mondays Dependabot (`.github/dependabot.yml`) opens one PR with the minor and patch updates and a separate PR for each major. To skip a major, comment `@dependabot ignore this major version` on its PR. `@types/node` majors are skipped on purpose: bump them by hand when `.nvmrc` moves to a new Node. Vulnerabilities show up as Dependabot alerts in the Security tab, with their own fix PRs.
-- Every pull request runs `lint`, `typecheck` and `build` through the shared [PR checks workflow](https://github.com/jeremiahcanlas/dependency-watch) (`.github/workflows/pr-checks.yml`), and `main` only accepts a merge once they pass.
+- Every pull request runs `lint`, `format:check`, `typecheck` and `build` through the shared [PR checks workflow](https://github.com/jeremiahcanlas/dependency-watch) (`.github/workflows/pr-checks.yml`). The same workflow also fails a PR that adds a package with a known high or critical vulnerability. `main` only accepts a merge once both checks pass. If `format:check` fails, run `npm run format` and commit the result.
 - The pages set `noindex, nofollow` on purpose (`components/Meta.tsx`), so the site stays out of search results.
