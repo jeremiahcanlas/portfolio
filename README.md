@@ -75,5 +75,6 @@ Reports are written to `.lighthouse/` (gitignored) as HTML and JSON. Set `LH_NAM
 
 ## Notes
 
+- `npm install` warns `ERESOLVE overriding peer dependency` three times. ESLint 10 is newer than the versions `eslint-plugin-react`, `-import` and `-jsx-a11y` (bundled by `eslint-config-next`) list as supported. Their rules still run, so the warning is harmless; it goes away once those plugins support ESLint 10.
 - Every pull request runs `lint`, `typecheck` and `build` through the shared [PR checks workflow](https://github.com/jeremiahcanlas/dependency-watch) (`.github/workflows/pr-checks.yml`), and `main` only accepts a merge once they pass.
 - The pages set `noindex, nofollow` on purpose (`components/Meta.tsx`), so the site stays out of search results.
