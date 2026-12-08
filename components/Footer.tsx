@@ -15,11 +15,7 @@ const Footer = () => {
           cursor="pointer"
           transition="transform 0.2s ease-out"
           _hover={{ transform: 'translateY(-2px)' }}
-          sx={{
-            '@media (prefers-reduced-motion: reduce)': {
-              _hover: { transform: 'none' },
-            },
-          }}
+          _motionReduce={{ _hover: { transform: 'none' } }}
         >
           <Icon as={FaChevronUp} color="fg" fontSize="1em" />
         </Box>
@@ -27,13 +23,14 @@ const Footer = () => {
         <Text fontSize={'0.8em'}>Back to Top</Text>
       </Box>
 
-      <HStack spacing={'1.5em'} justify="center" mx="auto">
+      <HStack gap={'1.5em'} justify="center" mx="auto">
         {resume.social
           .filter((item) => item.showInFooter)
           .map((item) => (
             <Link
               href={item.url}
-              isExternal
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label={`${getSocial(item.name).label} (opens in new tab)`}
               key={item.name}
             >

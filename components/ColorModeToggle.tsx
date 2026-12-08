@@ -1,33 +1,35 @@
-import { IconButton, Icon, useColorMode } from '@chakra-ui/react';
+import { IconButton, Icon } from '@chakra-ui/react';
 import type { MouseEvent } from 'react';
 import { useEffect } from 'react';
-import { flushSync } from 'react-dom';
 import { FiMoon, FiSun } from 'react-icons/fi';
-import { getSavedColorMode, saveColorMode } from '../utils/colorMode';
+import {
+  applyColorMode,
+  getColorMode,
+  getSavedColorMode,
+  saveColorMode,
+} from '../utils/colorMode';
 
 const REVEAL_DURATION_MS = 600;
 const REVEAL_EASING = 'cubic-bezier(0.65, 0, 0.35, 1)';
 
 // Both icons are rendered and swapped with CSS, so server and client markup
-// match whatever the saved or system color mode is.
+// match whatever the saved or system color mode is. The mode lives in a class
+// on <html> rather than React state, so toggling never re-renders the page.
 const ColorModeToggle = () => {
-  const { colorMode, setColorMode } = useColorMode();
-
   // Follow OS changes live until the visitor picks a mode themselves.
   useEffect(() => {
     const query = window.matchMedia('(prefers-color-scheme: dark)');
     const onChange = (e: MediaQueryListEvent) => {
-      if (!getSavedColorMode()) setColorMode(e.matches ? 'dark' : 'light');
+      if (!getSavedColorMode()) applyColorMode(e.matches ? 'dark' : 'light');
     };
     query.addEventListener('change', onChange);
     return () => query.removeEventListener('change', onChange);
-  }, [setColorMode]);
+  }, []);
 
   const toggle = (event: MouseEvent<HTMLButtonElement>) => {
-    const next = colorMode === 'dark' ? 'light' : 'dark';
+    const next = getColorMode() === 'dark' ? 'light' : 'dark';
     const apply = () => {
-      // Render synchronously so the view transition captures the new theme.
-      flushSync(() => setColorMode(next));
+      applyColorMode(next);
       saveColorMode(next);
     };
 
@@ -80,18 +82,11 @@ const ColorModeToggle = () => {
       top="1em"
       right="1em"
       zIndex="banner"
-      icon={
-        <>
-          <Icon as={FiMoon} boxSize="1.2em" _dark={{ display: 'none' }} />
-          <Icon
-            as={FiSun}
-            boxSize="1.2em"
-            display="none"
-            _dark={{ display: 'block' }}
-          />
-        </>
-      }
-    />
+    >
+      {/* IconButton already draws its icons at 1.2em, so no size here */}
+      <Icon as={FiMoon} _dark={{ display: 'none' }} />
+      <Icon as={FiSun} display="none" _dark={{ display: 'block' }} />
+    </IconButton>
   );
 };
 
