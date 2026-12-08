@@ -76,6 +76,6 @@ Reports are written to `.lighthouse/` (gitignored) as HTML and JSON. Set `LH_NAM
 ## Notes
 
 - `npm install` warns `ERESOLVE overriding peer dependency` three times. ESLint 10 is newer than the versions `eslint-plugin-react`, `-import` and `-jsx-a11y` (bundled by `eslint-config-next`) list as supported. Their rules still run, so the warning is harmless; it goes away once those plugins support ESLint 10.
-- Every Monday a workflow from [dependency-watch](https://github.com/jeremiahcanlas/dependency-watch) updates the `dependency-report` issue (8:00 New York time), and Dependabot opens one PR with the minor and patch updates (9:00). Major upgrades are done by hand.
+- On Mondays Dependabot (`.github/dependabot.yml`) opens one PR with the minor and patch updates and a separate PR for each major. To skip a major, comment `@dependabot ignore this major version` on its PR. `@types/node` majors are skipped on purpose: bump them by hand when `.nvmrc` moves to a new Node. Vulnerabilities show up as Dependabot alerts in the Security tab, with their own fix PRs.
 - Every pull request runs `lint`, `typecheck` and `build` through the shared [PR checks workflow](https://github.com/jeremiahcanlas/dependency-watch) (`.github/workflows/pr-checks.yml`), and `main` only accepts a merge once they pass.
 - The pages set `noindex, nofollow` on purpose (`components/Meta.tsx`), so the site stays out of search results.
