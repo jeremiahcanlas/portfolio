@@ -1,0 +1,2 @@
+# Next.js rewrites this file in its own style on every dev, build and typegen run.
+next-env.d.ts

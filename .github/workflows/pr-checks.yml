@@ -1,5 +1,5 @@
-# Lint, type check and build on every pull request.
-# The steps live in jeremiahcanlas/dependency-watch.
+# Lint, format check, type check and build on every pull request, plus a review
+# of new dependencies. The steps live in jeremiahcanlas/dependency-watch.
 name: PR checks
 
 on:
@@ -11,3 +11,5 @@ jobs:
     permissions:
       contents: read
     uses: jeremiahcanlas/dependency-watch/.github/workflows/pr-checks.yml@main
+    with:
+      scripts: lint format:check typecheck build
