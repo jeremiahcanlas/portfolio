@@ -11,9 +11,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
         top={0}
         p="0.8em"
         zIndex="sticky"
-        bgGradient={
-          'linear-gradient(to top, transparent, var(--chakra-colors-canvas) 40%)'
-        }
+        bgImage="linear-gradient(to top, transparent, {colors.canvas} 40%)"
       />
       {children}
       <Box
@@ -21,9 +19,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
         bottom={0}
         p="0.8em"
         zIndex="sticky"
-        bgGradient={
-          'linear-gradient(to bottom, transparent, var(--chakra-colors-canvas) 40%)'
-        }
+        bgImage="linear-gradient(to bottom, transparent, {colors.canvas} 40%)"
       />
     </Container>
   );
