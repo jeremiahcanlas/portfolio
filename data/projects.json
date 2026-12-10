@@ -1,27 +1,55 @@
 [
   {
     "name": "New Tab Homie",
-    "details": "New Tab Homie is a Chrome extension that turns the new tab page into a clean, minimalist dashboard with a personalized greeting, live weather, quick search, daily quotes, and customizable settings. It focuses on simplicity, performance, and user-centered design while providing a scalable foundation for future features.",
-    "stack": ["React", "Vite", "Tailwind", "TypeScript"],
+    "details": "New Tab Homie is a Chrome extension that turns the new tab page into your own sky. The sun or moon moves along an arc from one end of your day to the other, and the background changes with the time and weather. It adds a greeting, clock, search with recent history, and optional quotes, with settings kept in your browser.",
+    "stack": ["React", "Vite", "TypeScript", "Tailwind", "Vitest"],
     "url": "https://chromewebstore.google.com/detail/new-tab-homie/fompnhapcdbjbekdabkplcddnmmapbko?authuser=0&hl=en",
     "repo": "https://github.com/jeremiahcanlas/new-tab-homie",
     "images": [
       {
-        "src": "/assets/nth.webp",
-        "alt": "New Tab Homie screenshot"
+        "src": "/assets/nth-day.webp",
+        "alt": "New Tab Homie daytime sky with the sun on its arc"
+      },
+      {
+        "src": "/assets/nth-evening.webp",
+        "alt": "New Tab Homie evening sky near sunset"
+      },
+      {
+        "src": "/assets/nth-night.webp",
+        "alt": "New Tab Homie night sky with the moon on its arc"
+      },
+      {
+        "src": "/assets/nth-settings.webp",
+        "alt": "New Tab Homie settings panel"
       }
     ]
   },
   {
     "name": "Newty",
-    "details": "Newty is a productivity timer app built with Next.js, Chakra UI, and Redux, inspired by the Pomodoro Technique. It features a responsive UI that helps users track work intervals and breaks with a clean, focused interface designed for distraction-free time management.",
-    "stack": ["Next.js", "Redux", "Chakra UI", "Framer Motion", "TypeScript"],
-    "url": "https://newty.vercel.app",
+    "details": "Newty is a calm focus timer you set by turning a dial, rebuilt from scratch with React 19, TypeScript, and Tailwind. Tasks, a 7-day chart, and settings open beside it, and everything stays in your browser. It installs as an app that works offline, and the timer stays accurate in background tabs.",
+    "stack": ["React", "Vite", "TypeScript", "Tailwind", "Zustand", "Vitest"],
+    "url": "https://newty-focus.netlify.app",
     "repo": "https://github.com/jeremiahcanlas/newty",
     "images": [
       {
-        "src": "/assets/nty1.webp",
-        "alt": "Newty screenshot"
+        "src": "/assets/newty-timer.webp",
+        "alt": "Newty focus timer dial"
+      },
+      {
+        "src": "/assets/newty-tasks.webp",
+        "alt": "Newty task list beside the timer"
+      },
+      {
+        "src": "/assets/newty-stats.webp",
+        "alt": "Newty 7-day focus chart"
+      },
+      {
+        "src": "/assets/newty-settings.webp",
+        "alt": "Newty timer settings"
+      },
+      {
+        "src": "/assets/newty-light.webp",
+        "alt": "Newty light theme"
       }
     ]
   },
