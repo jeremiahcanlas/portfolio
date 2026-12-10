@@ -12,7 +12,7 @@ const AboutMe = () => {
       <Stack
         direction={'column'}
         maxW="70ch"
-        spacing={'1em'}
+        gap={'1em'}
         fontSize={['md', 'lg']}
         lineHeight="tall"
       >
@@ -25,7 +25,7 @@ const AboutMe = () => {
           </FadeIn>
         ))}
       </Stack>
-      <Stack direction="row" spacing="4" mt="3em" wrap="wrap">
+      <Stack direction="row" gap="4" mt="3em" wrap="wrap">
         <Button
           onClick={() => scrollToSection(SECTION_IDS.projects)}
           letterSpacing="1px"
@@ -35,14 +35,13 @@ const AboutMe = () => {
           My Projects
         </Button>
         <Button
-          as={Link}
-          href="/resume"
+          asChild
           letterSpacing="1px"
           size="lg"
           variant="outline"
           borderColor="borderStrong"
         >
-          Resume
+          <Link href="/resume">Resume</Link>
         </Button>
       </Stack>
     </Container>

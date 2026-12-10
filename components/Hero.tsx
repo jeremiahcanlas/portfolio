@@ -7,7 +7,7 @@ const Hero = () => {
     <Container
       maxW="content"
       minH="100vh"
-      sx={{ '@supports (min-height: 100svh)': { minHeight: '100svh' } }}
+      css={{ '@supports (min-height: 100svh)': { minHeight: '100svh' } }}
       display="flex"
       flexDirection="column"
       justifyContent="center"
@@ -22,8 +22,9 @@ const Hero = () => {
             w="fit-content"
             lineHeight={1}
             fontWeight={700}
-            bgImage="linear-gradient(to left, var(--chakra-colors-brandPurple), var(--chakra-colors-brandBlue))"
+            bgImage="linear-gradient(to left, {colors.brandPurple}, {colors.brandBlue})"
             bgClip="text"
+            color="transparent"
             letterSpacing="1.5px"
             fontSize={['2.7em', '3em']}
           >
@@ -37,7 +38,7 @@ const Hero = () => {
           fontWeight={500}
           fontSize={['2.5em', '3em']}
         >
-          <Text fontSize={'0.4em'} lineHeight="5">
+          <Text fontSize={'0.4em'} lineHeight="1.25rem">
             {hero.info}
           </Text>
         </Box>

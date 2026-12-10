@@ -2,17 +2,17 @@ import {
   Badge,
   Box,
   Container,
-  Divider,
+  Separator,
   Wrap,
   WrapItem,
   Text,
   Icon,
   Stack,
   Link,
-  UnorderedList,
-  ListItem,
+  List,
   Button,
 } from '@chakra-ui/react';
+import NextLink from 'next/link';
 import type { ReactNode } from 'react';
 import resume from '../data/resume.json';
 import { FaDownload } from 'react-icons/fa';
@@ -28,7 +28,7 @@ const Section = ({
 }) => (
   <>
     <Container>
-      <Divider my="1.5em" />
+      <Separator my="1.5em" />
     </Container>
     <Container>
       <Text as="h2" fontWeight={700} fontSize="1.5em" letterSpacing="1.2px">
@@ -38,6 +38,12 @@ const Section = ({
     </Container>
   </>
 );
+
+// mailto: links open the mail app, so only web links get a new tab.
+const externalLinkProps = (url: string) =>
+  url.startsWith('mailto:')
+    ? {}
+    : { target: '_blank', rel: 'noopener noreferrer' };
 
 const Resume = () => {
   const {
@@ -55,16 +61,16 @@ const Resume = () => {
   return (
     <Box as="main" height={'100%'}>
       <Button
-        as={Link}
-        href="/"
-        aria-label="Home"
+        asChild
         position="sticky"
         top="1.5em"
         left={0}
         variant="ghost"
         size="md"
       >
-        <Icon aria-hidden fontSize={['1.2em', '2em']} as={AiFillHome} />
+        <NextLink href="/" aria-label="Home">
+          <Icon aria-hidden fontSize={['1.2em', '2em']} as={AiFillHome} />
+        </NextLink>
       </Button>
       <Container>
         <Text as="h1" fontSize={'2.2em'} fontWeight={700} letterSpacing="1px">
@@ -75,7 +81,7 @@ const Resume = () => {
         </Text>
         <Stack
           mt="1em"
-          spacing="3"
+          gap="3"
           direction={['column', 'column', 'row']}
           width="100%"
         >
@@ -94,10 +100,7 @@ const Resume = () => {
                   ml="8px"
                   letterSpacing="0.8px"
                 >
-                  <Link
-                    href={item.url}
-                    isExternal={!item.url.startsWith('mailto:')}
-                  >
+                  <Link href={item.url} {...externalLinkProps(item.url)}>
                     {item.username}
                   </Link>
                 </Text>
@@ -114,13 +117,13 @@ const Resume = () => {
       </Container>
 
       <Section title="Technical Skills">
-        <Stack spacing="3" mt="1em">
+        <Stack gap="3" mt="1em">
           {technical.map((item) => (
             <Box key={item.type}>
               <Text as="h3" fontSize={'1em'} fontWeight={600}>
                 {item.type}
               </Text>
-              <Wrap spacing="1">
+              <Wrap gap="1">
                 {item.skills.map((skill) => (
                   <WrapItem key={skill}>
                     <Badge fontSize={'0.7em'}>{skill}</Badge>
@@ -133,7 +136,7 @@ const Resume = () => {
       </Section>
 
       <Section title="Employment">
-        <Stack spacing={4} mt="1em">
+        <Stack gap={4} mt="1em">
           {employment.map((job) => (
             <Box key={`${job.company}-${job.startDate}`}>
               <Text as="h3" fontSize={'0.8em'}>
@@ -144,13 +147,13 @@ const Resume = () => {
                 {job.startDate} - {job.endDate}
               </Badge>
               <Box>
-                <UnorderedList>
+                <List.Root ps="1em">
                   {job.objectives.map((obj) => (
-                    <ListItem key={obj} fontSize="0.8em">
+                    <List.Item key={obj} fontSize="0.8em">
                       {obj}
-                    </ListItem>
+                    </List.Item>
                   ))}
-                </UnorderedList>
+                </List.Root>
               </Box>
             </Box>
           ))}
@@ -158,14 +161,10 @@ const Resume = () => {
       </Section>
 
       <Container my="2em">
-        <Button
-          as={Link}
-          href={resumePath}
-          isExternal
-          fontSize={'0.8em'}
-          leftIcon={<FaDownload />}
-        >
-          Download PDF Version
+        <Button asChild fontSize={'0.8em'}>
+          <a href={resumePath} target="_blank" rel="noopener noreferrer">
+            <FaDownload /> Download PDF Version
+          </a>
         </Button>
       </Container>
     </Box>

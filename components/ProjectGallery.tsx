@@ -1,4 +1,4 @@
-import { Box, HStack } from '@chakra-ui/react';
+import { Box, HStack, chakra } from '@chakra-ui/react';
 import Image from 'next/image';
 import {
   m,
@@ -91,7 +91,7 @@ const ProjectGallery = ({ project }: { project: Project }) => {
               boxShadow="lg"
               width="100%"
               aspectRatio="16/9"
-              sx={{
+              css={{
                 '& img': {
                   transition: `transform 0.4s ease-out, opacity ${FADE_SECONDS}s ease-in-out`,
                 },
@@ -124,10 +124,9 @@ const ProjectGallery = ({ project }: { project: Project }) => {
       </m.div>
 
       {hasMultipleImages && (
-        <HStack spacing="1" mt="3" justify="center">
+        <HStack gap="1" mt="3" justify="center">
           {images.map((image, index) => (
-            <Box
-              as="button"
+            <chakra.button
               type="button"
               key={image.src}
               onClick={() => setActiveIndex(index)}
@@ -139,7 +138,7 @@ const ProjectGallery = ({ project }: { project: Project }) => {
               display="flex"
               alignItems="center"
               borderRadius="sm"
-              _focusVisible={{ boxShadow: 'outline', outline: 'none' }}
+              focusVisibleRing="outside"
             >
               <Box
                 h="3px"
@@ -148,7 +147,7 @@ const ProjectGallery = ({ project }: { project: Project }) => {
                 bg={index === activeIndex ? 'fg' : 'gray.500'}
                 transition="width 0.3s ease-out, background-color 0.3s ease-out"
               />
-            </Box>
+            </chakra.button>
           ))}
         </HStack>
       )}

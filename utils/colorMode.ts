@@ -1,10 +1,8 @@
-import type { ColorMode, ColorModeProviderProps } from '@chakra-ui/react';
+// Chakra 3 leaves color mode to the app: its `_dark` styles and dark semantic
+// tokens apply under a `dark` class on <html>. This module sets that class.
+// Only an explicit toggle is saved; without one, the OS setting always wins.
+export type ColorMode = 'light' | 'dark';
 
-type StorageManager = NonNullable<ColorModeProviderProps['colorModeManager']>;
-
-// Chakra's built-in manager saves the resolved system mode on the first
-// visit, after which the site stops following the OS setting. Here only an
-// explicit toggle is saved; without one, the OS setting always wins.
 const KEY = 'color-mode';
 
 export const getSavedColorMode = (): ColorMode | undefined => {
@@ -24,12 +22,17 @@ export const saveColorMode = (mode: ColorMode) => {
   }
 };
 
-export const colorModeManager: StorageManager = {
-  type: 'localStorage',
-  get: (init) => getSavedColorMode() ?? init,
-  set: () => {},
+export const getColorMode = (): ColorMode =>
+  document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+
+// Changes the page synchronously, so a view transition captures the new theme.
+export const applyColorMode = (mode: ColorMode) => {
+  const root = document.documentElement;
+  root.classList.remove(mode === 'dark' ? 'light' : 'dark');
+  root.classList.add(mode);
+  root.style.colorScheme = mode;
 };
 
-// Runs before first paint: applies the saved choice, else the OS setting,
-// in the same way Chakra's ColorModeScript does, but without saving anything.
-export const colorModeScript = `(function(){try{var s=localStorage.getItem('${KEY}');var m=s==='dark'||s==='light'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var d=document.documentElement,b=document.body;b.classList.add('chakra-ui-'+m);b.classList.remove('chakra-ui-'+(m==='dark'?'light':'dark'));d.style.colorScheme=m;d.dataset.theme=m}catch(e){}})();`;
+// Runs before first paint (see _document.tsx): applies the saved choice, else
+// the OS setting, the same way applyColorMode does, without saving anything.
+export const colorModeScript = `(function(){try{var s=localStorage.getItem('${KEY}');var m=s==='dark'||s==='light'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var d=document.documentElement;d.classList.remove(m==='dark'?'light':'dark');d.classList.add(m);d.style.colorScheme=m}catch(e){}})();`;

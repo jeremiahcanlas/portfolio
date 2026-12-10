@@ -19,20 +19,20 @@ const ProjectItem = ({ project }: { project: Project }) => {
     <Stack
       my={'2em'}
       direction={['column-reverse', 'column-reverse', 'row']}
-      spacing="6"
+      gap="6"
     >
       <Container minW={['50%']} padding="0">
         <Box>
           <Text as="h3" fontWeight={'700'} letterSpacing="1px" fontSize="1.5em">
             {project.name}
           </Text>
-          <Text lineHeight={'7'} letterSpacing="0.2px" mt="1em">
+          <Text lineHeight="1.75rem" letterSpacing="0.2px" mt="1em">
             {project.details}
           </Text>
         </Box>
 
         <Box mt="1em">
-          <Wrap mt="0.5em" maxW={'90%'} direction={'row'} spacing="1.5">
+          <Wrap mt="0.5em" maxW={'90%'} direction={'row'} gap="1.5">
             {project.stack.map((item) => (
               <WrapItem key={item}>
                 <Badge
@@ -53,23 +53,15 @@ const ProjectItem = ({ project }: { project: Project }) => {
           </Wrap>
         </Box>
         <Stack mt="1em" direction={'row'}>
-          <Button
-            as="a"
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={gradient.gradientBorder}
-          >
-            See Live
+          <Button asChild className={gradient.gradientBorder}>
+            <a href={project.url} target="_blank" rel="noopener noreferrer">
+              See Live
+            </a>
           </Button>
-          <Button
-            as="a"
-            href={project.repo}
-            target="_blank"
-            rel="noopener noreferrer"
-            variant="ghost"
-          >
-            Source Code
+          <Button asChild variant="ghost">
+            <a href={project.repo} target="_blank" rel="noopener noreferrer">
+              Source Code
+            </a>
           </Button>
         </Stack>
       </Container>
