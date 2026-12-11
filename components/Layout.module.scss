@@ -1,4 +1,4 @@
-@use '../styles/breakpoints' as *;
+@use '../styles/breakpoints';
 
 .shell {
   min-height: 100vh;
@@ -14,7 +14,7 @@
 }
 
 // Sticks to the top only on screens tall enough to spare the room
-@media (min-height: $sticky-header-min-height) {
+@media (min-height: breakpoints.$sticky-header-min-height) {
   .header {
     position: sticky;
     top: 0;
@@ -24,7 +24,7 @@
 
 // On wider screens it's slightly see-through and blurred, so content passing
 // under it shows as soft colour
-@media (min-height: $sticky-header-min-height) and (min-width: $header-blur-min-width) {
+@media (min-height: breakpoints.$sticky-header-min-height) and (min-width: breakpoints.$header-blur-min-width) {
   .header {
     background: color-mix(in srgb, var(--bg) 80%, transparent);
     backdrop-filter: blur(12px);

@@ -10,10 +10,15 @@
   margin-bottom: 32px;
 }
 
+// $token-* come from styles/tokens.json (see next.config.mjs).
+// ProjectGallery's image `sizes` are worked out from the same values.
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
-  gap: 56px 32px;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, $token-card-min-width), 1fr)
+  );
+  gap: 56px $token-card-gap;
 }
 
 .card {

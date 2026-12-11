@@ -14,7 +14,7 @@ const ExternalLink = ({
   href,
   children,
   className,
-  arrow = '↗',
+  arrow = labels.arrows.external,
 }: ExternalLinkProps) => (
   <a
     href={href}

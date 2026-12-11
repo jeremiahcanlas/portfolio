@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import labels from '../data/labels.json';
 import projects from '../data/projects.json';
+import { fillTemplate } from '../utils/template';
 import ExternalLink from './ExternalLink';
 import { SECTION_IDS } from './Layout';
 import ProjectGallery from './ProjectGallery';
@@ -38,7 +39,12 @@ const Projects = () => {
               </ExternalLink>
               <ExternalLink href={project.repo}>
                 {labels.work.codeLink}
-                <span className="sr-only"> for {project.name}</span>
+                <span className="sr-only">
+                  {' '}
+                  {fillTemplate(labels.work.codeLinkContext, {
+                    project: project.name,
+                  })}
+                </span>
               </ExternalLink>
             </div>
           </article>

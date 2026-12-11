@@ -20,7 +20,7 @@ export const rotatorKeyframes = (name: string, count: number) => {
   return `@keyframes ${name}{${frames.join('')}}`;
 };
 
-export const rotatorAnimation = (name: string, count: number) =>
+const rotatorAnimation = (name: string, count: number) =>
   `${name} ${count * SECONDS_PER_ITEM}s cubic-bezier(0.7, 0, 0.2, 1) infinite`;
 
 // Labels can repeat (several captions say "Madhaus.io"), so each line

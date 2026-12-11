@@ -1,6 +1,7 @@
 import Head from 'next/head';
 import resume from '../data/resume.json';
 import site from '../data/site.json';
+import tokens from '../styles/tokens.json';
 
 interface MetaProps {
   title?: string;
@@ -23,7 +24,7 @@ const Meta = ({
       <meta name="robots" content="noindex, nofollow" />
       <meta name="googlebot" content="noindex, nofollow" />
       <meta name="description" content={description} />
-      <meta name="theme-color" content="#0a0a0a" />
+      <meta name="theme-color" content={tokens.backgroundColor} />
       <meta name="color-scheme" content="dark" />
 
       {/* Browsers that support SVG favicons use the last matching link,

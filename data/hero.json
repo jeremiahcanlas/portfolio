@@ -39,6 +39,7 @@
       "where": "Side project: New Tab Homie"
     }
   ],
+  "captionPrefix": "↳",
   "info": "Frontend developer with 5+ years in React, Next.js and TypeScript. I love building stuff.",
   "pauseLabel": "Pause motion",
   "playLabel": "Play motion"

@@ -1,10 +1,12 @@
-@use 'breakpoints' as *;
+@use 'breakpoints';
 
 // One dark theme for the whole site. Colors live here as custom properties,
-// so components use var(--fg) and friends instead of hex values.
+// so components use var(--fg) and friends instead of hex values. The
+// background and the page width come from styles/tokens.json as $token-*
+// variables (see next.config.mjs), because components need them too.
 :root {
   color-scheme: dark;
-  --bg: #0a0a0a;
+  --bg: #{$token-background-color};
   --fg: #ededed;
   --muted: #a1a1a1;
   --line: #262626;
@@ -16,13 +18,12 @@
   --glow: #8b3dff24; // purple glow behind the hero name
   --purple: #b26ef0;
   --blue: #6ea2ff;
-  --gutter: 24px;
   --header-height: 56px;
 }
 
 // Anchor jumps (/#work) and focus scrolling stop below the sticky header
 // instead of under it. Only needed where the header sticks.
-@media (min-height: $sticky-header-min-height) {
+@media (min-height: breakpoints.$sticky-header-min-height) {
   html {
     scroll-padding-top: var(--header-height);
   }
@@ -67,10 +68,10 @@ ul {
 
 .container {
   width: 100%;
-  max-width: 1120px;
+  max-width: $token-container-max-width;
   margin: 0 auto;
-  padding-left: var(--gutter);
-  padding-right: var(--gutter);
+  padding-left: $token-gutter;
+  padding-right: $token-gutter;
 }
 
 // Visually hidden, still read by screen readers

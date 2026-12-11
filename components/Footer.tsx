@@ -6,7 +6,7 @@ import styles from './Footer.module.scss';
 const Footer = () => (
   <footer className={`container ${styles.footer}`}>
     <p>
-      {/* Fixed at build time in next.config.js. Calling new Date() here would
+      {/* Fixed at build time in next.config.mjs. Calling new Date() here would
           let the static HTML and the browser disagree after New Year. */}
       © {process.env.BUILD_YEAR} {resume.name}
     </p>

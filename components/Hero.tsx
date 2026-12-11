@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import hero from '../data/hero.json';
+import site from '../data/site.json';
 import { useMotion } from './MotionContext';
 import Rotator, { rotatorKeyframes, SECONDS_PER_ITEM } from './Rotator';
 import { usePausableAnimations } from './usePausableAnimations';
@@ -7,16 +8,18 @@ import styles from './Hero.module.scss';
 
 const KEYFRAMES = 'hero-rotate';
 
-const listForScreenReaders = (items: string[]) =>
-  items.length > 1
-    ? `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`
-    : items.join('');
+// Joins the rotator lines into one sentence for screen readers ("a, b, and
+// c"). Intl.ListFormat brings the commas and "and" for the page's language,
+// so neither is hardcoded copy.
+const listForScreenReaders = new Intl.ListFormat(site.language, {
+  type: 'conjunction',
+});
 
 const Hero = () => {
   const words = hero.rotator.map((item) => ({ id: item.id, label: item.text }));
   const places = hero.rotator.map((item) => ({
     id: item.id,
-    label: `↳ ${item.where}`,
+    label: `${hero.captionPrefix} ${item.where}`,
   }));
 
   const heroRef = useRef<HTMLElement>(null);
@@ -47,7 +50,7 @@ const Hero = () => {
       <p className={styles.build}>
         <span className="sr-only">
           {hero.lead}{' '}
-          {listForScreenReaders(
+          {listForScreenReaders.format(
             words.map((word) => word.label.replace(/\.$/, ''))
           )}
           .

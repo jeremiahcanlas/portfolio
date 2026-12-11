@@ -142,7 +142,8 @@
   animation: fade 0.8s ease 0.6s both;
 }
 
-// Stops the sheen and the rotator (WCAG 2.2.2: moving content needs a pause)
+// Stops the sheen, the rotator and the project galleries (WCAG 2.2.2: moving
+// content needs a pause)
 .toggle {
   display: block;
   margin-top: 24px;

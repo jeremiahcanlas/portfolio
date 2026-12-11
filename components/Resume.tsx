@@ -63,7 +63,11 @@ const Resume = () => {
         <p>{summary}</p>
       </div>
 
-      <ExternalLink className={styles.download} href={resumePath} arrow="↓">
+      <ExternalLink
+        className={styles.download}
+        href={resumePath}
+        arrow={labels.arrows.download}
+      >
         {labels.resume.download}
       </ExternalLink>
 

@@ -1,4 +1,4 @@
-// Values next.config.js inlines at build time (its `env` block), so they are
+// Values next.config.mjs inlines at build time (its `env` block), so they are
 // always set, unlike real environment variables.
 declare namespace NodeJS {
   interface ProcessEnv {

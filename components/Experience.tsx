@@ -30,7 +30,8 @@ const Experience = () => {
         ))}
       </ul>
       <Link href="/resume" className={styles.more}>
-        {labels.experience.resumeLink} <span aria-hidden="true">→</span>
+        {labels.experience.resumeLink}{' '}
+        <span aria-hidden="true">{labels.arrows.forward}</span>
       </Link>
     </section>
   );
