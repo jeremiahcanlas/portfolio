@@ -3,13 +3,43 @@
   "greeting": ["Hello, my name", "is Jeremiah."],
   "lead": "I build",
   "rotator": [
-    { "text": "live sports dashboards.", "where": "Fairplay Sports Media" },
-    { "text": "NBA and NFL brackets.", "where": "Fairplay Sports Media" },
-    { "text": "sportsbook and casino apps.", "where": "Madhaus.io" },
-    { "text": "checkout and payment flows.", "where": "Madhaus.io" },
-    { "text": "React Native apps.", "where": "Madhaus.io" },
-    { "text": "client sites and landing pages.", "where": "Freelance" },
-    { "text": "Chrome extensions.", "where": "Side project: New Tab Homie" }
+    {
+      "id": "dashboards",
+      "text": "live sports dashboards.",
+      "where": "Fairplay Sports Media"
+    },
+    {
+      "id": "brackets",
+      "text": "NBA and NFL brackets.",
+      "where": "Fairplay Sports Media"
+    },
+    {
+      "id": "sportsbook",
+      "text": "sportsbook and casino apps.",
+      "where": "Madhaus.io"
+    },
+    {
+      "id": "payments",
+      "text": "checkout and payment flows.",
+      "where": "Madhaus.io"
+    },
+    {
+      "id": "react-native",
+      "text": "React Native apps.",
+      "where": "Madhaus.io"
+    },
+    {
+      "id": "client-sites",
+      "text": "client sites and landing pages.",
+      "where": "Freelance"
+    },
+    {
+      "id": "chrome-extensions",
+      "text": "Chrome extensions.",
+      "where": "Side project: New Tab Homie"
+    }
   ],
-  "info": "Frontend developer with 5+ years in React, Next.js and TypeScript. I love building stuff."
+  "info": "Frontend developer with 5+ years in React, Next.js and TypeScript. I love building stuff.",
+  "pauseLabel": "Pause motion",
+  "playLabel": "Play motion"
 }

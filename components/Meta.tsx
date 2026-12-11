@@ -26,13 +26,15 @@ const Meta = ({
       <meta name="theme-color" content="#0a0a0a" />
       <meta name="color-scheme" content="dark" />
 
-      <link rel="icon" href="/assets/icon.ico" sizes="any" />
+      {/* Browsers that support SVG favicons use the last matching link,
+          the rest fall back to the PNG */}
       <link
         rel="icon"
         href="/assets/favicon-32.png"
         type="image/png"
         sizes="32x32"
       />
+      <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
       <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
 
       <meta property="og:type" content="website" />

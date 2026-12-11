@@ -1,24 +1,22 @@
 import resume from '../data/resume.json';
 import { getSocialLabel } from '../utils/social';
+import ExternalLink from './ExternalLink';
 import styles from './Footer.module.scss';
 
 const Footer = () => (
   <footer className={`container ${styles.footer}`}>
     <p>
-      © {new Date().getFullYear()} {resume.name}
+      {/* Fixed at build time in next.config.js. Calling new Date() here would
+          let the static HTML and the browser disagree after New Year. */}
+      © {process.env.BUILD_YEAR} {resume.name}
     </p>
     <div className={styles.links}>
       {resume.social
         .filter((item) => item.showInFooter)
         .map((item) => (
-          <a
-            key={item.name}
-            href={item.url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {getSocialLabel(item.name)} ↗
-          </a>
+          <ExternalLink key={item.name} href={item.url}>
+            {getSocialLabel(item.name)}
+          </ExternalLink>
         ))}
     </div>
   </footer>

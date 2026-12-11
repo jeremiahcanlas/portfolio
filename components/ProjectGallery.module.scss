@@ -4,7 +4,7 @@
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #111;
+  background: var(--surface);
 
   img {
     transition:
@@ -38,7 +38,7 @@
     width: 16px;
     height: 3px;
     border-radius: 99px;
-    background: #525252;
+    background: var(--subtle);
     transition:
       width 0.3s ease-out,
       background-color 0.3s ease-out;

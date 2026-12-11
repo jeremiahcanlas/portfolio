@@ -45,21 +45,22 @@ All copy lives in `data/` as JSON, one file per section, so most updates don't t
 | `data/hero.json`     | `Hero`             | Greeting lines, rotator lines and captions, tagline      |
 | `data/projects.json` | `Projects`         | Project cards: summary, stack, live/repo links, `images` |
 | `data/resume.json`   | `Resume`, `Footer` | Name, title, summary, social links, skills, employment   |
+| `data/labels.json`   | most components    | Nav links, section headings, link and button labels      |
 
-The hero's `rotator` is a list of `{ text, where }`: each `text` finishes "I build ...", and `where` is the caption under it. Add or remove lines freely; `Rotator` writes keyframes for however many there are (2.5s per line). Each project's `summary` is the one line shown on its card; `details` is the longer write-up, which the site doesn't show right now.
+The hero's `rotator` is a list of `{ id, text, where }`: each `text` finishes "I build ...", `where` is the caption under it, and `id` is a unique key (captions repeat, so they can't be keys). Add or remove lines freely; `Rotator` writes keyframes for however many there are (2.5s per line). Each project's `summary` is the one line shown on its card; `details` is the longer write-up, which the site doesn't show right now.
 
-Each project's `images` is a list of `{ src, alt }` screenshots (1600×900 webp, 16:9). With more than one, `ProjectGallery` crossfades through them every 4s while the card is on screen, pauses on hover or focus, and shows bar buttons to pick one; with reduced motion it doesn't auto-advance.
+Each project's `images` is a list of `{ src, alt }` screenshots (1600×900 webp, 16:9). `next/image` resizes them and serves AVIF where the browser supports it (WebP otherwise; see `next.config.js`). Only a card's first screenshot loads with the page; the rest load once the card is on screen. With more than one, `ProjectGallery` crossfades through them every 4s while the card is on screen, pauses on hover or focus, and shows bar buttons to pick one; with reduced motion it doesn't auto-advance.
 
-Images and the resume PDF live in `public/assets/`. To update the resume, edit `data/resume.json` and replace `public/assets/jeremiah-canlas-resume.pdf`.
+Images and the resume PDF live in `public/assets/`. The favicon is `favicon.svg`, a gradient J on the site's near-black. `favicon-32.png` (transparent corners) and `apple-touch-icon.png` (180px, full-bleed and opaque, since iOS rounds the corners itself) are PNG renders of it; if you change the SVG, render those two again, for example with a headless Chrome screenshot. To update the resume, edit `data/resume.json` and replace `public/assets/jeremiah-canlas-resume.pdf`.
 
 ## Project structure
 
 ```
-components/   Page sections (Hero, Rotator, Projects, ProjectGallery, Experience, Resume) plus Layout (header), Footer and Meta, each with its SCSS module
+components/   Page sections (Hero, Rotator, Projects, ProjectGallery, Experience, Resume) plus Layout (header), Footer, Meta and ExternalLink, each with its SCSS module; MotionContext and the use* hooks for pausing motion
 data/         Site content as JSON (see above)
-pages/        index (home), resume, _app (font and layout), _document (html lang)
+pages/        index (home), resume, _app (font, layout, MotionProvider), _document (html lang)
 public/       Favicon, project screenshots, resume PDF
-styles/       globals.scss: colors, the .container width, focus ring, reduced motion
+styles/       globals.scss: colors, the .container width, focus ring, reduced motion; _breakpoints.scss: shared media query values
 utils/        social (link labels), dates (year ranges for the experience list)
 ```
 
@@ -77,8 +78,11 @@ Reports are written to `.lighthouse/` (gitignored) as HTML and JSON. Set `LH_NAM
 
 ## Notes
 
-- Colors are custom properties in `styles/globals.scss` (`--bg`, `--fg`, `--muted`, `--line`, `--purple`, `--blue`, ...); use those instead of hex values in components.
-- Motion: the name's rise and sheen, the rotator and the fade-ins are CSS keyframes, and project cards rise in with a scroll-driven animation where the browser supports `animation-timeline`. Hovering the intro pauses it. With reduced motion, `globals.scss` turns every animation and transition off, and the galleries stop auto-advancing.
+- Colors are custom properties in `styles/globals.scss` (`--bg`, `--fg`, `--muted`, `--line`, `--purple`, `--blue`, ...); use those instead of hex values in components. Add a new one there when no existing color fits.
+- Motion: the name's rise and sheen, the rotator and the fade-ins are CSS keyframes, and project cards rise in with a scroll-driven animation where the browser supports `animation-timeline`. The hero has a Pause motion button that stops the sheen, the rotator and the gallery auto-advance; it deliberately doesn’t pause on hover, because the hero fills most of the first screen. The choice lives in `MotionContext` (provided in `_app`, so it survives navigating to /resume and back). `usePausableAnimations` applies it to the hero's endless CSS animations through the Web Animations API, and `ProjectGallery` reads it directly. With reduced motion, `globals.scss` turns every animation and transition off, and the galleries stop auto-advancing.
+- The header (`Layout.module.scss`) sticks to the top only on screens at least 600px tall, and is see-through and blurred only from 768px wide; shorter screens (phones in landscape, 200%+ zoom) get a header that scrolls away, and phones get a solid one because the blur is costly to repaint. Both values live in `styles/_breakpoints.scss`, shared through `@use` because CSS custom properties can't go in `@media`. The header's height is `--header-height` in `globals.scss`, which `html { scroll-padding-top }` also uses so anchor links and keyboard focus stop below it; change the height there, not in the header. Its bottom line is a `box-shadow` so it adds no height, and it fades in over the first 64px of scroll with a scroll-driven animation (always shown where that isn't supported).
+- Links that open a new tab go through `ExternalLink`, which adds a decorative arrow and a screen-reader-only "(opens in new tab)".
+- The footer year comes from `process.env.BUILD_YEAR`, which `next.config.js` sets at build time (typed in `env.d.ts`). Calling `new Date()` in the component would make the static HTML and the browser disagree after New Year.
 - `npm install` warns `ERESOLVE overriding peer dependency` three times. ESLint 10 is newer than the versions `eslint-plugin-react`, `-import` and `-jsx-a11y` (bundled by `eslint-config-next`) list as supported. Their rules still run, so the warning is harmless; it goes away once those plugins support ESLint 10.
 - On Mondays Dependabot (`.github/dependabot.yml`) opens one PR with the minor and patch updates and a separate PR for each major. To skip a major, comment `@dependabot ignore this major version` on its PR. `@types/node` majors are skipped on purpose: bump them by hand when `.nvmrc` moves to a new Node. Vulnerabilities show up as Dependabot alerts in the Security tab, with their own fix PRs.
 - Every pull request runs `lint`, `format:check`, `typecheck` and `build` through the shared [PR checks workflow](https://github.com/jeremiahcanlas/dependency-watch) (`.github/workflows/pr-checks.yml`). The same workflow also fails a PR that adds a package with a known high or critical vulnerability. `main` only accepts a merge once both checks pass. If `format:check` fails, run `npm run format` and commit the result.

@@ -1,0 +1,25 @@
+{
+  "nav": {
+    "ariaLabel": "Main",
+    "work": "Work",
+    "experience": "Experience",
+    "resume": "Resume"
+  },
+  "work": {
+    "heading": "Selected work",
+    "stackLabel": "Built with",
+    "liveLink": "Live",
+    "codeLink": "Code"
+  },
+  "experience": {
+    "heading": "Experience",
+    "resumeLink": "Full resume"
+  },
+  "resume": {
+    "workAuthorization": "Work authorization:",
+    "download": "Download PDF",
+    "skillsHeading": "Technical skills",
+    "employmentHeading": "Employment"
+  },
+  "opensInNewTab": "(opens in new tab)"
+}

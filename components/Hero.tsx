@@ -1,5 +1,8 @@
+import { useRef } from 'react';
 import hero from '../data/hero.json';
-import Rotator, { rotatorKeyframes } from './Rotator';
+import { useMotion } from './MotionContext';
+import Rotator, { rotatorKeyframes, SECONDS_PER_ITEM } from './Rotator';
+import { usePausableAnimations } from './usePausableAnimations';
 import styles from './Hero.module.scss';
 
 const KEYFRAMES = 'hero-rotate';
@@ -10,11 +13,22 @@ const listForScreenReaders = (items: string[]) =>
     : items.join('');
 
 const Hero = () => {
-  const words = hero.rotator.map((item) => item.text);
-  const places = hero.rotator.map((item) => `↳ ${item.where}`);
+  const words = hero.rotator.map((item) => ({ id: item.id, label: item.text }));
+  const places = hero.rotator.map((item) => ({
+    id: item.id,
+    label: `↳ ${item.where}`,
+  }));
+
+  const heroRef = useRef<HTMLElement>(null);
+  const { isMotionPaused, toggleMotion } = useMotion();
+  usePausableAnimations(heroRef, {
+    isPaused: isMotionPaused,
+    steppedAnimation: KEYFRAMES,
+    stepMs: SECONDS_PER_ITEM * 1000,
+  });
 
   return (
-    <section className={`container ${styles.hero}`}>
+    <section ref={heroRef} className={`container ${styles.hero}`}>
       {/* Static CSS: the same keyframes drive the words and their captions,
           so they always move together */}
       <style
@@ -33,7 +47,10 @@ const Hero = () => {
       <p className={styles.build}>
         <span className="sr-only">
           {hero.lead}{' '}
-          {listForScreenReaders(words.map((word) => word.replace(/\.$/, '')))}.
+          {listForScreenReaders(
+            words.map((word) => word.label.replace(/\.$/, ''))
+          )}
+          .
         </span>
         <span aria-hidden="true">
           {hero.lead}{' '}
@@ -44,6 +61,10 @@ const Hero = () => {
         <Rotator items={places} name={KEYFRAMES} />
       </p>
       <p className={styles.info}>{hero.info}</p>
+      {/* Also stops the project galleries, which read the same shared state */}
+      <button type="button" className={styles.toggle} onClick={toggleMotion}>
+        {isMotionPaused ? hero.playLabel : hero.pauseLabel}
+      </button>
     </section>
   );
 };
