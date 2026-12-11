@@ -1,43 +1,6 @@
-import {
-  Badge,
-  Box,
-  Container,
-  Separator,
-  Wrap,
-  WrapItem,
-  Text,
-  Icon,
-  Stack,
-  Link,
-  List,
-  Button,
-} from '@chakra-ui/react';
-import NextLink from 'next/link';
-import type { ReactNode } from 'react';
 import resume from '../data/resume.json';
-import { FaDownload } from 'react-icons/fa';
-import { AiFillHome } from 'react-icons/ai';
-import { getSocial } from '../utils/social';
-
-const Section = ({
-  title,
-  children,
-}: {
-  title: string;
-  children: ReactNode;
-}) => (
-  <>
-    <Container>
-      <Separator my="1.5em" />
-    </Container>
-    <Container>
-      <Text as="h2" fontWeight={700} fontSize="1.5em" letterSpacing="1.2px">
-        {title}
-      </Text>
-      {children}
-    </Container>
-  </>
-);
+import { getSocialLabel } from '../utils/social';
+import styles from './Resume.module.scss';
 
 // mailto: links open the mail app, so only web links get a new tab.
 const externalLinkProps = (url: string) =>
@@ -59,115 +22,89 @@ const Resume = () => {
   } = resume;
 
   return (
-    <Box as="main" height={'100%'}>
-      <Button
-        asChild
-        position="sticky"
-        top="1.5em"
-        left={0}
-        variant="ghost"
-        size="md"
+    <div className={`container ${styles.resume}`}>
+      <h1 className={styles.name}>{name}</h1>
+      <p className={styles.title}>
+        {title} · {specialty}
+      </p>
+
+      <ul className={styles.contact}>
+        {social.map((item) => (
+          <li key={item.name}>
+            <a
+              href={item.url}
+              aria-label={`${getSocialLabel(item.name)}: ${item.username}`}
+              {...externalLinkProps(item.url)}
+            >
+              {item.username}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div className={styles.summary}>
+        <p>
+          <b>Work authorization:</b> {workAuthorization}
+        </p>
+        <p>{summary}</p>
+      </div>
+
+      <a
+        className={styles.download}
+        href={resumePath}
+        target="_blank"
+        rel="noopener noreferrer"
       >
-        <NextLink href="/" aria-label="Home">
-          <Icon aria-hidden fontSize={['1.2em', '2em']} as={AiFillHome} />
-        </NextLink>
-      </Button>
-      <Container>
-        <Text as="h1" fontSize={'2.2em'} fontWeight={700} letterSpacing="1px">
-          {name}
-        </Text>
-        <Text fontSize={'0.8em'} fontWeight={500} letterSpacing="0.7px">
-          {title} | {specialty}
-        </Text>
-        <Stack
-          mt="1em"
-          gap="3"
-          direction={['column', 'column', 'row']}
-          width="100%"
-        >
-          {social.map((item) => {
-            return (
-              <Stack key={item.name} direction="row">
-                <Icon
-                  aria-hidden
-                  as={getSocial(item.name).icon}
-                  display="inline-block"
-                />
-                <Text
-                  fontSize={'0.8em'}
-                  fontWeight="300"
-                  display={'inline-block'}
-                  ml="8px"
-                  letterSpacing="0.8px"
-                >
-                  <Link href={item.url} {...externalLinkProps(item.url)}>
-                    {item.username}
-                  </Link>
-                </Text>
-              </Stack>
-            );
-          })}
-        </Stack>
-        <Box fontSize="0.8em">
-          <Text mt="1.5em">
-            <b>Work Authorization:</b> {workAuthorization}
-          </Text>
-          <Text mt="1em">{summary}</Text>
-        </Box>
-      </Container>
+        Download PDF ↓
+      </a>
 
-      <Section title="Technical Skills">
-        <Stack gap="3" mt="1em">
-          {technical.map((item) => (
-            <Box key={item.type}>
-              <Text as="h3" fontSize={'1em'} fontWeight={600}>
-                {item.type}
-              </Text>
-              <Wrap gap="1">
-                {item.skills.map((skill) => (
-                  <WrapItem key={skill}>
-                    <Badge fontSize={'0.7em'}>{skill}</Badge>
-                  </WrapItem>
+      <section className={styles.section} aria-labelledby="skills-heading">
+        <h2 id="skills-heading" className={styles.heading}>
+          Technical skills
+        </h2>
+        <div className={styles.skills}>
+          {technical.map((group) => (
+            <div key={group.type} className={styles.skillGroup}>
+              <h3>{group.type}</h3>
+              <ul className={styles.chips}>
+                {group.skills.map((skill) => (
+                  <li key={skill} className={styles.chip}>
+                    {skill}
+                  </li>
                 ))}
-              </Wrap>
-            </Box>
+              </ul>
+            </div>
           ))}
-        </Stack>
-      </Section>
+        </div>
+      </section>
 
-      <Section title="Employment">
-        <Stack gap={4} mt="1em">
-          {employment.map((job) => (
-            <Box key={`${job.company}-${job.startDate}`}>
-              <Text as="h3" fontSize={'0.8em'}>
-                <b>{job.position}</b>, <i>{job.company}</i>
-                {job.location && `, ${job.location}`}
-              </Text>
-              <Badge fontSize={'0.7em'}>
-                {job.startDate} - {job.endDate}
-              </Badge>
-              <Box>
-                <List.Root ps="1em">
-                  {job.objectives.map((obj) => (
-                    <List.Item key={obj} fontSize="0.8em">
-                      {obj}
-                    </List.Item>
-                  ))}
-                </List.Root>
-              </Box>
-            </Box>
-          ))}
-        </Stack>
-      </Section>
-
-      <Container my="2em">
-        <Button asChild fontSize={'0.8em'}>
-          <a href={resumePath} target="_blank" rel="noopener noreferrer">
-            <FaDownload /> Download PDF Version
-          </a>
-        </Button>
-      </Container>
-    </Box>
+      <section className={styles.section} aria-labelledby="employment-heading">
+        <h2 id="employment-heading" className={styles.heading}>
+          Employment
+        </h2>
+        {employment.map((job) => (
+          <article
+            key={`${job.company}-${job.startDate}`}
+            className={styles.job}
+          >
+            <div className={styles.jobHead}>
+              <h3 className={styles.jobTitle}>
+                {job.position} <span>· {job.company}</span>
+              </h3>
+              <p className={styles.dates}>
+                {job.startDate} – {job.endDate}
+                {job.location && ` · ${job.location}`}
+              </p>
+            </div>
+            <ul className={styles.objectives}>
+              {job.objectives.map((objective) => (
+                <li key={objective}>{objective}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </section>
+    </div>
   );
 };
 

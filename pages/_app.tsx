@@ -1,19 +1,17 @@
 import '../styles/globals.scss';
 import type { AppProps } from 'next/app';
-import { ChakraProvider } from '@chakra-ui/react';
-import { LazyMotion, domAnimation } from 'framer-motion';
+import { Geist } from 'next/font/google';
 import Layout from '../components/Layout';
-import { system } from '../styles/theme';
+
+const geist = Geist({ subsets: ['latin'] });
 
 function MyApp({ Component, pageProps }: AppProps) {
   return (
-    <ChakraProvider value={system}>
-      <LazyMotion features={domAnimation}>
-        <Layout>
-          <Component {...pageProps} />
-        </Layout>
-      </LazyMotion>
-    </ChakraProvider>
+    <div className={geist.className}>
+      <Layout>
+        <Component {...pageProps} />
+      </Layout>
+    </div>
   );
 }
 

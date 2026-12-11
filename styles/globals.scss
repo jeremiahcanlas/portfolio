@@ -1,7 +1,33 @@
+// One dark theme for the whole site. Colors live here as custom properties,
+// so components use var(--fg) and friends instead of hex values.
+:root {
+  color-scheme: dark;
+  --bg: #0a0a0a;
+  --fg: #ededed;
+  --muted: #a1a1a1;
+  --line: #262626;
+  --chip: #2a2a2a;
+  --purple: #b26ef0;
+  --blue: #6ea2ff;
+  --gutter: 24px;
+}
+
 html,
 body {
   padding: 0;
   margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 a {
@@ -9,38 +35,52 @@ a {
   text-decoration: none;
 }
 
-* {
-  box-sizing: border-box;
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
 }
 
-// Color mode switch: ColorModeToggle reveals the new theme with a growing
-// circle, so replace the default cross-fade with a plain swap.
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+// Visually hidden, still read by screen readers
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
-  to {
-    opacity: 1;
-  }
-}
-
-.fade-in {
-  animation: fade-in 0.5s ease-in both;
-}
-
-.fade-in-delayed {
-  animation: fade-in 0.5s ease-in 0.3s both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fade-in,
-  .fade-in-delayed {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

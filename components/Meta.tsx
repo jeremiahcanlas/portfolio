@@ -1,7 +1,6 @@
 import Head from 'next/head';
 import resume from '../data/resume.json';
 import site from '../data/site.json';
-import { canvas } from '../styles/colors';
 
 interface MetaProps {
   title?: string;
@@ -24,18 +23,8 @@ const Meta = ({
       <meta name="robots" content="noindex, nofollow" />
       <meta name="googlebot" content="noindex, nofollow" />
       <meta name="description" content={description} />
-      <meta
-        key="theme-color-light"
-        name="theme-color"
-        media="(prefers-color-scheme: light)"
-        content={canvas.light}
-      />
-      <meta
-        key="theme-color-dark"
-        name="theme-color"
-        media="(prefers-color-scheme: dark)"
-        content={canvas.dark}
-      />
+      <meta name="theme-color" content="#0a0a0a" />
+      <meta name="color-scheme" content="dark" />
 
       <link rel="icon" href="/assets/icon.ico" sizes="any" />
       <link

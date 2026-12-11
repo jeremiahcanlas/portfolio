@@ -1,28 +1,29 @@
-import { Box, Container } from '@chakra-ui/react';
+import Link from 'next/link';
 import type { ReactNode } from 'react';
-import ColorModeToggle from './ColorModeToggle';
+import resume from '../data/resume.json';
+import Footer from './Footer';
+import styles from './Layout.module.scss';
 
-const Layout = ({ children }: { children: ReactNode }) => {
-  return (
-    <Container style={{ maxWidth: '100%', height: '100%' }}>
-      <ColorModeToggle />
-      <Box
-        pos={'sticky'}
-        top={0}
-        p="0.8em"
-        zIndex="sticky"
-        bgImage="linear-gradient(to top, transparent, {colors.canvas} 40%)"
-      />
-      {children}
-      <Box
-        pos={'sticky'}
-        bottom={0}
-        p="0.8em"
-        zIndex="sticky"
-        bgImage="linear-gradient(to bottom, transparent, {colors.canvas} 40%)"
-      />
-    </Container>
-  );
-};
+export const SECTION_IDS = {
+  work: 'work',
+  experience: 'experience',
+} as const;
+
+const Layout = ({ children }: { children: ReactNode }) => (
+  <div className={styles.shell}>
+    <header className={`container ${styles.header}`}>
+      <Link href="/" className={styles.brand}>
+        {resume.name}
+      </Link>
+      <nav className={styles.nav} aria-label="Main">
+        <Link href={`/#${SECTION_IDS.work}`}>Work</Link>
+        <Link href={`/#${SECTION_IDS.experience}`}>Experience</Link>
+        <Link href="/resume">Resume</Link>
+      </nav>
+    </header>
+    <main className={styles.main}>{children}</main>
+    <Footer />
+  </div>
+);
 
 export default Layout;

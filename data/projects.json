@@ -1,6 +1,7 @@
 [
   {
     "name": "New Tab Homie",
+    "summary": "A Chrome extension that turns your new tab into a sky that follows your day and the weather.",
     "details": "New Tab Homie is a Chrome extension that turns the new tab page into your own sky. The sun or moon moves along an arc from one end of your day to the other, and the background changes with the time and weather. It adds a greeting, clock, search with recent history, and optional quotes, with settings kept in your browser.",
     "stack": ["React", "Vite", "TypeScript", "Tailwind", "Vitest"],
     "url": "https://chromewebstore.google.com/detail/new-tab-homie/fompnhapcdbjbekdabkplcddnmmapbko?authuser=0&hl=en",
@@ -26,6 +27,7 @@
   },
   {
     "name": "Newty",
+    "summary": "A calm focus timer you set by turning a dial, with tasks and a 7-day chart. Works offline.",
     "details": "Newty is a calm focus timer you set by turning a dial, rebuilt from scratch with React 19, TypeScript, and Tailwind. Tasks, a 7-day chart, and settings open beside it, and everything stays in your browser. It installs as an app that works offline, and the timer stays accurate in background tabs.",
     "stack": ["React", "Vite", "TypeScript", "Tailwind", "Zustand", "Vitest"],
     "url": "https://newty-focus.netlify.app",
@@ -55,6 +57,7 @@
   },
   {
     "name": "Through the Woods",
+    "summary": "A hiking blog with trails on a custom map, journal-style trail pages and a stats page that draws each hike as a peak.",
     "details": "Through the Woods is a personal hiking blog rebuilt with Next.js 16, Chakra UI v3, and TypeScript. Trails are pinned on a custom-themed Mapbox map, with journal-style trail pages and a statistics page that draws every hike as a peak. Anyone can try full CRUD with photo uploads, with no sign-in, and changes are saved only in their own browser.",
     "stack": [
       "Next.js",
@@ -91,6 +94,7 @@
   },
   {
     "name": "Experience Rally",
+    "summary": "An e-commerce prototype for rally event subscriptions, from landing page through pricing to checkout.",
     "details": "Experience Rally is a front-end e-commerce prototype built using React, Vite, Sass, and Motion. It showcases three rally event subscription tiers through a smooth, intuitive flow from landing page to pricing, checkout, and confirmation, while emphasizing clean component architecture, polished animations, optimized media, and unit-tested checkout.",
     "stack": [
       "React",
