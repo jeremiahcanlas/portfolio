@@ -1,0 +1,56 @@
+.section {
+  padding-top: 120px;
+  scroll-margin-top: 24px;
+}
+
+.heading {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.list {
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 24px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+
+  &:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+.role {
+  font-weight: 500;
+}
+
+.company {
+  color: var(--muted);
+}
+
+.years {
+  grid-row: span 2;
+  align-self: center;
+  font-size: 14px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.more {
+  display: inline-block;
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--muted);
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--fg);
+  }
+}

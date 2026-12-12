@@ -1,5 +1,46 @@
 {
-  "intro": "Hello, my name is",
-  "name": "Jeremiah",
-  "info": "I am a software developer, and I love building stuff"
+  "eyebrow": "Software developer · Toronto",
+  "greeting": ["Hello, my name", "is Jeremiah."],
+  "lead": "I build",
+  "rotator": [
+    {
+      "id": "dashboards",
+      "text": "live sports dashboards.",
+      "where": "Fairplay Sports Media"
+    },
+    {
+      "id": "brackets",
+      "text": "NBA and NFL brackets.",
+      "where": "Fairplay Sports Media"
+    },
+    {
+      "id": "sportsbook",
+      "text": "sportsbook and casino apps.",
+      "where": "Madhaus.io"
+    },
+    {
+      "id": "payments",
+      "text": "checkout and payment flows.",
+      "where": "Madhaus.io"
+    },
+    {
+      "id": "react-native",
+      "text": "React Native apps.",
+      "where": "Madhaus.io"
+    },
+    {
+      "id": "client-sites",
+      "text": "client sites and landing pages.",
+      "where": "Freelance"
+    },
+    {
+      "id": "chrome-extensions",
+      "text": "Chrome extensions.",
+      "where": "Side project: New Tab Homie"
+    }
+  ],
+  "captionPrefix": "↳",
+  "info": "Frontend developer with 5+ years in React, Next.js and TypeScript. I love building stuff.",
+  "pauseLabel": "Pause motion",
+  "playLabel": "Play motion"
 }

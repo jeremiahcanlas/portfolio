@@ -1,68 +1,74 @@
-import { Container, Box, Text, Button } from '@chakra-ui/react';
+import { useRef } from 'react';
 import hero from '../data/hero.json';
-import { SECTION_IDS, scrollToSection } from '../utils/scrollTo';
+import site from '../data/site.json';
+import { useMotion } from './MotionContext';
+import Rotator, { rotatorKeyframes, SECONDS_PER_ITEM } from './Rotator';
+import { usePausableAnimations } from './usePausableAnimations';
+import styles from './Hero.module.scss';
+
+const KEYFRAMES = 'hero-rotate';
+
+// Joins the rotator lines into one sentence for screen readers ("a, b, and
+// c"). Intl.ListFormat brings the commas and "and" for the page's language,
+// so neither is hardcoded copy.
+const listForScreenReaders = new Intl.ListFormat(site.language, {
+  type: 'conjunction',
+});
 
 const Hero = () => {
-  return (
-    <Container
-      maxW="content"
-      minH="100vh"
-      css={{ '@supports (min-height: 100svh)': { minHeight: '100svh' } }}
-      display="flex"
-      flexDirection="column"
-      justifyContent="center"
-      cursor={'default'}
-    >
-      <Box className="fade-in">
-        <Box letterSpacing="1px">
-          <Text fontWeight={800} fontSize={['1em', '1.5em']}>
-            {hero.intro}
-          </Text>
-          <Text
-            w="fit-content"
-            lineHeight={1}
-            fontWeight={700}
-            bgImage="linear-gradient(to left, {colors.brandPurple}, {colors.brandBlue})"
-            bgClip="text"
-            color="transparent"
-            letterSpacing="1.5px"
-            fontSize={['2.7em', '3em']}
-          >
-            {hero.name}
-          </Text>
-        </Box>
+  const words = hero.rotator.map((item) => ({ id: item.id, label: item.text }));
+  const places = hero.rotator.map((item) => ({
+    id: item.id,
+    label: `${hero.captionPrefix} ${item.where}`,
+  }));
 
-        <Box
-          my="0.5em"
-          letterSpacing={'2px'}
-          fontWeight={500}
-          fontSize={['2.5em', '3em']}
-        >
-          <Text fontSize={'0.4em'} lineHeight="1.25rem">
-            {hero.info}
-          </Text>
-        </Box>
-        <Button
-          className="fade-in-delayed"
-          onClick={() => scrollToSection(SECTION_IDS.about)}
-          size="md"
-          mt="0.5em"
-          borderWidth={'1px'}
-          borderColor="borderStrong"
-          variant="outline"
-          _active={{ backgroundColor: 'transparent' }}
-        >
-          <Text
-            as="span"
-            fontWeight={700}
-            color="fgStrong"
-            letterSpacing="0.5px"
-          >
-            Know more
-          </Text>
-        </Button>
-      </Box>
-    </Container>
+  const heroRef = useRef<HTMLElement>(null);
+  const { isMotionPaused, toggleMotion } = useMotion();
+  usePausableAnimations(heroRef, {
+    isPaused: isMotionPaused,
+    steppedAnimation: KEYFRAMES,
+    stepMs: SECONDS_PER_ITEM * 1000,
+  });
+
+  return (
+    <section ref={heroRef} className={`container ${styles.hero}`}>
+      {/* Static CSS: the same keyframes drive the words and their captions,
+          so they always move together */}
+      <style
+        dangerouslySetInnerHTML={{
+          __html: rotatorKeyframes(KEYFRAMES, words.length),
+        }}
+      />
+      <p className={styles.eyebrow}>{hero.eyebrow}</p>
+      <h1 className={styles.title}>
+        {hero.greeting.map((line) => (
+          <span key={line} className={styles.line}>
+            <span className={styles.lineInner}>{line}</span>
+          </span>
+        ))}
+      </h1>
+      <p className={styles.build}>
+        <span className="sr-only">
+          {hero.lead}{' '}
+          {listForScreenReaders.format(
+            words.map((word) => word.label.replace(/\.$/, ''))
+          )}
+          .
+        </span>
+        <span aria-hidden="true">
+          {hero.lead}{' '}
+          <Rotator items={words} name={KEYFRAMES} itemClassName={styles.word} />
+        </span>
+      </p>
+      <p className={styles.caption} aria-hidden="true">
+        <Rotator items={places} name={KEYFRAMES} />
+      </p>
+      <p className={styles.info}>{hero.info}</p>
+      {/* Also stops the project galleries, which read the same shared state */}
+      <button type="button" className={styles.toggle} onClick={toggleMotion}>
+        {isMotionPaused ? hero.playLabel : hero.pauseLabel}
+      </button>
+    </section>
   );
 };
 

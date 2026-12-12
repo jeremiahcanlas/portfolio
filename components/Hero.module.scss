@@ -1,0 +1,212 @@
+// Static backdrop: a dot grid that fades out toward the edges, and a soft
+// purple glow behind the name. No animation, so it costs nothing to keep.
+.hero {
+  position: relative;
+  padding-top: 140px;
+  padding-bottom: 140px;
+  overflow: hidden;
+  isolation: isolate;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  &::before {
+    inset: 0;
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(
+      ellipse 70% 60% at 30% 40%,
+      #000 30%,
+      transparent 100%
+    );
+  }
+
+  &::after {
+    left: -80px;
+    top: 80px;
+    width: 640px;
+    height: 420px;
+    max-width: 100%;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+  }
+}
+
+.eyebrow {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 20px;
+  animation: fade 0.8s ease 0.1s both;
+}
+
+.title {
+  font-size: clamp(40px, 11vw, 96px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+// Each line rises out of its own mask, then a purple-to-blue sheen sweeps
+// through the letters every 7 seconds.
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.lineInner {
+  display: inline-block;
+  background-image: linear-gradient(
+    100deg,
+    var(--fg) 0 38%,
+    var(--purple) 46%,
+    var(--blue) 54%,
+    var(--fg) 62% 100%
+  );
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both,
+    sheen 7s ease-in-out 1.2s infinite;
+}
+
+.line + .line .lineInner {
+  animation-delay: 0.12s, 1.35s;
+}
+
+.build {
+  margin-top: 28px;
+  font-size: clamp(20px, 5.4vw, 44px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  animation: fade 0.8s ease 0.45s both;
+}
+
+// The rotator is a column of lines that slides up one line at a time. Its
+// keyframes depend on how many lines there are, so Rotator writes them.
+.rot {
+  display: inline-block;
+  height: 1.15em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  span {
+    height: 1.15em;
+    line-height: 1.15em;
+    white-space: nowrap;
+  }
+}
+
+.word {
+  background: linear-gradient(90deg, var(--purple), var(--blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.caption {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--muted);
+  animation: fade 0.8s ease 0.55s both;
+
+  .rot {
+    height: 1.5em;
+  }
+
+  .col span {
+    height: 1.5em;
+    line-height: 1.5em;
+  }
+}
+
+.info {
+  max-width: 34em;
+  margin-top: 36px;
+  font-size: 18px;
+  color: var(--muted);
+  animation: fade 0.8s ease 0.6s both;
+}
+
+// Stops the sheen, the rotator and the project galleries (WCAG 2.2.2: moving
+// content needs a pause)
+.toggle {
+  display: block;
+  margin-top: 24px;
+  padding: 4px 12px;
+  border: 1px solid var(--chip);
+  border-radius: 99px;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--fg);
+  }
+}
+
+// Nothing moves with reduced motion, so there is nothing to pause
+@media (prefers-reduced-motion: reduce) {
+  .toggle {
+    display: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes sheen {
+  0%,
+  62% {
+    background-position: 100% 0;
+  }
+  92%,
+  100% {
+    background-position: 0 0;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 80px;
+    padding-bottom: 100px;
+  }
+
+  .info {
+    font-size: 16px;
+  }
+}

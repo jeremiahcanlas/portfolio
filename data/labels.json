@@ -1,0 +1,40 @@
+{
+  "nav": {
+    "ariaLabel": "Main",
+    "work": "Work",
+    "experience": "Experience",
+    "resume": "Resume"
+  },
+  "work": {
+    "heading": "Projects",
+    "stackLabel": "Built with",
+    "liveLink": "Live",
+    "codeLink": "Code",
+    "codeLinkContext": "for {project}"
+  },
+  "gallery": {
+    "showScreenshot": "Show screenshot {current} of {total}: {description}"
+  },
+  "experience": {
+    "heading": "Experience",
+    "resumeLink": "Full resume"
+  },
+  "resume": {
+    "workAuthorization": "Work authorization:",
+    "download": "Download PDF",
+    "skillsHeading": "Technical skills",
+    "employmentHeading": "Employment"
+  },
+  "social": {
+    "email": "Email",
+    "website": "Website",
+    "github": "GitHub",
+    "linkedin": "LinkedIn"
+  },
+  "arrows": {
+    "external": "↗",
+    "download": "↓",
+    "forward": "→"
+  },
+  "opensInNewTab": "(opens in new tab)"
+}

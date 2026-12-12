@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import resume from '../data/resume.json';
 import site from '../data/site.json';
-import { canvas } from '../styles/colors';
+import tokens from '../styles/tokens.json';
 
 interface MetaProps {
   title?: string;
@@ -24,26 +24,18 @@ const Meta = ({
       <meta name="robots" content="noindex, nofollow" />
       <meta name="googlebot" content="noindex, nofollow" />
       <meta name="description" content={description} />
-      <meta
-        key="theme-color-light"
-        name="theme-color"
-        media="(prefers-color-scheme: light)"
-        content={canvas.light}
-      />
-      <meta
-        key="theme-color-dark"
-        name="theme-color"
-        media="(prefers-color-scheme: dark)"
-        content={canvas.dark}
-      />
+      <meta name="theme-color" content={tokens.backgroundColor} />
+      <meta name="color-scheme" content="dark" />
 
-      <link rel="icon" href="/assets/icon.ico" sizes="any" />
+      {/* Browsers that support SVG favicons use the last matching link,
+          the rest fall back to the PNG */}
       <link
         rel="icon"
         href="/assets/favicon-32.png"
         type="image/png"
         sizes="32x32"
       />
+      <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
       <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
 
       <meta property="og:type" content="website" />

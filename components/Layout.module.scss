@@ -1,0 +1,89 @@
+@use '../styles/breakpoints';
+
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+// The bottom line is a box-shadow, not a border, so it adds no height and
+// the header is exactly --header-height (which the anchor offset relies on).
+.header {
+  background: var(--bg);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+// Sticks to the top only on screens tall enough to spare the room
+@media (min-height: breakpoints.$sticky-header-min-height) {
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+}
+
+// On wider screens it's slightly see-through and blurred, so content passing
+// under it shows as soft colour
+@media (min-height: breakpoints.$sticky-header-min-height) and (min-width: breakpoints.$header-blur-min-width) {
+  .header {
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    backdrop-filter: blur(12px);
+  }
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--header-height);
+  font-size: 14px;
+}
+
+.brand {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.nav {
+  display: flex;
+  gap: 24px;
+  color: var(--muted);
+
+  a {
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--fg);
+    }
+  }
+}
+
+.main {
+  flex: 1;
+}
+
+// At the top of the page the header sits flat on the hero; its bottom line
+// fades in over the first 64px of scrolling. Without scroll-driven animations
+// (or with reduced motion) the line is simply always there.
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .header {
+      animation: reveal-border linear both;
+      animation-timeline: scroll();
+      animation-range: 0 64px;
+    }
+  }
+}
+
+@keyframes reveal-border {
+  from {
+    box-shadow: 0 1px 0 transparent;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav {
+    gap: 16px;
+  }
+}

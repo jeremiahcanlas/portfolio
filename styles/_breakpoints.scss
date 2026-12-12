@@ -1,0 +1,12 @@
+// Shared media query values. They're Sass variables because CSS custom
+// properties can't be used inside @media.
+
+// Below this viewport height the header scrolls away instead of sticking:
+// short laptop windows, phones in landscape, and 200%+ zoom, where a fixed
+// bar would cover a large share of the screen (WCAG 1.4.10 Reflow).
+$sticky-header-min-height: 600px;
+
+// From this width up the sticky header gets its see-through blur. Narrower
+// screens get a solid one, because the blur repaints on every scroll frame
+// and cheap phones feel that most.
+$header-blur-min-width: 768px;

@@ -13,16 +13,12 @@
     "lighthouse": "mkdir -p .lighthouse && lighthouse http://localhost:3000 --preset=desktop --output=json --output=html --output-path=./.lighthouse/${LH_NAME:-report} --chrome-flags=--headless=new --quiet"
   },
   "dependencies": {
-    "@chakra-ui/react": "^3.38.0",
-    "@emotion/react": "^11.9.3",
-    "framer-motion": "^15.0.1",
     "next": "^16.5.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-icons": "^5.7.0"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@types/node": "^18.19.130",
+    "@types/node": "^24.19.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.16.0",

@@ -1,7 +1,50 @@
+@use 'breakpoints';
+
+// One dark theme for the whole site. Colors live here as custom properties,
+// so components use var(--fg) and friends instead of hex values. The
+// background and the page width come from styles/tokens.json as $token-*
+// variables (see next.config.mjs), because components need them too.
+:root {
+  color-scheme: dark;
+  --bg: #{$token-background-color};
+  --fg: #ededed;
+  --muted: #a1a1a1;
+  --line: #262626;
+  --chip: #2a2a2a;
+  --line-hover: #3f3f3f; // borders on hover
+  --hover-wash: #ffffff0a; // faint background on hover
+  --surface: #111; // behind screenshots while they load
+  --subtle: #525252; // inactive gallery bars
+  --glow: #8b3dff24; // purple glow behind the hero name
+  --purple: #b26ef0;
+  --blue: #6ea2ff;
+  --header-height: 56px;
+}
+
+// Anchor jumps (/#work) and focus scrolling stop below the sticky header
+// instead of under it. Only needed where the header sticks.
+@media (min-height: breakpoints.$sticky-header-min-height) {
+  html {
+    scroll-padding-top: var(--header-height);
+  }
+}
+
 html,
 body {
   padding: 0;
   margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 a {
@@ -9,38 +52,52 @@ a {
   text-decoration: none;
 }
 
-* {
-  box-sizing: border-box;
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
 }
 
-// Color mode switch: ColorModeToggle reveals the new theme with a growing
-// circle, so replace the default cross-fade with a plain swap.
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
+.container {
+  width: 100%;
+  max-width: $token-container-max-width;
+  margin: 0 auto;
+  padding-left: $token-gutter;
+  padding-right: $token-gutter;
+}
+
+// Visually hidden, still read by screen readers
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
-  to {
-    opacity: 1;
-  }
-}
-
-.fade-in {
-  animation: fade-in 0.5s ease-in both;
-}
-
-.fade-in-delayed {
-  animation: fade-in 0.5s ease-in 0.3s both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fade-in,
-  .fade-in-delayed {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
