@@ -49,13 +49,13 @@ const Resume = () => {
   const {
     name,
     title,
+    specialty,
+    summary,
     social,
     technical,
     employment,
-    projects,
     resumePath,
     workAuthorization,
-    referencesNote,
   } = resume;
 
   return (
@@ -77,7 +77,7 @@ const Resume = () => {
           {name}
         </Text>
         <Text fontSize={'0.8em'} fontWeight={500} letterSpacing="0.7px">
-          {title.toUpperCase()}
+          {title} | {specialty}
         </Text>
         <Stack
           mt="1em"
@@ -108,6 +108,12 @@ const Resume = () => {
             );
           })}
         </Stack>
+        <Box fontSize="0.8em">
+          <Text mt="1.5em">
+            <b>Work Authorization:</b> {workAuthorization}
+          </Text>
+          <Text mt="1em">{summary}</Text>
+        </Box>
       </Container>
 
       <Section title="Technical Skills">
@@ -134,7 +140,8 @@ const Resume = () => {
           {employment.map((job) => (
             <Box key={`${job.company}-${job.startDate}`}>
               <Text as="h3" fontSize={'0.8em'}>
-                <b>{job.position}</b>, <i>{job.company}</i>, {job.location}
+                <b>{job.position}</b>, <i>{job.company}</i>
+                {job.location && `, ${job.location}`}
               </Text>
               <Badge fontSize={'0.7em'}>
                 {job.startDate} - {job.endDate}
@@ -150,44 +157,6 @@ const Resume = () => {
               </Box>
             </Box>
           ))}
-        </Stack>
-      </Section>
-
-      <Section title="Projects">
-        <Stack mt="1em">
-          {projects.map((proj) => (
-            <Box key={proj.name}>
-              <Text fontSize={'1em'} fontWeight={700}>
-                {proj.name}
-              </Text>
-              <Link
-                href={proj.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                display="block"
-                fontSize="0.8em"
-                fontStyle="italic"
-              >
-                {proj.link}
-              </Link>
-
-              <List.Root ps="1em">
-                {proj.details.map((dets) => (
-                  <List.Item key={dets} fontSize="0.8em">
-                    {dets}
-                  </List.Item>
-                ))}
-              </List.Root>
-            </Box>
-          ))}
-          <Box fontSize={'0.8em'}>
-            <Text mt="2em">
-              <b>Work Authorization:</b> {workAuthorization}
-            </Text>
-            <Text fontWeight={600} mt="1em">
-              {referencesNote}
-            </Text>
-          </Box>
         </Stack>
       </Section>
 
