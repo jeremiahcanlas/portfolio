@@ -32,7 +32,7 @@
     "linkedin": "LinkedIn"
   },
   "arrows": {
-    "external": "↗",
+    "external": "↗\uFE0E",
     "download": "↓",
     "forward": "→"
   },
