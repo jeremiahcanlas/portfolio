@@ -1,3 +1,5 @@
+@use '../styles/mixins';
+
 .footer {
   display: flex;
   flex-wrap: wrap;
@@ -7,8 +9,8 @@
   margin-top: 120px;
   padding-top: 32px;
   padding-bottom: 40px;
-  border-top: 1px solid var(--line);
-  font-size: 14px;
+  border-top: var(--border-divider);
+  font-size: var(--font-size-label);
   color: var(--muted);
 }
 
@@ -17,10 +19,6 @@
   gap: 24px;
 
   a {
-    transition: color 0.2s ease;
-
-    &:hover {
-      color: var(--fg);
-    }
+    @include mixins.muted-link;
   }
 }

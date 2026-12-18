@@ -2,11 +2,9 @@ import { useRef } from 'react';
 import hero from '../data/hero.json';
 import site from '../data/site.json';
 import { useMotion } from './MotionContext';
-import Rotator, { rotatorKeyframes, SECONDS_PER_ITEM } from './Rotator';
+import Rotator, { ROTATOR_COLUMN_CLASS } from './Rotator';
 import { usePausableAnimations } from './usePausableAnimations';
 import styles from './Hero.module.scss';
-
-const KEYFRAMES = 'hero-rotate';
 
 // Joins the rotator lines into one sentence for screen readers ("a, b, and
 // c"). Intl.ListFormat brings the commas and "and" for the page's language,
@@ -26,19 +24,12 @@ const Hero = () => {
   const { isMotionPaused, toggleMotion } = useMotion();
   usePausableAnimations(heroRef, {
     isPaused: isMotionPaused,
-    steppedAnimation: KEYFRAMES,
-    stepMs: SECONDS_PER_ITEM * 1000,
+    steppedClassName: ROTATOR_COLUMN_CLASS,
+    stepCount: hero.rotator.length,
   });
 
   return (
     <section ref={heroRef} className={`container ${styles.hero}`}>
-      {/* Static CSS: the same keyframes drive the words and their captions,
-          so they always move together */}
-      <style
-        dangerouslySetInnerHTML={{
-          __html: rotatorKeyframes(KEYFRAMES, words.length),
-        }}
-      />
       <p className={styles.eyebrow}>{hero.eyebrow}</p>
       <h1 className={styles.title}>
         {hero.greeting.map((line) => (
@@ -56,12 +47,11 @@ const Hero = () => {
           .
         </span>
         <span aria-hidden="true">
-          {hero.lead}{' '}
-          <Rotator items={words} name={KEYFRAMES} itemClassName={styles.word} />
+          {hero.lead} <Rotator items={words} itemClassName={styles.word} />
         </span>
       </p>
       <p className={styles.caption} aria-hidden="true">
-        <Rotator items={places} name={KEYFRAMES} />
+        <Rotator items={places} />
       </p>
       <p className={styles.info}>{hero.info}</p>
       {/* Also stops the project galleries, which read the same shared state */}

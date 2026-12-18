@@ -1,18 +1,17 @@
+@use '../styles/mixins';
+
 .section {
   padding-top: 120px;
   scroll-margin-top: 24px;
 }
 
 .heading {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--muted);
+  @include mixins.section-heading;
   margin-bottom: 16px;
 }
 
 .list {
-  padding: 0;
-  list-style: none;
+  @include mixins.unstyled-list;
 }
 
 .row {
@@ -20,15 +19,15 @@
   grid-template-columns: 1fr auto;
   gap: 4px 24px;
   padding: 20px 0;
-  border-top: 1px solid var(--line);
+  border-top: var(--border-divider);
 
   &:last-child {
-    border-bottom: 1px solid var(--line);
+    border-bottom: var(--border-divider);
   }
 }
 
 .role {
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 .company {
@@ -38,7 +37,7 @@
 .years {
   grid-row: span 2;
   align-self: center;
-  font-size: 14px;
+  font-size: var(--font-size-label);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -46,11 +45,6 @@
 .more {
   display: inline-block;
   margin-top: 24px;
-  font-size: 14px;
-  color: var(--muted);
-  transition: color 0.2s ease;
-
-  &:hover {
-    color: var(--fg);
-  }
+  font-size: var(--font-size-label);
+  @include mixins.muted-link;
 }

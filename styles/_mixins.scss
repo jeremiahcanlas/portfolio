@@ -1,0 +1,34 @@
+// Groups of declarations that several components share. Pull them into a
+// module with `@use '../styles/mixins';` and `@include mixins.<name>;`.
+// They only read the theme's custom properties (styles/_theme.scss), so
+// including one adds no :root block to a module.
+
+// Grey text that brightens when hovered: nav, footer and in-page links, and
+// the hero's Pause motion button
+@mixin muted-link {
+  color: var(--muted);
+  transition: color var(--transition-hover);
+
+  &:hover {
+    color: var(--fg);
+  }
+}
+
+// Small grey label that opens a section ("Projects", "Experience")
+@mixin section-heading {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  color: var(--muted);
+}
+
+// A list with no bullets and no indent, for rows of links, chips or jobs
+@mixin unstyled-list {
+  padding: 0;
+  list-style: none;
+}
+
+// Rounded outline used by chips, the Pause motion button and Download PDF
+@mixin pill {
+  border: 1px solid var(--chip);
+  border-radius: var(--radius-pill);
+}

@@ -1,0 +1,55 @@
+// The site's design values, as CSS custom properties on :root. Components use
+// var(--font-size-label) and friends instead of writing the values out, so a
+// change here reaches every place that uses it. globals.scss loads this file
+// once; component modules only read the properties.
+//
+// Spacing and one-off sizes (the responsive clamp() headlines, animation
+// timings) stay in the component that uses them.
+
+// Comes from styles/tokens.json, because <meta name="theme-color"> needs it
+// too. next.config.mjs only adds the $token-* variables to the files it
+// compiles, not to partials like this one, so globals.scss passes it in:
+// `@use 'theme' with ($background-color: ...)`.
+$background-color: null !default;
+
+:root {
+  color-scheme: dark;
+
+  // Colors
+  --bg: #{$background-color};
+  --fg: #ededed;
+  --muted: #a1a1a1;
+  --line: #262626;
+  --chip: #2a2a2a; // pill outlines
+  --line-hover: #3f3f3f; // borders on hover
+  --hover-wash: #ffffff0a; // faint background on hover
+  --surface: #111; // behind screenshots while they load
+  --subtle: #525252; // inactive gallery bars
+  --glow: #8b3dff24; // purple glow behind the hero name
+  --purple: #b26ef0;
+  --blue: #6ea2ff;
+
+  // Type scale, smallest first
+  --font-size-tag: 12px; // chips, the Pause motion button
+  --font-size-label: 14px; // section labels, nav, links, dates, captions
+  --font-size-detail: 15px; // resume skill groups and job duties
+  --font-size-body: 16px; // running text
+  --font-size-subheading: 17px; // resume job titles
+  --font-size-lead: 18px; // the hero's intro line
+  --font-size-title: 20px; // project names
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  // Shapes
+  --radius-pill: 99px;
+  --radius-card: 12px;
+  --border-divider: 1px solid var(--line);
+
+  // How fast text and borders change colour on hover
+  --transition-hover: 0.2s ease;
+
+  // The sticky header's height, which anchor links also stop below
+  --header-height: 56px;
+}

@@ -1,5 +1,4 @@
 import resume from '../data/resume.json';
-import { getSocialLabel } from '../utils/social';
 import ExternalLink from './ExternalLink';
 import styles from './Footer.module.scss';
 
@@ -14,8 +13,8 @@ const Footer = () => (
       {resume.social
         .filter((item) => item.showInFooter)
         .map((item) => (
-          <ExternalLink key={item.name} href={item.url}>
-            {getSocialLabel(item.name)}
+          <ExternalLink key={item.url} href={item.url}>
+            {item.label}
           </ExternalLink>
         ))}
     </div>

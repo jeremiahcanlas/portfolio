@@ -1,3 +1,5 @@
+@use '../styles/mixins';
+
 // Static backdrop: a dot grid that fades out toward the edges, and a soft
 // purple glow behind the name. No animation, so it costs nothing to keep.
 .hero {
@@ -37,7 +39,7 @@
 }
 
 .eyebrow {
-  font-size: 14px;
+  font-size: var(--font-size-label);
   color: var(--muted);
   margin-bottom: 20px;
   animation: fade 0.8s ease 0.1s both;
@@ -45,7 +47,7 @@
 
 .title {
   font-size: clamp(40px, 11vw, 96px);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: 1.02;
   letter-spacing: -0.045em;
 }
@@ -84,31 +86,11 @@
 .build {
   margin-top: 28px;
   font-size: clamp(20px, 5.4vw, 44px);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   line-height: 1.15;
   letter-spacing: -0.03em;
   animation: fade 0.8s ease 0.45s both;
-}
-
-// The rotator is a column of lines that slides up one line at a time. Its
-// keyframes depend on how many lines there are, so Rotator writes them.
-.rot {
-  display: inline-block;
-  height: 1.15em;
-  overflow: hidden;
-  vertical-align: bottom;
-}
-
-.col {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-
-  span {
-    height: 1.15em;
-    line-height: 1.15em;
-    white-space: nowrap;
-  }
+  --rotator-line-height: 1.15em;
 }
 
 .word {
@@ -120,24 +102,16 @@
 
 .caption {
   margin-top: 10px;
-  font-size: 14px;
+  font-size: var(--font-size-label);
   color: var(--muted);
   animation: fade 0.8s ease 0.55s both;
-
-  .rot {
-    height: 1.5em;
-  }
-
-  .col span {
-    height: 1.5em;
-    line-height: 1.5em;
-  }
+  --rotator-line-height: 1.5em;
 }
 
 .info {
   max-width: 34em;
   margin-top: 36px;
-  font-size: 18px;
+  font-size: var(--font-size-lead);
   color: var(--muted);
   animation: fade 0.8s ease 0.6s both;
 }
@@ -147,19 +121,13 @@
 .toggle {
   display: block;
   margin-top: 24px;
+  @include mixins.pill;
   padding: 4px 12px;
-  border: 1px solid var(--chip);
-  border-radius: 99px;
   background: none;
   font: inherit;
-  font-size: 12px;
-  color: var(--muted);
+  font-size: var(--font-size-tag);
   cursor: pointer;
-  transition: color 0.2s ease;
-
-  &:hover {
-    color: var(--fg);
-  }
+  @include mixins.muted-link;
 }
 
 // Nothing moves with reduced motion, so there is nothing to pause
@@ -207,6 +175,6 @@
   }
 
   .info {
-    font-size: 16px;
+    font-size: var(--font-size-body);
   }
 }

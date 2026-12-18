@@ -19,10 +19,11 @@ const Meta = ({
 
   return (
     <Head>
-      <meta charSet="utf-8" />
+      {/* next/head already adds <meta charSet>. This replaces its default
+          viewport, which leaves out initial-scale. */}
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      {/* Applies to every crawler, Googlebot included */}
       <meta name="robots" content="noindex, nofollow" />
-      <meta name="googlebot" content="noindex, nofollow" />
       <meta name="description" content={description} />
       <meta name="theme-color" content={tokens.backgroundColor} />
       <meta name="color-scheme" content="dark" />
@@ -50,10 +51,9 @@ const Meta = ({
         property="og:image:alt"
         content={`${resume.name}, ${resume.title}`}
       />
+      {/* X reads the title, description and image from the og: tags above;
+          only the card size has no Open Graph equivalent */}
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={image} />
 
       <title>{title}</title>
     </Head>

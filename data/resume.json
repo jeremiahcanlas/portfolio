@@ -7,25 +7,25 @@
   "workAuthorization": "Canadian Citizen",
   "social": [
     {
-      "name": "email",
+      "label": "Email",
       "username": "owner@jeremiahcanlas.com",
       "url": "mailto:owner@jeremiahcanlas.com",
       "showInFooter": false
     },
     {
-      "name": "website",
+      "label": "Website",
       "username": "jeremiahcanlas.com",
       "url": "https://jeremiahcanlas.com",
       "showInFooter": false
     },
     {
-      "name": "github",
+      "label": "GitHub",
       "username": "jeremiahcanlas",
       "url": "https://github.com/jeremiahcanlas",
       "showInFooter": true
     },
     {
-      "name": "linkedin",
+      "label": "LinkedIn",
       "username": "in/jeremiahcanlas",
       "url": "https://linkedin.com/in/jeremiahcanlas/",
       "showInFooter": true

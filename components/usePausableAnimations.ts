@@ -4,21 +4,32 @@ import { usePrefersReducedMotion } from './usePrefersReducedMotion';
 
 type PauseOptions = {
   isPaused: boolean;
-  // A CSS animation that moves in fixed steps (the rotator). On pause it's
-  // rewound to the start of its current step, so it never stops mid-slide.
-  steppedAnimation: string;
-  stepMs: number;
+  // An animation that moves in equal steps (the rotator), found by the class of
+  // the element it runs on. On pause it's rewound to the start of its current
+  // step, so it never stops mid-slide.
+  steppedClassName: string;
+  stepCount: number;
 };
 
 // One-off entrance fades are left alone: pausing them would leave text hidden
 const isEndless = (animation: Animation) =>
   animation.effect?.getTiming().iterations === Infinity;
 
-const isNamed = (animation: Animation, name: string) =>
-  animation instanceof CSSAnimation && animation.animationName === name;
+// Matched by element rather than by keyframes name, because CSS Modules
+// renames keyframes and TypeScript can't read the new name
+const runsOn = (animation: Animation, className: string) => {
+  const target =
+    animation.effect instanceof KeyframeEffect ? animation.effect.target : null;
+  return target?.classList.contains(className) ?? false;
+};
 
-const rewindToStepStart = (animation: Animation, stepMs: number) => {
+// The step length comes from the animation itself (its duration, set in CSS),
+// so the timing lives in one place
+const rewindToStepStart = (animation: Animation, stepCount: number) => {
+  const duration = animation.effect?.getTiming().duration;
   if (typeof animation.currentTime !== 'number') return;
+  if (typeof duration !== 'number') return;
+  const stepMs = duration / stepCount;
   animation.currentTime -= animation.currentTime % stepMs;
 };
 
@@ -28,7 +39,7 @@ const rewindToStepStart = (animation: Animation, stepMs: number) => {
 // on mount (coming back from /resume) and when reduced motion is turned off.
 export const usePausableAnimations = (
   ref: RefObject<HTMLElement | null>,
-  { isPaused, steppedAnimation, stepMs }: PauseOptions
+  { isPaused, steppedClassName, stepCount }: PauseOptions
 ) => {
   const prefersReducedMotion = usePrefersReducedMotion();
 
@@ -43,9 +54,9 @@ export const usePausableAnimations = (
         return;
       }
       animation.pause();
-      if (isNamed(animation, steppedAnimation)) {
-        rewindToStepStart(animation, stepMs);
+      if (runsOn(animation, steppedClassName)) {
+        rewindToStepStart(animation, stepCount);
       }
     });
-  }, [ref, isPaused, prefersReducedMotion, steppedAnimation, stepMs]);
+  }, [ref, isPaused, prefersReducedMotion, steppedClassName, stepCount]);
 };
