@@ -2,6 +2,7 @@ import { useId } from 'react';
 import labels from '../data/labels.json';
 import projects from '../data/projects.json';
 import { fillTemplate } from '../utils/template';
+import ChipList from './ChipList';
 import ExternalLink from './ExternalLink';
 import { SECTION_IDS } from './Layout';
 import ProjectGallery from './ProjectGallery';
@@ -25,13 +26,11 @@ const Projects = () => {
             <ProjectGallery project={project} />
             <h3 className={styles.name}>{project.name}</h3>
             <p className={styles.summary}>{project.summary}</p>
-            <ul className={styles.chips} aria-label={labels.work.stackLabel}>
-              {project.stack.map((item) => (
-                <li key={item} className={styles.chip}>
-                  {item}
-                </li>
-              ))}
-            </ul>
+            <ChipList
+              items={project.stack}
+              label={labels.work.stackLabel}
+              className={styles.stack}
+            />
             <div className={styles.links}>
               <ExternalLink href={project.url}>
                 {labels.work.liveLink}

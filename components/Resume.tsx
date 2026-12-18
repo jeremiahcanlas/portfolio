@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import labels from '../data/labels.json';
 import resume from '../data/resume.json';
-import { getSocialLabel } from '../utils/social';
+import ChipList from './ChipList';
 import ExternalLink from './ExternalLink';
 import styles from './Resume.module.scss';
 
@@ -16,7 +16,7 @@ const contactLinkProps = (url: string) =>
 // The link text is just the username, so the label also names the service,
 // and says when the link opens a new tab.
 const contactLinkLabel = (item: SocialLink) => {
-  const label = `${getSocialLabel(item.name)}: ${item.username}`;
+  const label = `${item.label}: ${item.username}`;
   return isMailLink(item.url) ? label : `${label} ${labels.opensInNewTab}`;
 };
 
@@ -44,7 +44,7 @@ const Resume = () => {
 
       <ul className={styles.contact}>
         {social.map((item) => (
-          <li key={item.name}>
+          <li key={item.url}>
             <a
               href={item.url}
               aria-label={contactLinkLabel(item)}
@@ -79,13 +79,7 @@ const Resume = () => {
           {technical.map((group) => (
             <div key={group.type} className={styles.skillGroup}>
               <h3>{group.type}</h3>
-              <ul className={styles.chips}>
-                {group.skills.map((skill) => (
-                  <li key={skill} className={styles.chip}>
-                    {skill}
-                  </li>
-                ))}
-              </ul>
+              <ChipList items={group.skills} />
             </div>
           ))}
         </div>

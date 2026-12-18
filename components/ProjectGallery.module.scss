@@ -2,19 +2,27 @@
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  border: var(--border-divider);
+  border-radius: var(--radius-card);
   background: var(--surface);
 
-  img {
-    transition:
-      opacity 0.6s ease-in-out,
-      transform 0.4s ease-out;
-  }
-
-  &:hover img {
+  &:hover .screenshot {
     transform: scale(1.02);
   }
+}
+
+// Screenshots are stacked in the frame and crossfade: every one is
+// transparent except the one being shown
+.screenshot {
+  object-fit: cover;
+  opacity: 0;
+  transition:
+    opacity 0.6s ease-in-out,
+    transform 0.4s ease-out;
+}
+
+.isShown {
+  opacity: 1;
 }
 
 .dots {
@@ -37,7 +45,7 @@
     display: block;
     width: 16px;
     height: 3px;
-    border-radius: 99px;
+    border-radius: var(--radius-pill);
     background: var(--subtle);
     transition:
       width 0.3s ease-out,

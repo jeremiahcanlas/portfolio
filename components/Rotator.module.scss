@@ -1,0 +1,55 @@
+@use 'sass:math';
+
+// A window one line tall over a column of lines that slides up one line at a
+// time. The parent sets --rotator-line-height to the height of one line in its
+// own font, which keeps the window and every line in step.
+
+// $hero-rotator-line-count comes from data/hero.json (see next.config.mjs)
+$line-count: $hero-rotator-line-count;
+// How long each line stays up, and the share of that time it holds still
+// before sliding to the next line
+$seconds-per-line: 2.5s;
+$hold: 0.72;
+
+// The column holds every line plus a copy of the first, so one line is
+// 1 / ($line-count + 1) of its height
+@function line-offset($line) {
+  @return math.percentage(math.div(-$line, $line-count + 1));
+}
+
+// Each line gets an equal share of the loop: it holds for the first $hold of
+// it, then slides up. The last slide lands on the copy of the first line, so
+// the loop restarts without a jump.
+@keyframes slide {
+  @for $line from 0 to $line-count {
+    #{math.percentage(math.div($line, $line-count))},
+    #{math.percentage(math.div($line + $hold, $line-count))} {
+      transform: translateY(line-offset($line));
+    }
+  }
+
+  100% {
+    transform: translateY(line-offset($line-count));
+  }
+}
+
+.window {
+  display: inline-block;
+  height: var(--rotator-line-height);
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  animation: slide ($line-count * $seconds-per-line)
+    cubic-bezier(0.7, 0, 0.2, 1) infinite;
+
+  > span {
+    height: var(--rotator-line-height);
+    line-height: var(--rotator-line-height);
+    white-space: nowrap;
+  }
+}

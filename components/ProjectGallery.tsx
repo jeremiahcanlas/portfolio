@@ -113,19 +113,21 @@ const ProjectGallery = ({ project }: { project: Project }) => {
             gallery is on screen, about 4s before the first switch. After
             that they stay mounted, so a switch never waits on a download. */}
         {images.map((image, index) => {
-          const shouldLoad = hasBeenInView || index === activeIndex;
+          const isShown = index === activeIndex;
+          const shouldLoad = hasBeenInView || isShown;
           if (!shouldLoad) return null;
           return (
             <Image
               key={image.src}
               src={image.src}
               // Hidden slides get empty alt so screen readers only hear the visible one
-              alt={index === activeIndex ? image.alt : ''}
+              alt={isShown ? image.alt : ''}
               fill
-              style={{
-                objectFit: 'cover',
-                opacity: index === activeIndex ? 1 : 0,
-              }}
+              className={
+                isShown
+                  ? `${styles.screenshot} ${styles.isShown}`
+                  : styles.screenshot
+              }
               sizes={IMAGE_SIZES}
             />
           );

@@ -1,0 +1,16 @@
+@use '../styles/mixins';
+
+// No margins here: the component using the list passes a class for its spacing
+.chips {
+  @include mixins.unstyled-list;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  @include mixins.pill;
+  padding: 3px 10px;
+  font-size: var(--font-size-tag);
+  color: var(--muted);
+}

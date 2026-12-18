@@ -1,25 +1,9 @@
+// Site-wide element styles. The design values they use (colors, type scale,
+// shapes) are custom properties defined in _theme.scss, loaded here once.
 @use 'breakpoints';
-
-// One dark theme for the whole site. Colors live here as custom properties,
-// so components use var(--fg) and friends instead of hex values. The
-// background and the page width come from styles/tokens.json as $token-*
-// variables (see next.config.mjs), because components need them too.
-:root {
-  color-scheme: dark;
-  --bg: #{$token-background-color};
-  --fg: #ededed;
-  --muted: #a1a1a1;
-  --line: #262626;
-  --chip: #2a2a2a;
-  --line-hover: #3f3f3f; // borders on hover
-  --hover-wash: #ffffff0a; // faint background on hover
-  --surface: #111; // behind screenshots while they load
-  --subtle: #525252; // inactive gallery bars
-  --glow: #8b3dff24; // purple glow behind the hero name
-  --purple: #b26ef0;
-  --blue: #6ea2ff;
-  --header-height: 56px;
-}
+@use 'theme' with (
+  $background-color: $token-background-color
+);
 
 // Anchor jumps (/#work) and focus scrolling stop below the sticky header
 // instead of under it. Only needed where the header sticks.
@@ -38,7 +22,7 @@ body {
 }
 
 body {
-  font-size: 16px;
+  font-size: var(--font-size-body);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }

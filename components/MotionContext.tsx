@@ -1,10 +1,4 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useMemo,
-  useState,
-} from 'react';
+import { createContext, useContext, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 
 type MotionState = {
@@ -19,15 +13,13 @@ const MotionContext = createContext<MotionState | null>(null);
 export const MotionProvider = ({ children }: { children: ReactNode }) => {
   const [isMotionPaused, setIsMotionPaused] = useState(false);
 
-  const toggleMotion = useCallback(
-    () => setIsMotionPaused((wasPaused) => !wasPaused),
-    []
-  );
-
   // Same object between toggles, so consumers only re-render when it changes
   const motion = useMemo(
-    () => ({ isMotionPaused, toggleMotion }),
-    [isMotionPaused, toggleMotion]
+    () => ({
+      isMotionPaused,
+      toggleMotion: () => setIsMotionPaused((wasPaused) => !wasPaused),
+    }),
+    [isMotionPaused]
   );
 
   return <MotionContext value={motion}>{children}</MotionContext>;
