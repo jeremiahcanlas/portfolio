@@ -57,12 +57,12 @@ Images and the resume PDF live in `public/assets/`. The favicon is `favicon.svg`
 ## Project structure
 
 ```
-components/   Page sections (Hero, Rotator, Projects, ProjectGallery, Experience, Resume) plus Layout (header), Footer, Meta, ExternalLink and ChipList, each with its SCSS module; MotionContext and the use* hooks for pausing motion
+components/   Page sections (Hero, Rotator, Projects, ProjectGallery, Experience, Resume) plus Layout (header), Footer, Meta, ExternalLink, ChipList and LabelledSection, with SCSS modules for the styled ones; MotionContext and the use* hooks for pausing motion
 data/         Site content as JSON (see above)
 pages/        index (home), resume, _app (font, layout, MotionProvider), _document (html lang)
 public/       Favicon, project screenshots, resume PDF
 styles/       _theme.scss: design values as custom properties; globals.scss: element styles, the .container, focus ring, reduced motion; _mixins.scss: repeated groups of declarations; _breakpoints.scss: media query values; tokens.json: values shared by styles and components
-utils/        dates (year ranges for the experience list), template ({placeholder} labels)
+utils/        dates (year ranges for the experience list), routes (page paths), template ({placeholder} labels)
 ```
 
 ## Performance
@@ -79,8 +79,8 @@ Reports are written to `.lighthouse/` (gitignored) as HTML and JSON. Set `LH_NAM
 
 ## Notes
 
-- The theme is `styles/_theme.scss`: colors (`--fg`, `--muted`, `--line`, ...), the type scale (`--font-size-label`, `--font-size-title`, ...), font weights, radii, the divider border and the hover transition, all as custom properties on `:root`. Components use `var(--…)` instead of writing values out; add a new property there when nothing fits. Spacing and one-off sizes (the clamp() headlines, animation timings) stay in their component. `globals.scss` loads the theme once; it can't be loaded from a CSS Module, which only allows class selectors, not `:root`.
-- Groups of declarations that repeat across components are Sass mixins in `styles/_mixins.scss`: `muted-link` (grey text that brightens on hover), `section-heading`, `unstyled-list` and `pill` (the rounded outline). Load them with `@use '../styles/mixins';` and `@include mixins.pill;`.
+- The theme is `styles/_theme.scss`: colors (`--fg`, `--muted`, `--line`, ...), the type scale (`--font-size-label`, `--font-size-title`, ...), font weights, radii, the divider border, the hover transition and shared spacing, all as custom properties on `:root`. Components use `var(--…)` instead of writing values out; add a new property there when nothing fits. A value only one component uses (the clamp() headlines, animation timings) stays in that component; once a second one needs it, it moves to the theme. `globals.scss` loads the theme once; it can't be loaded from a CSS Module, which only allows class selectors, not `:root`.
+- Groups of declarations that repeat across components are Sass mixins in `styles/_mixins.scss`: `muted-link` (grey text that brightens on hover), `section-heading`, `date-range`, `unstyled-list` and `pill` (the rounded outline). Load them with `@use '../styles/mixins';` and `@include mixins.pill;`.
 - Components have no inline styles: state that changes a style picks a class instead (the gallery's shown screenshot gets `.isShown`). The only inline styles left are the ones `next/image` writes itself for `fill` images.
 - The rotator's window and lines are one line tall, and that height comes from `--rotator-line-height`, which the element around each rotator sets (`.build` and `.caption` in `Hero.module.scss`). Set it wherever you add a rotator; without it the window has no height limit and shows every line.
 - Values that both the styles and the components need live in `styles/tokens.json`: the background colour (also `<meta name="theme-color">`) and the page and project grid sizes (also the screenshots' `sizes` in `ProjectGallery`). Components import the JSON; `next.config.mjs` turns it into `$token-*` Sass variables through `sassOptions.additionalData`. Those reach every stylesheet Next compiles, but not partials they `@use`, so `globals.scss` passes the background colour into `_theme.scss` with `@use 'theme' with (...)`. Change a value there and both follow; restart `npm run dev` afterwards, since the config is only read at startup. (Turbopack doesn't support CSS Modules' `:export`, so this can't go the other way, from Sass to TypeScript.)

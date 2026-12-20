@@ -6,7 +6,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 120px;
+  margin-top: var(--section-spacing);
   padding-top: 32px;
   padding-bottom: 40px;
   border-top: var(--border-divider);
@@ -16,7 +16,7 @@
 
 .links {
   display: flex;
-  gap: 24px;
+  gap: var(--link-gap);
 
   a {
     @include mixins.muted-link;

@@ -2,7 +2,7 @@
 
 .section {
   padding-top: 40px;
-  scroll-margin-top: 24px;
+  scroll-margin-top: var(--section-scroll-margin);
 }
 
 .heading {

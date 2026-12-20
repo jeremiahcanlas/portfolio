@@ -21,7 +21,7 @@
   @include mixins.unstyled-list;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
+  gap: 8px var(--link-gap);
   margin-top: 20px;
   font-size: var(--font-size-label);
 
@@ -105,9 +105,7 @@
 }
 
 .dates {
-  font-size: var(--font-size-label);
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
+  @include mixins.date-range;
 }
 
 .objectives {

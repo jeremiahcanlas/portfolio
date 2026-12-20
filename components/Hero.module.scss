@@ -65,8 +65,8 @@
   background-image: linear-gradient(
     100deg,
     var(--fg) 0 38%,
-    var(--purple) 46%,
-    var(--blue) 54%,
+    var(--accent-start) 46%,
+    var(--accent-end) 54%,
     var(--fg) 62% 100%
   );
   background-size: 260% 100%;
@@ -94,7 +94,7 @@
 }
 
 .word {
-  background: linear-gradient(90deg, var(--purple), var(--blue));
+  background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

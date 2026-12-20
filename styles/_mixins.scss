@@ -21,6 +21,13 @@
   color: var(--muted);
 }
 
+// Small grey date range, with digits that line up from one job to the next
+@mixin date-range {
+  font-size: var(--font-size-label);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
 // A list with no bullets and no indent, for rows of links, chips or jobs
 @mixin unstyled-list {
   padding: 0;
