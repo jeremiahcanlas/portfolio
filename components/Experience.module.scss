@@ -1,8 +1,8 @@
 @use '../styles/mixins';
 
 .section {
-  padding-top: 120px;
-  scroll-margin-top: 24px;
+  padding-top: var(--section-spacing);
+  scroll-margin-top: var(--section-scroll-margin);
 }
 
 .heading {
@@ -37,9 +37,7 @@
 .years {
   grid-row: span 2;
   align-self: center;
-  font-size: var(--font-size-label);
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
+  @include mixins.date-range;
 }
 
 .more {

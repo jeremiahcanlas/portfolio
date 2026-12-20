@@ -1,8 +1,8 @@
-import { useId } from 'react';
 import labels from '../data/labels.json';
 import resume from '../data/resume.json';
 import ChipList from './ChipList';
 import ExternalLink from './ExternalLink';
+import LabelledSection from './LabelledSection';
 import styles from './Resume.module.scss';
 
 type SocialLink = (typeof resume.social)[number];
@@ -32,8 +32,6 @@ const Resume = () => {
     resumePath,
     workAuthorization,
   } = resume;
-  const skillsHeadingId = useId();
-  const employmentHeadingId = useId();
 
   return (
     <div className={`container ${styles.resume}`}>
@@ -71,10 +69,11 @@ const Resume = () => {
         {labels.resume.download}
       </ExternalLink>
 
-      <section className={styles.section} aria-labelledby={skillsHeadingId}>
-        <h2 id={skillsHeadingId} className={styles.heading}>
-          {labels.resume.skillsHeading}
-        </h2>
+      <LabelledSection
+        className={styles.section}
+        headingClassName={styles.heading}
+        heading={labels.resume.skillsHeading}
+      >
         <div className={styles.skills}>
           {technical.map((group) => (
             <div key={group.type} className={styles.skillGroup}>
@@ -83,12 +82,13 @@ const Resume = () => {
             </div>
           ))}
         </div>
-      </section>
+      </LabelledSection>
 
-      <section className={styles.section} aria-labelledby={employmentHeadingId}>
-        <h2 id={employmentHeadingId} className={styles.heading}>
-          {labels.resume.employmentHeading}
-        </h2>
+      <LabelledSection
+        className={styles.section}
+        headingClassName={styles.heading}
+        heading={labels.resume.employmentHeading}
+      >
         {employment.map((job) => (
           <article
             key={`${job.company}-${job.startDate}`}
@@ -110,7 +110,7 @@ const Resume = () => {
             </ul>
           </article>
         ))}
-      </section>
+      </LabelledSection>
     </div>
   );
 };

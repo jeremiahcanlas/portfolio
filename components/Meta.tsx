@@ -2,6 +2,7 @@ import Head from 'next/head';
 import resume from '../data/resume.json';
 import site from '../data/site.json';
 import tokens from '../styles/tokens.json';
+import { ROUTES } from '../utils/routes';
 
 interface MetaProps {
   title?: string;
@@ -12,7 +13,7 @@ interface MetaProps {
 const Meta = ({
   title = resume.name,
   description = site.description,
-  path = '/',
+  path = ROUTES.home,
 }: MetaProps) => {
   const url = `${site.url}${path}`;
   const image = `${site.url}/assets/og-image.png`;

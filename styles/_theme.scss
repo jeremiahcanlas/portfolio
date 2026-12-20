@@ -3,8 +3,8 @@
 // change here reaches every place that uses it. globals.scss loads this file
 // once; component modules only read the properties.
 //
-// Spacing and one-off sizes (the responsive clamp() headlines, animation
-// timings) stay in the component that uses them.
+// A value only one component uses (the responsive clamp() headlines, animation
+// timings) stays in that component. Once a second one needs it, it moves here.
 
 // Comes from styles/tokens.json, because <meta name="theme-color"> needs it
 // too. next.config.mjs only adds the $token-* variables to the files it
@@ -26,8 +26,9 @@ $background-color: null !default;
   --surface: #111; // behind screenshots while they load
   --subtle: #525252; // inactive gallery bars
   --glow: #8b3dff24; // purple glow behind the hero name
-  --purple: #b26ef0;
-  --blue: #6ea2ff;
+  --accent-start: #b26ef0; // the hero's purple-to-blue gradients
+  --accent-end: #6ea2ff;
+  --focus-ring: var(--accent-end);
 
   // Type scale, smallest first
   --font-size-tag: 12px; // chips, the Pause motion button
@@ -46,6 +47,11 @@ $background-color: null !default;
   --radius-pill: 99px;
   --radius-card: 12px;
   --border-divider: 1px solid var(--line);
+
+  // Spacing shared between components
+  --section-spacing: 120px; // above Experience and the footer
+  --section-scroll-margin: 24px; // room above a section after an anchor jump
+  --link-gap: 24px; // between links in a row
 
   // How fast text and borders change colour on hover
   --transition-hover: 0.2s ease;
